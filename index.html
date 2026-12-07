@@ -1253,6 +1253,25 @@
     });
 
     card.querySelector('.btn-hapus').addEventListener('click', () => { card.remove(); perbaruiNomorKartu(); });
+    const fileInput = card.querySelector('.ssFile');
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        delete card.dataset.readyFileData;
+        delete card.dataset.readyFileName;
+        return;
+      }
+      try {
+        const fObj = await bacaFile(file);
+        card.dataset.readyFileData = fObj.fileData;
+        card.dataset.readyFileName = fObj.fileName;
+      } catch (err) {
+        alert('Foto gagal dimuat dari galeri. Tekan Pilih File lagi > klik titik tiga/garis tiga di pojok > pilih Pengelola File (File Manager) > folder Screenshots.');
+        fileInput.value = '';
+        delete card.dataset.readyFileData;
+        delete card.dataset.readyFileName;
+      }
+    });
     container.appendChild(card);
     perbaruiNomorKartu();
   }
@@ -1314,15 +1333,18 @@
         const hargaMax = cleanAngka(c.querySelector('.hargaMax').value);
         const noPesanan = c.querySelector('.noPesanan').value.trim();
         const tglOrder = c.querySelector('.tglOrder').value;
-        const file = c.querySelector('.ssFile').files[0];
+       const file = c.querySelector('.ssFile').files[0];
+        const hasReady = c.dataset.readyFileData && c.dataset.readyFileName;
 
-        if (!namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !tglOrder || !file) {
+        if (!namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !tglOrder || (!file && !hasReady)) {
           alert('Lengkapi semua kolom wajib (*) & screenshot di Pesanan #' + (i + 1));
           btn.disabled = false;
           btn.innerText = 'Kirim Semua Data CO';
           return;
         }
-        const fObj = await bacaFile(file);
+        const fObj = hasReady
+          ? { fileData: c.dataset.readyFileData, fileName: c.dataset.readyFileName }
+          : await bacaFile(file);
         items.push({
           apk: c.querySelector('.apk').value, namaPenerima, namaProduk, qty, alamat,
           hargaCo, hargaMax, noPesanan,
