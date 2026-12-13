@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Member CBKH</title>
- <style>
+  <style>
     :root {
       --primary: #634A4A;
       --primary-hover: #4e3939;
@@ -314,13 +314,11 @@
 
     .msg-box { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; }
 
-    /* TAMPILAN TABLET SEDANG */
     @media (max-width: 860px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       #items-container { grid-template-columns: 1fr; }
     }
 
-    /* TAMPILAN HP (LAYAR KECIL) */
     @media (max-width: 600px) {
       body { padding: 8px; }
       .container { padding: 14px; border-radius: 10px; }
@@ -600,8 +598,8 @@
         <input type="text" class="noPesanan" required>
       </div>
       <div class="form-group">
-        <label>Nomer Resi</label>
-        <input type="text" class="noResi">
+        <label>Nomer Resi <span class="req">*</span></label>
+        <input type="text" class="noResi" placeholder="Wajib diisi" required>
       </div>
     </div>
     <div class="row-2">
@@ -785,12 +783,14 @@
 
       return `
         <div class="order-row">
-          <div class="order-top">
-            <span>${o.namaProduk} (${o.qty}x)</span>
-            <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
+          <div>
+            <div class="order-top">
+              <span>${o.namaProduk} (${o.qty}x)</span>
+              <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
+            </div>
+            <div>Penerima: <b>${o.namaPenerima}</b> | APK: ${o.apk} | Harga CO: ${formatRp(o.hargaCo)}</div>
+            <div>ID: ${o.noPesanan} | Resi: ${o.noResi || '-'} | Alamat: ${o.alamat}</div>
           </div>
-          <div>Penerima: <b>${o.namaPenerima}</b> | APK: ${o.apk} | Harga CO: ${formatRp(o.hargaCo)}</div>
-          <div>ID: ${o.noPesanan} | Resi: ${o.noResi || '-'} | Alamat: ${o.alamat}</div>
           <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
             <span style="color:var(--primary); font-weight:700;">Komisi: ${terkunci ? formatRp(o.komisi) + ' (Terkunci)' : 'Menunggu Verifikasi Admin'}</span>
             ${!terkunci ? `
@@ -849,7 +849,7 @@
                 <input type="text" id="edNoPesanan_${r}" value="${o.noPesanan}">
               </div>
               <div class="form-group">
-                <label>Nomor Resi</label>
+                <label>Nomor Resi <span class="req">*</span></label>
                 <input type="text" id="edNoResi_${r}" value="${o.noResi}">
               </div>
             </div>
@@ -895,6 +895,13 @@
   };
 
   window.simpanEditMember = async function(rowNumber) {
+    const noResiVal = document.getElementById('edNoResi_' + rowNumber).value.trim();
+
+    if (!noResiVal) {
+      alert('Nomer Resi wajib diisi dan tidak boleh kosong!');
+      return;
+    }
+
     const orderData = {
       rowNumber: rowNumber,
       apk: document.getElementById('edApk_' + rowNumber).value,
@@ -905,7 +912,7 @@
       hargaCo: cleanAngka(document.getElementById('edHargaCo_' + rowNumber).value),
       hargaMax: cleanAngka(document.getElementById('edHargaMax_' + rowNumber).value),
       noPesanan: document.getElementById('edNoPesanan_' + rowNumber).value.trim(),
-      noResi: document.getElementById('edNoResi_' + rowNumber).value.trim(),
+      noResi: noResiVal,
       ketPengiriman: document.getElementById('edKet_' + rowNumber).value,
       namaKurir: document.getElementById('edKurir_' + rowNumber).value.trim(),
       tglOrder: document.getElementById('edTglOrder_' + rowNumber).value.trim(),
@@ -977,7 +984,9 @@
     const listEl = document.getElementById('listAdminOrders');
 
     const filtered = cachedData.orders.filter(o => {
-      const matchText = o.namaAsli.toLowerCase().includes(q) || o.namaProduk.toLowerCase().includes(q) || o.noPesanan.toLowerCase().includes(q);
+      const matchText = o.namaAsli.toLowerCase().includes(q) ||
+        o.namaProduk.toLowerCase().includes(q) ||
+        o.noPesanan.toLowerCase().includes(q);
       const matchSt = st === 'ALL' || o.ketPengiriman.toUpperCase() === st;
       return matchText && matchSt;
     });
@@ -989,12 +998,14 @@
 
     listEl.innerHTML = filtered.map(o => `
       <div class="order-row">
-        <div class="order-top">
-          <span>${o.namaAsli} • ${o.namaProduk}</span>
-          ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+        <div>
+          <div class="order-top">
+            <span>${o.namaAsli} • ${o.namaProduk}</span>
+            ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+          </div>
+          <div>Penerima: ${o.namaPenerima} | ID: ${o.noPesanan} | Resi: ${o.noResi || '-'}</div>
+          <div>Harga CO: ${formatRp(o.hargaCo)} | DANA: ${o.noDana}</div>
         </div>
-        <div>Penerima: ${o.namaPenerima} | ID: ${o.noPesanan} | Resi: ${o.noResi || '-'}</div>
-        <div>Harga CO: ${formatRp(o.hargaCo)} | DANA: ${o.noDana}</div>
         <div class="row-2" style="margin-top:8px;">
           <select id="admSt_${o.rowNumber}">
             <option value="BARANG DITERIMA" ${o.ketPengiriman === 'BARANG DITERIMA' ? 'selected' : ''}>BARANG DITERIMA</option>
@@ -1074,18 +1085,20 @@
 
     listEl.innerHTML = filtered.map(m => `
       <div class="order-row">
-        <div class="order-top">
-          <div>
-            <div style="font-size:13px;">${m.namaAsli}</div>
-            <div style="font-size:11px; font-weight:400; color:var(--text-muted);">User: <b>${m.username}</b> • DANA: <b>${m.noDana}</b></div>
+        <div>
+          <div class="order-top">
+            <div>
+              <div style="font-size:13px;">${m.namaAsli}</div>
+              <div style="font-size:11px; font-weight:400; color:var(--text-muted);">User: <b>${m.username}</b> • DANA: <b>${m.noDana}</b></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px; font-weight:600; color:var(--text-muted);">BELUM DIKLAIM</div>
+              <div style="font-size:14px; font-weight:800; color:${m.sisaSaldo > 0 ? '#15803d' : '#786868'};">${formatRp(m.sisaSaldo)}</div>
+            </div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:10px; font-weight:600; color:var(--text-muted);">BELUM DIKLAIM</div>
-            <div style="font-size:14px; font-weight:800; color:${m.sisaSaldo > 0 ? '#15803d' : '#786868'};">${formatRp(m.sisaSaldo)}</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">
+            Order Diterima: <b>${m.orderDiterima}</b> dari ${m.totalOrder} total pesanan
           </div>
-        </div>
-        <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">
-          Order Diterima: <b>${m.orderDiterima}</b> dari ${m.totalOrder} total pesanan
         </div>
         <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px dashed var(--primary-border); font-size:11px;">
           <span>Total Komisi: <b>${formatRp(m.komisiDiterima)}</b></span>
@@ -1253,6 +1266,7 @@
     });
 
     card.querySelector('.btn-hapus').addEventListener('click', () => { card.remove(); perbaruiNomorKartu(); });
+
     const fileInput = card.querySelector('.ssFile');
     fileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
@@ -1272,6 +1286,7 @@
         delete card.dataset.readyFileName;
       }
     });
+
     container.appendChild(card);
     perbaruiNomorKartu();
   }
@@ -1332,12 +1347,13 @@
         const hargaCo = cleanAngka(c.querySelector('.hargaCo').value);
         const hargaMax = cleanAngka(c.querySelector('.hargaMax').value);
         const noPesanan = c.querySelector('.noPesanan').value.trim();
+        const noResi = c.querySelector('.noResi').value.trim();
         const tglOrder = c.querySelector('.tglOrder').value;
-       const file = c.querySelector('.ssFile').files[0];
+        const file = c.querySelector('.ssFile').files[0];
         const hasReady = c.dataset.readyFileData && c.dataset.readyFileName;
 
-        if (!namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !tglOrder || (!file && !hasReady)) {
-          alert('Lengkapi semua kolom wajib (*) & screenshot di Pesanan #' + (i + 1));
+        if (!namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !noResi || !tglOrder || (!file && !hasReady)) {
+          alert('Lengkapi semua kolom wajib (*), termasuk Nomer Resi & Screenshot di Pesanan #' + (i + 1));
           btn.disabled = false;
           btn.innerText = 'Kirim Semua Data CO';
           return;
@@ -1348,7 +1364,7 @@
         items.push({
           apk: c.querySelector('.apk').value, namaPenerima, namaProduk, qty, alamat,
           hargaCo, hargaMax, noPesanan,
-          noResi: c.querySelector('.noResi').value.trim(),
+          noResi,
           ketPengiriman: c.querySelector('.ketPengiriman').value,
           namaKurir: c.querySelector('.namaKurir').value.trim(),
           tglOrder, tglDiterima: c.querySelector('.tglDiterima').value,
