@@ -91,6 +91,21 @@
       color: #78350f;
     }
 
+    .duplicate-alert-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      color: #7f1d1d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .announcement-header {
       display: flex;
       justify-content: space-between;
@@ -360,6 +375,23 @@
       border-left: 4px solid #d97706 !important;
     }
 
+    .order-duplicate {
+      background: #fef2f2 !important;
+      border-color: #f87171 !important;
+      border-left: 4px solid #dc2626 !important;
+    }
+
+    .dup-note {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
     .order-top {
       display: flex;
       justify-content: space-between;
@@ -372,6 +404,7 @@
     .pill { padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-wait { background: #fef3c7; color: #92400e; }
+    .pill-dup { background: #dc2626; color: #ffffff; }
     .pill-job { background: var(--primary); color: #ffffff; }
     .pill-event { background: #e0e7ff; color: #3730a3; }
 
@@ -471,6 +504,15 @@
     </div>
   </div>
 
+  <!-- PERINGATAN DATA GANDA (ID PESANAN / NOMOR RESI KEMBAR) -->
+  <div class="duplicate-alert-banner" id="duplicateAlertBanner" style="display:none;">
+    <div style="font-size:12px; line-height:1.45;">
+      <strong style="color:#b91c1c;">⚠️ PERINGATAN DATA GANDA TERDETEKSI!</strong><br>
+      <span id="duplicateAlertText"></span>
+    </div>
+    <button type="button" class="btn-hapus" id="btnCekDuplikat" style="white-space:nowrap;">Lihat Data Dobel</button>
+  </div>
+
   <!-- BANNER PENGUMUMAN UNTUK MEMBER -->
   <div class="announcement-banner" id="memberAnnouncementBox" style="display:none;">
     <div class="announcement-header">
@@ -498,14 +540,14 @@
   <div class="nav-tabs" id="memberNav">
     <button type="button" class="nav-btn active" data-tab="tab-dashboard">Dashboard</button>
     <button type="button" class="nav-btn" data-tab="tab-input">Input Barang</button>
-    <button type="button" class="nav-btn" data-tab="tab-pantauan">Pantauan Barang</button>
+    <button type="button" class="nav-btn" data-tab="tab-pantauan">Pantauan Barang <span class="nav-badge" id="badgeMemberDup" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-klaim">Klaim Fee</button>
     <button type="button" class="nav-btn" data-tab="tab-profil">Profil & DANA</button>
   </div>
 
   <!-- MENU ADMIN -->
   <div class="nav-tabs" id="adminNav" style="display:none;">
-    <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim</button>
+    <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim <span class="nav-badge" id="badgeAdminDup" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-admin-events">Riwayat Per Event</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-jobs">Rekap Per Job</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee <span class="nav-badge" id="badgeAdminKlaim" style="display:none;">0</span></button>
@@ -564,6 +606,7 @@
     <div class="form-group">
       <select id="filterStatusMember">
         <option value="ALL">Semua Status Pengiriman</option>
+        <option value="DUPLICATE">⚠️ Data Dobel (ID Pesanan / Resi Sama)</option>
         <option value="BARANG DITERIMA">BARANG DITERIMA</option>
         <option value="DALAM PENGIRIMAN">DALAM PENGIRIMAN</option>
         <option value="DIKEMAS">DIKEMAS</option>
@@ -619,7 +662,7 @@
   <!-- ADMIN 1: SEMUA PESANAN TIM -->
   <div class="tab-content" id="tab-admin-orders" style="display:none;">
     <div class="row-4" style="margin-bottom:10px;">
-      <input type="text" id="adminCariNama" placeholder="Cari nama member / produk / ID...">
+      <input type="text" id="adminCariNama" placeholder="Cari nama member / produk / ID / resi...">
       <select id="adminFilterEvent">
         <option value="ALL">Semua Event</option>
       </select>
@@ -628,6 +671,7 @@
       </select>
       <select id="adminFilterStatus">
         <option value="ALL">Semua Status</option>
+        <option value="DUPLICATE">⚠️ Data Dobel (ID / Resi Sama)</option>
         <option value="BARANG DITERIMA">BARANG DITERIMA</option>
         <option value="DALAM PENGIRIMAN">DALAM PENGIRIMAN</option>
         <option value="DIKEMAS">DIKEMAS</option>
@@ -683,7 +727,7 @@
       <div class="fin-card warn">
         <div class="fin-label" style="color:#92400e;">Total Belanja CO (Semua Job)</div>
         <div class="fin-val" id="admJobTotalCo" style="color:#b45309;">Rp0</div>
-        <div class="fin-sub" style="color:#78350f;">Akumulasi harga CO tim</div>
+        <div class="fin-sub" id="admJobDiterimaCount" style="color:#78350f;">Akumulasi harga CO tim</div>
       </div>
       <div class="fin-card ok">
         <div class="fin-label" style="color:#166534;">Total Komisi (Semua Job)</div>
@@ -723,7 +767,7 @@
       <div class="fin-card ok">
         <div class="fin-label" style="color:#166534;">Sudah Dibayar (DONE)</div>
         <div class="fin-val" id="admTotalSudahDibayar" style="color:#15803d;">Rp0</div>
-        <div class="fin-sub" style="color:#14532d;">Total cair ke member</div>
+        <div class="fin-sub" id="admTotalSudahDibayarSub" style="color:#14532d;">Total cair ke member</div>
       </div>
     </div>
 
@@ -846,6 +890,13 @@
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
   const cleanAngka = (v) => (v || '').toString().replace(/[^0-9]/g, '');
 
+  function getAlasanDuplikat(o) {
+    if (o.dupPesanan && o.dupResi) return '⚠️ ID Pesanan & Nomor Resi ganda terdeteksi di database!';
+    if (o.dupPesanan) return '⚠️ ID Pesanan (' + o.noPesanan + ') ganda / kembar di database!';
+    if (o.dupResi) return '⚠️ Nomor Resi (' + o.noResi + ') ganda / kembar di database!';
+    return '';
+  }
+
   function switchTab(tabId) {
     document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -935,6 +986,43 @@
       btn.innerText = 'Masuk';
     }
   }
+
+  function renderPeringatanDuplikat() {
+    const dupOrders = (cachedData.orders || []).filter(o => o.isDuplicate);
+    const banner = document.getElementById('duplicateAlertBanner');
+    const textEl = document.getElementById('duplicateAlertText');
+    const badgeMem = document.getElementById('badgeMemberDup');
+    const badgeAdm = document.getElementById('badgeAdminDup');
+
+    if (dupOrders.length > 0) {
+      banner.style.display = 'flex';
+      if (currentUser && currentUser.role === 'ADMIN') {
+        textEl.innerText = 'Ditemukan ' + dupOrders.length + ' baris pesanan dengan ID Pesanan atau Nomor Resi yang kembar di sheet utama. Segera periksa dan rapikan agar tidak terjadi salah hitung komisi.';
+        if (badgeAdm) { badgeAdm.innerText = dupOrders.length; badgeAdm.style.display = 'inline-block'; }
+      } else {
+        textEl.innerText = 'Terdapat ' + dupOrders.length + ' pesanan Anda yang memiliki ID Pesanan atau Nomor Resi sama dengan data lain di database. Harap segera cek dan perbaiki di menu Pantauan Barang.';
+        if (badgeMem) { badgeMem.innerText = dupOrders.length; badgeMem.style.display = 'inline-block'; }
+      }
+    } else {
+      banner.style.display = 'none';
+      if (badgeMem) badgeMem.style.display = 'none';
+      if (badgeAdm) badgeAdm.style.display = 'none';
+    }
+  }
+
+  document.getElementById('btnCekDuplikat').addEventListener('click', () => {
+    if (currentUser && currentUser.role === 'ADMIN') {
+      document.getElementById('adminFilterEvent').value = 'ALL';
+      document.getElementById('adminFilterJob').value = 'ALL';
+      document.getElementById('adminFilterStatus').value = 'DUPLICATE';
+      renderAdminOrders();
+      switchTab('tab-admin-orders');
+    } else {
+      document.getElementById('filterStatusMember').value = 'DUPLICATE';
+      renderMemberPantauan();
+      switchTab('tab-pantauan');
+    }
+  });
 
   function renderPengumuman() {
     const info = cachedData.pengumuman || { teks: '', updatedAt: '' };
@@ -1061,6 +1149,7 @@
 
       if (res.status === 'sukses') {
         cachedData = res;
+        renderPeringatanDuplikat();
         renderPengumuman();
         if (currentUser.role === 'ADMIN') {
           isiDropdownFilterEvent();
@@ -1090,10 +1179,14 @@
   function renderMemberPantauan() {
     const filter = document.getElementById('filterStatusMember').value;
     const listEl = document.getElementById('listPantauanMember');
-    const filtered = cachedData.orders.filter(o => filter === 'ALL' || o.ketPengiriman.toUpperCase() === filter);
+    const filtered = cachedData.orders.filter(o => {
+      if (filter === 'ALL') return true;
+      if (filter === 'DUPLICATE') return o.isDuplicate;
+      return o.ketPengiriman.toUpperCase() === filter;
+    });
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada data pesanan.</div>';
+      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Tidak ada data pesanan yang sesuai.</div>';
       return;
     }
 
@@ -1101,16 +1194,21 @@
       const isOk = o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA';
       const terkunci = o.komisi > 0;
       const r = o.rowNumber;
+      const alasanDup = getAlasanDuplikat(o);
 
       return `
-        <div class="order-row">
+        <div class="order-row ${o.isDuplicate ? 'order-duplicate' : ''}">
           <div>
+            ${o.isDuplicate ? `<div class="dup-note">${alasanDup}</div>` : ''}
             <div class="order-top">
               <span>${o.namaProduk} (${o.qty}x)${o.jobKe ? ' • Job #' + o.jobKe : ''}</span>
-              <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
+              <div style="display:flex; gap:5px; align-items:center;">
+                ${o.isDuplicate ? '<span class="pill pill-dup">DOBEL</span>' : ''}
+                <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
+              </div>
             </div>
             <div>Penerima: <b>${o.namaPenerima}</b> | APK: ${o.apk} | Harga CO: ${formatRp(o.hargaCo)}</div>
-            <div>ID: ${o.noPesanan} | Resi: ${o.noResi || '-'} | Alamat: ${o.alamat}</div>
+            <div>ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b> | Alamat: ${o.alamat}</div>
           </div>
           <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
             <span style="color:var(--primary); font-weight:700;">Komisi: ${terkunci ? formatRp(o.komisi) + ' (Terkunci)' : 'Menunggu Verifikasi Admin'}</span>
@@ -1398,12 +1496,14 @@
       const matchText = o.namaAsli.toLowerCase().includes(q) ||
         o.namaProduk.toLowerCase().includes(q) ||
         o.noPesanan.toLowerCase().includes(q) ||
+        (o.noResi && o.noResi.toLowerCase().includes(q)) ||
         (o.eventName && o.eventName.toLowerCase().includes(q)) ||
         (jobStr && ('job ' + jobStr).includes(q));
       const matchEv = evFilter === 'ALL' || o.eventName === evFilter;
       const matchJob = jobFilter === 'ALL' ||
         (jobFilter === '__NONE__' ? jobStr === '' : jobStr === jobFilter);
-      const matchSt = st === 'ALL' || o.ketPengiriman.toUpperCase() === st;
+      const matchSt = st === 'ALL' ||
+        (st === 'DUPLICATE' ? o.isDuplicate : o.ketPengiriman.toUpperCase() === st);
       return matchText && matchEv && matchJob && matchSt;
     });
 
@@ -1420,18 +1520,23 @@
 
     listEl.innerHTML = filtered.map(o => {
       const sudahVerif = Number(o.komisi || 0) > 0;
+      const cardClass = o.isDuplicate ? 'order-duplicate' : (sudahVerif ? 'order-verified' : 'order-unverified');
+      const alasanDup = getAlasanDuplikat(o);
+
       return `
-      <div class="order-row ${sudahVerif ? 'order-verified' : 'order-unverified'}">
+      <div class="order-row ${cardClass}">
         <div>
+          ${o.isDuplicate ? `<div class="dup-note">${alasanDup} (Baris Sheet #${o.rowNumber})</div>` : ''}
           <div class="order-top">
             <span>${o.namaAsli} • ${o.namaProduk}${o.jobKe ? ' (Job #' + o.jobKe + ')' : ''}</span>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              ${o.isDuplicate ? '<span class="pill pill-dup">⚠️ DOBEL</span>' : ''}
               <span class="pill pill-event">${o.eventName}</span>
               <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
               ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
             </div>
           </div>
-          <div>Penerima: ${o.namaPenerima} | ID: ${o.noPesanan} | Resi: ${o.noResi || '-'}</div>
+          <div>Penerima: ${o.namaPenerima} | ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b></div>
           <div>Harga CO: ${formatRp(o.hargaCo)} | DANA: ${o.noDana}</div>
         </div>
         <div class="row-2" style="margin-top:8px;">
@@ -2086,7 +2191,8 @@
         muatDataPortal();
       } else {
         statusDiv.style.color = '#dc2626';
-        statusDiv.innerText = 'Gagal: ' + res.pesan;
+        statusDiv.innerText = res.pesan;
+        alert(res.pesan);
       }
     } catch (e) {
       statusDiv.style.color = '#dc2626';
