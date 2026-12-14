@@ -206,6 +206,7 @@
     .form-group { margin-bottom: 12px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .row-4 { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; }
     label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #4a3c3c; }
     label span.req { color: #c53030; }
 
@@ -328,7 +329,8 @@
     #listAdminOrders,
     #listAdminKlaim,
     #listAdminMembers,
-    #listAdminJobs {
+    #listAdminJobs,
+    #listAdminEvents {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -371,6 +373,7 @@
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-wait { background: #fef3c7; color: #92400e; }
     .pill-job { background: var(--primary); color: #ffffff; }
+    .pill-event { background: #e0e7ff; color: #3730a3; }
 
     .job-member-chips {
       display: flex;
@@ -390,6 +393,14 @@
       color: var(--text-main);
     }
 
+    .new-event-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
     .edit-drawer {
       display: none;
       margin-top: 10px;
@@ -403,6 +414,7 @@
 
     @media (max-width: 860px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-4 { grid-template-columns: repeat(2, 1fr); }
       #items-container { grid-template-columns: 1fr; }
     }
 
@@ -411,6 +423,7 @@
       .container { padding: 14px; border-radius: 10px; }
       .row-2,
       .row-3,
+      .row-4,
       .stats-grid,
       .admin-finance-grid,
       #listPantauanMember,
@@ -418,7 +431,8 @@
       #listAdminOrders,
       #listAdminKlaim,
       #listAdminMembers,
-      #listAdminJobs {
+      #listAdminJobs,
+      #listAdminEvents {
         grid-template-columns: 1fr;
       }
       .nav-btn { padding: 8px 11px; font-size: 12px; }
@@ -492,6 +506,7 @@
   <!-- MENU ADMIN -->
   <div class="nav-tabs" id="adminNav" style="display:none;">
     <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim</button>
+    <button type="button" class="nav-btn" data-tab="tab-admin-events">Riwayat Per Event</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-jobs">Rekap Per Job</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee <span class="nav-badge" id="badgeAdminKlaim" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-admin-members">Pantau Akun Member</button>
@@ -603,8 +618,11 @@
 
   <!-- ADMIN 1: SEMUA PESANAN TIM -->
   <div class="tab-content" id="tab-admin-orders" style="display:none;">
-    <div class="row-3" style="margin-bottom:10px;">
+    <div class="row-4" style="margin-bottom:10px;">
       <input type="text" id="adminCariNama" placeholder="Cari nama member / produk / ID...">
+      <select id="adminFilterEvent">
+        <option value="ALL">Semua Event</option>
+      </select>
       <select id="adminFilterJob">
         <option value="ALL">Semua Job Ke</option>
       </select>
@@ -619,7 +637,42 @@
     <div id="listAdminOrders">Memuat semua pesanan...</div>
   </div>
 
-  <!-- ADMIN 1B: REKAP PENGELOMPOKAN PER JOB -->
+  <!-- ADMIN 1B: RIWAYAT PEMASUKAN PER EVENT (CABANG DALAM 1 SHEET) -->
+  <div class="tab-content" id="tab-admin-events" style="display:none;">
+    <div class="new-event-box">
+      <div style="font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">➕ Buka Pemisah Event Baru di Sheet Utama</div>
+      <div style="font-size:11px; color:#475569; margin-bottom:8px;">
+        Menambahkan baris pemisah <b>EVENT: [Nama Event]</b> di baris paling bawah sheet <code>12.12 desember 2026</code> tanpa membuat tab baru. Semua input member setelahnya otomatis masuk ke event baru ini.
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="text" id="inputNamaEventBaru" placeholder="Contoh: Payday Desember 2026 atau 1.1 Januari 2027">
+        <button type="button" class="btn-submit" id="btnTambahEventBaru" style="width:auto; white-space:nowrap; padding:9px 14px; font-size:12px;">Buat Pembatas Event</button>
+      </div>
+      <div id="statusEventBaruMsg" style="font-size:12px; font-weight:600; margin-top:6px;"></div>
+    </div>
+
+    <div class="admin-finance-grid">
+      <div class="fin-card">
+        <div class="fin-label" style="color:var(--primary);">Total Event Tercatat</div>
+        <div class="fin-val" id="admEventCount" style="color:var(--primary);">0 Event</div>
+        <div class="fin-sub" id="admEventTotalOrderSub" style="color:var(--text-muted);">0 total pesanan</div>
+      </div>
+      <div class="fin-card warn">
+        <div class="fin-label" style="color:#92400e;">Total Belanja / Pemasukan CO</div>
+        <div class="fin-val" id="admEventTotalCo" style="color:#b45309;">Rp0</div>
+        <div class="fin-sub" id="admEventTotalDiterimaSub" style="color:#78350f;">0 barang diterima</div>
+      </div>
+      <div class="fin-card ok">
+        <div class="fin-label" style="color:#166534;">Total Komisi Dikeluarkan</div>
+        <div class="fin-val" id="admEventTotalKomisi" style="color:#15803d;">Rp0</div>
+        <div class="fin-sub" id="admEventSelisihSub" style="color:#14532d;">Selisih CO - Komisi: Rp0</div>
+      </div>
+    </div>
+
+    <div id="listAdminEvents">Memuat riwayat per event...</div>
+  </div>
+
+  <!-- ADMIN 1C: REKAP PENGELOMPOKAN PER JOB -->
   <div class="tab-content" id="tab-admin-jobs" style="display:none;">
     <div class="admin-finance-grid">
       <div class="fin-card">
@@ -948,6 +1001,50 @@
     simpanPengumumanAdmin('');
   });
 
+  document.getElementById('btnTambahEventBaru').addEventListener('click', async () => {
+    const inputEl = document.getElementById('inputNamaEventBaru');
+    const msgEl = document.getElementById('statusEventBaruMsg');
+    const btn = document.getElementById('btnTambahEventBaru');
+    const namaEvent = inputEl.value.trim();
+
+    if (!namaEvent) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Isi nama event baru terlebih dahulu.';
+      return;
+    }
+    if (!confirm("Tambahkan pembatas '" + namaEvent + "' di bagian bawah sheet 12.12 desember 2026?")) return;
+
+    btn.disabled = true;
+    msgEl.style.color = '#786868';
+    msgEl.innerText = 'Menambahkan pembatas event...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminTambahPembatasEvent',
+          username: currentUser.username,
+          password: currentUser.password,
+          namaEvent: namaEvent
+        })
+      }).then(r => r.json());
+
+      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.innerText = res.pesan;
+      if (res.status === 'sukses') {
+        inputEl.value = '';
+        muatDataPortal();
+      }
+    } catch (e) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Gagal menambahkan event baru.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   async function muatDataPortal() {
     if (!currentUser) return;
     try {
@@ -966,8 +1063,10 @@
         cachedData = res;
         renderPengumuman();
         if (currentUser.role === 'ADMIN') {
+          isiDropdownFilterEvent();
           isiDropdownFilterJob();
           renderAdminOrders();
+          renderAdminEvents();
           renderAdminJobs();
           renderAdminKlaim();
           renderAdminMembers();
@@ -1228,6 +1327,32 @@
     `).join('');
   }
 
+  function isiDropdownFilterEvent() {
+    const sel = document.getElementById('adminFilterEvent');
+    if (!sel) return;
+    const valLama = sel.value;
+    const eventMap = new Map();
+
+    (cachedData.orders || []).forEach(o => {
+      if (o.eventName && !eventMap.has(o.eventName)) {
+        eventMap.set(o.eventName, o.eventOrder || 1);
+      }
+    });
+
+    const sortedEvents = Array.from(eventMap.entries()).sort((a, b) => b[1] - a[1]);
+    sel.innerHTML = '<option value="ALL">Semua Event</option>';
+    sortedEvents.forEach(([evName]) => {
+      const opt = document.createElement('option');
+      opt.value = evName;
+      opt.text = evName;
+      sel.appendChild(opt);
+    });
+
+    if (Array.from(sel.options).some(opt => opt.value === valLama)) {
+      sel.value = valLama;
+    }
+  }
+
   function isiDropdownFilterJob() {
     const sel = document.getElementById('adminFilterJob');
     if (!sel) return;
@@ -1262,6 +1387,7 @@
 
   function renderAdminOrders() {
     const q = document.getElementById('adminCariNama').value.toLowerCase();
+    const evFilter = document.getElementById('adminFilterEvent').value;
     const jobFilter = document.getElementById('adminFilterJob').value;
     const st = document.getElementById('adminFilterStatus').value;
     const listEl = document.getElementById('listAdminOrders');
@@ -1272,11 +1398,13 @@
       const matchText = o.namaAsli.toLowerCase().includes(q) ||
         o.namaProduk.toLowerCase().includes(q) ||
         o.noPesanan.toLowerCase().includes(q) ||
+        (o.eventName && o.eventName.toLowerCase().includes(q)) ||
         (jobStr && ('job ' + jobStr).includes(q));
+      const matchEv = evFilter === 'ALL' || o.eventName === evFilter;
       const matchJob = jobFilter === 'ALL' ||
         (jobFilter === '__NONE__' ? jobStr === '' : jobStr === jobFilter);
       const matchSt = st === 'ALL' || o.ketPengiriman.toUpperCase() === st;
-      return matchText && matchJob && matchSt;
+      return matchText && matchEv && matchJob && matchSt;
     });
 
     if (sumLineEl) {
@@ -1297,7 +1425,8 @@
         <div>
           <div class="order-top">
             <span>${o.namaAsli} • ${o.namaProduk}${o.jobKe ? ' (Job #' + o.jobKe + ')' : ''}</span>
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              <span class="pill pill-event">${o.eventName}</span>
               <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
               ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
             </div>
@@ -1320,6 +1449,125 @@
     `;
     }).join('');
   }
+
+  function renderAdminEvents() {
+    const listEl = document.getElementById('listAdminEvents');
+    if (!listEl) return;
+
+    const orders = cachedData.orders || [];
+    const evMap = {};
+    let totalCoAll = 0;
+    let totalKomisiAll = 0;
+    let totalDiterimaAll = 0;
+
+    orders.forEach(o => {
+      const evName = o.eventName || '12.12 desember 2026';
+      if (!evMap[evName]) {
+        evMap[evName] = {
+          eventName: evName,
+          eventOrder: o.eventOrder || 1,
+          totalOrder: 0,
+          totalQty: 0,
+          orderDiterima: 0,
+          totalCo: 0,
+          totalCoDiterima: 0,
+          totalKomisi: 0,
+          terverifikasi: 0,
+          members: new Set(),
+          jobs: new Set()
+        };
+      }
+
+      const grp = evMap[evName];
+      const hargaCo = Number(o.hargaCo || 0);
+      const komisi = Number(o.komisi || 0);
+      const qty = Number(o.qty || 1);
+      const isDiterima = (o.ketPengiriman || '').toUpperCase() === 'BARANG DITERIMA';
+
+      grp.totalOrder += 1;
+      grp.totalQty += qty;
+      grp.totalCo += hargaCo;
+      grp.totalKomisi += komisi;
+      if (komisi > 0) grp.terverifikasi += 1;
+      if (isDiterima) {
+        grp.orderDiterima += 1;
+        grp.totalCoDiterima += hargaCo;
+      }
+      if (o.namaAsli) grp.members.add(o.namaAsli);
+      if (o.jobKe) grp.jobs.add(o.jobKe);
+
+      totalCoAll += hargaCo;
+      totalKomisiAll += komisi;
+      if (isDiterima) totalDiterimaAll += 1;
+    });
+
+    const eventList = Object.values(evMap).sort((a, b) => b.eventOrder - a.eventOrder);
+
+    document.getElementById('admEventCount').innerText = eventList.length + ' Event';
+    document.getElementById('admEventTotalOrderSub').innerText = orders.length + ' total pesanan';
+    document.getElementById('admEventTotalCo').innerText = formatRp(totalCoAll);
+    document.getElementById('admEventTotalDiterimaSub').innerText = totalDiterimaAll + ' barang diterima';
+    document.getElementById('admEventTotalKomisi').innerText = formatRp(totalKomisiAll);
+    document.getElementById('admEventSelisihSub').innerText = 'Selisih CO - Komisi: ' + formatRp(totalCoAll - totalKomisiAll);
+
+    if (eventList.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada data event.</div>';
+      return;
+    }
+
+    listEl.innerHTML = eventList.map((ev, idx) => {
+      const isAktif = idx === 0;
+      const selisih = ev.totalCo - ev.totalKomisi;
+      const sortedJobs = Array.from(ev.jobs).sort((a, b) => Number(a) - Number(b));
+
+      return `
+        <div class="order-row ${isAktif ? 'order-verified' : ''}">
+          <div>
+            <div class="order-top">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="pill pill-event" style="font-size:11px; padding:4px 10px;">${ev.eventName}</span>
+                ${isAktif ? '<span class="pill pill-ok">EVENT AKTIF</span>' : ''}
+              </div>
+              <span style="font-size:11px; color:var(--text-muted);">${ev.terverifikasi}/${ev.totalOrder} Verif</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#ffffff; border:1px solid var(--primary-border); border-radius:8px; padding:9px; margin:8px 0;">
+              <div>
+                <div style="font-size:10px; color:var(--text-muted); font-weight:700;">TOTAL PEMASUKAN / CO</div>
+                <div style="font-size:14px; font-weight:800; color:#b45309;">${formatRp(ev.totalCo)}</div>
+                <div style="font-size:10px; color:#15803d;">Diterima: ${formatRp(ev.totalCoDiterima)}</div>
+              </div>
+              <div>
+                <div style="font-size:10px; color:var(--text-muted); font-weight:700;">TOTAL KOMISI MEMBER</div>
+                <div style="font-size:14px; font-weight:800; color:var(--primary);">${formatRp(ev.totalKomisi)}</div>
+                <div style="font-size:10px; color:var(--text-muted);">Selisih: <b>${formatRp(selisih)}</b></div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--text-muted);">
+              <span>Pesanan: <b style="color:var(--text-main);">${ev.totalOrder} order (${ev.totalQty} pcs)</b></span>
+              <span>Diterima: <b style="color:#15803d;">${ev.orderDiterima}/${ev.totalOrder}</b></span>
+              <span>Member: <b style="color:var(--text-main);">${ev.members.size} orang</b></span>
+              <span>Job: <b style="color:var(--text-main);">${sortedJobs.length > 0 ? sortedJobs.map(j => '#' + j).join(', ') : '-'}</b></span>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-small" onclick="bukaPesananEvent('${ev.eventName.replace(/'/g, "\\'")}')">Lihat Pesanan Event Ini →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.bukaPesananEvent = function(eventName) {
+    const selEv = document.getElementById('adminFilterEvent');
+    const selJob = document.getElementById('adminFilterJob');
+    if (selEv) selEv.value = eventName;
+    if (selJob) selJob.value = 'ALL';
+    renderAdminOrders();
+    switchTab('tab-admin-orders');
+  };
 
   function renderAdminJobs() {
     const listEl = document.getElementById('listAdminJobs');
@@ -1346,7 +1594,8 @@
           totalKomisi: 0,
           terverifikasi: 0,
           members: {},
-          produks: new Set()
+          produks: new Set(),
+          events: new Set()
         };
       }
 
@@ -1363,6 +1612,7 @@
       if (komisi > 0) grp.terverifikasi += 1;
       if (isDiterima) grp.orderDiterima += 1;
       if (o.namaProduk) grp.produks.add(o.namaProduk);
+      if (o.eventName) grp.events.add(o.eventName);
 
       const mName = o.namaAsli || 'Tanpa Nama';
       grp.members[mName] = (grp.members[mName] || 0) + 1;
@@ -1407,6 +1657,7 @@
     listEl.innerHTML = filtered.map(g => {
       const memberEntries = Object.entries(g.members).sort((a, b) => b[1] - a[1]);
       const prodList = Array.from(g.produks).slice(0, 3).join(', ') + (g.produks.size > 3 ? ' +' + (g.produks.size - 3) + ' lainnya' : '');
+      const eventList = Array.from(g.events).join(', ');
       const semuaVerif = g.totalOrder > 0 && g.terverifikasi === g.totalOrder;
 
       return `
@@ -1420,7 +1671,7 @@
               <span class="pill ${semuaVerif ? 'pill-ok' : 'pill-wait'}">${g.terverifikasi}/${g.totalOrder} Verif</span>
             </div>
             <div style="margin-bottom:4px;">
-              Produk: <b>${prodList || '-'}</b>
+              Event: <b>${eventList}</b> • Produk: <b>${prodList || '-'}</b>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--text-muted);">
               <span>Member: <b style="color:var(--text-main);">${memberEntries.length} orang</b></span>
@@ -1868,6 +2119,7 @@
   document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
   document.getElementById('filterStatusMember').addEventListener('change', renderMemberPantauan);
   document.getElementById('adminCariNama').addEventListener('input', renderAdminOrders);
+  document.getElementById('adminFilterEvent').addEventListener('change', renderAdminOrders);
   document.getElementById('adminFilterJob').addEventListener('change', renderAdminOrders);
   document.getElementById('adminFilterStatus').addEventListener('change', renderAdminOrders);
   document.getElementById('adminCariJob').addEventListener('input', renderAdminJobs);
