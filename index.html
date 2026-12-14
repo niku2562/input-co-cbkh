@@ -205,6 +205,7 @@
 
     .form-group { margin-bottom: 12px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #4a3c3c; }
     label span.req { color: #c53030; }
 
@@ -326,7 +327,8 @@
     #listRiwayatKlaim,
     #listAdminOrders,
     #listAdminKlaim,
-    #listAdminMembers {
+    #listAdminMembers,
+    #listAdminJobs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -368,6 +370,25 @@
     .pill { padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-wait { background: #fef3c7; color: #92400e; }
+    .pill-job { background: var(--primary); color: #ffffff; }
+
+    .job-member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--primary-border);
+    }
+
+    .job-chip {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      color: var(--text-main);
+    }
 
     .edit-drawer {
       display: none;
@@ -389,13 +410,15 @@
       body { padding: 8px; }
       .container { padding: 14px; border-radius: 10px; }
       .row-2,
+      .row-3,
       .stats-grid,
       .admin-finance-grid,
       #listPantauanMember,
       #listRiwayatKlaim,
       #listAdminOrders,
       #listAdminKlaim,
-      #listAdminMembers {
+      #listAdminMembers,
+      #listAdminJobs {
         grid-template-columns: 1fr;
       }
       .nav-btn { padding: 8px 11px; font-size: 12px; }
@@ -469,6 +492,7 @@
   <!-- MENU ADMIN -->
   <div class="nav-tabs" id="adminNav" style="display:none;">
     <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim</button>
+    <button type="button" class="nav-btn" data-tab="tab-admin-jobs">Rekap Per Job</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee <span class="nav-badge" id="badgeAdminKlaim" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-admin-members">Pantau Akun Member</button>
   </div>
@@ -579,8 +603,11 @@
 
   <!-- ADMIN 1: SEMUA PESANAN TIM -->
   <div class="tab-content" id="tab-admin-orders" style="display:none;">
-    <div class="row-2" style="margin-bottom:10px;">
-      <input type="text" id="adminCariNama" placeholder="Cari nama member / produk...">
+    <div class="row-3" style="margin-bottom:10px;">
+      <input type="text" id="adminCariNama" placeholder="Cari nama member / produk / ID...">
+      <select id="adminFilterJob">
+        <option value="ALL">Semua Job Ke</option>
+      </select>
       <select id="adminFilterStatus">
         <option value="ALL">Semua Status</option>
         <option value="BARANG DITERIMA">BARANG DITERIMA</option>
@@ -588,7 +615,38 @@
         <option value="DIKEMAS">DIKEMAS</option>
       </select>
     </div>
+    <div id="adminOrdersSummaryLine" style="font-size:11px; color:var(--text-muted); margin-bottom:10px;"></div>
     <div id="listAdminOrders">Memuat semua pesanan...</div>
+  </div>
+
+  <!-- ADMIN 1B: REKAP PENGELOMPOKAN PER JOB -->
+  <div class="tab-content" id="tab-admin-jobs" style="display:none;">
+    <div class="admin-finance-grid">
+      <div class="fin-card">
+        <div class="fin-label" style="color:var(--primary);">Total Kelompok Job</div>
+        <div class="fin-val" id="admTotalJobCount" style="color:var(--primary);">0 Job</div>
+        <div class="fin-sub" id="admJobOrderCount" style="color:var(--text-muted);">0 total pesanan</div>
+      </div>
+      <div class="fin-card warn">
+        <div class="fin-label" style="color:#92400e;">Total Belanja CO (Semua Job)</div>
+        <div class="fin-val" id="admJobTotalCo" style="color:#b45309;">Rp0</div>
+        <div class="fin-sub" style="color:#78350f;">Akumulasi harga CO tim</div>
+      </div>
+      <div class="fin-card ok">
+        <div class="fin-label" style="color:#166534;">Total Komisi (Semua Job)</div>
+        <div class="fin-val" id="admJobTotalKomisi" style="color:#15803d;">Rp0</div>
+        <div class="fin-sub" id="admJobDiterimaCount" style="color:#14532d;">0 barang diterima</div>
+      </div>
+    </div>
+
+    <div class="row-2" style="margin-bottom:12px;">
+      <input type="text" id="adminCariJob" placeholder="Cari nomor job atau nama member di dalam job...">
+      <select id="adminSortJob">
+        <option value="DESC">Urutkan: Job Terbaru (Terbesar)</option>
+        <option value="ASC">Urutkan: Job Terlama (Job #1 dulu)</option>
+      </select>
+    </div>
+    <div id="listAdminJobs">Memuat pengelompokan job...</div>
   </div>
 
   <!-- ADMIN 2: ANTREAN KLAIM FEE -->
@@ -651,9 +709,13 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Nama Penerima (di APK) <span class="req">*</span></label>
-        <input type="text" class="namaPenerima" required>
+        <label>Job Ke <span class="req">*</span></label>
+        <input type="number" inputmode="numeric" class="jobKe" min="1" step="1" placeholder="Contoh: 1" required>
       </div>
+    </div>
+    <div class="form-group">
+      <label>Nama Penerima (di APK) <span class="req">*</span></label>
+      <input type="text" class="namaPenerima" required>
     </div>
     <div class="row-2">
       <div class="form-group">
@@ -904,7 +966,9 @@
         cachedData = res;
         renderPengumuman();
         if (currentUser.role === 'ADMIN') {
+          isiDropdownFilterJob();
           renderAdminOrders();
+          renderAdminJobs();
           renderAdminKlaim();
           renderAdminMembers();
         } else {
@@ -943,7 +1007,7 @@
         <div class="order-row">
           <div>
             <div class="order-top">
-              <span>${o.namaProduk} (${o.qty}x)</span>
+              <span>${o.namaProduk} (${o.qty}x)${o.jobKe ? ' • Job #' + o.jobKe : ''}</span>
               <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
             </div>
             <div>Penerima: <b>${o.namaPenerima}</b> | APK: ${o.apk} | Harga CO: ${formatRp(o.hargaCo)}</div>
@@ -973,9 +1037,13 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Nama Penerima</label>
-                <input type="text" id="edPenerima_${r}" value="${o.namaPenerima}">
+                <label>Job Ke <span class="req">*</span></label>
+                <input type="number" inputmode="numeric" id="edJobKe_${r}" min="1" step="1" value="${o.jobKe || ''}">
               </div>
+            </div>
+            <div class="form-group">
+              <label>Nama Penerima</label>
+              <input type="text" id="edPenerima_${r}" value="${o.namaPenerima}">
             </div>
             <div class="row-2">
               <div class="form-group">
@@ -1058,9 +1126,14 @@
 
   window.simpanEditMember = async function(rowNumber) {
     const noResiVal = document.getElementById('edNoResi_' + rowNumber).value.trim();
+    const jobKeVal = cleanAngka(document.getElementById('edJobKe_' + rowNumber).value);
 
     if (!noResiVal) {
       alert('Nomer Resi wajib diisi dan tidak boleh kosong!');
+      return;
+    }
+    if (!jobKeVal || Number(jobKeVal) < 1) {
+      alert('Job Ke wajib diisi dengan angka minimal 1!');
       return;
     }
 
@@ -1079,6 +1152,7 @@
     const orderData = {
       rowNumber: rowNumber,
       apk: document.getElementById('edApk_' + rowNumber).value,
+      jobKe: Number(jobKeVal),
       namaPenerima: document.getElementById('edPenerima_' + rowNumber).value.trim(),
       namaProduk: document.getElementById('edProduk_' + rowNumber).value.trim(),
       qty: document.getElementById('edQty_' + rowNumber).value,
@@ -1154,18 +1228,62 @@
     `).join('');
   }
 
+  function isiDropdownFilterJob() {
+    const sel = document.getElementById('adminFilterJob');
+    if (!sel) return;
+    const valLama = sel.value;
+    const jobSet = new Set();
+    let adaTanpaJob = false;
+
+    (cachedData.orders || []).forEach(o => {
+      const j = (o.jobKe || '').toString().trim();
+      if (j) jobSet.add(j);
+      else adaTanpaJob = true;
+    });
+
+    const sortedJobs = Array.from(jobSet).sort((a, b) => Number(b) - Number(a));
+    sel.innerHTML = '<option value="ALL">Semua Job Ke</option>';
+    sortedJobs.forEach(j => {
+      const opt = document.createElement('option');
+      opt.value = j;
+      opt.text = 'Job #' + j;
+      sel.appendChild(opt);
+    });
+    if (adaTanpaJob) {
+      const optEmpty = document.createElement('option');
+      optEmpty.value = '__NONE__';
+      optEmpty.text = 'Tanpa Nomor Job';
+      sel.appendChild(optEmpty);
+    }
+    if (Array.from(sel.options).some(opt => opt.value === valLama)) {
+      sel.value = valLama;
+    }
+  }
+
   function renderAdminOrders() {
     const q = document.getElementById('adminCariNama').value.toLowerCase();
+    const jobFilter = document.getElementById('adminFilterJob').value;
     const st = document.getElementById('adminFilterStatus').value;
     const listEl = document.getElementById('listAdminOrders');
+    const sumLineEl = document.getElementById('adminOrdersSummaryLine');
 
     const filtered = cachedData.orders.filter(o => {
+      const jobStr = (o.jobKe || '').toString().trim();
       const matchText = o.namaAsli.toLowerCase().includes(q) ||
         o.namaProduk.toLowerCase().includes(q) ||
-        o.noPesanan.toLowerCase().includes(q);
+        o.noPesanan.toLowerCase().includes(q) ||
+        (jobStr && ('job ' + jobStr).includes(q));
+      const matchJob = jobFilter === 'ALL' ||
+        (jobFilter === '__NONE__' ? jobStr === '' : jobStr === jobFilter);
       const matchSt = st === 'ALL' || o.ketPengiriman.toUpperCase() === st;
-      return matchText && matchSt;
+      return matchText && matchJob && matchSt;
     });
+
+    if (sumLineEl) {
+      const totCo = filtered.reduce((acc, o) => acc + Number(o.hargaCo || 0), 0);
+      const totKom = filtered.reduce((acc, o) => acc + Number(o.komisi || 0), 0);
+      sumLineEl.innerHTML = `Menampilkan <b>${filtered.length}</b> pesanan | Total CO: <b>${formatRp(totCo)}</b> | Total Komisi: <b>${formatRp(totKom)}</b>`;
+    }
 
     if (filtered.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; padding:20px;">Tidak ada data pesanan.</div>';
@@ -1178,7 +1296,7 @@
       <div class="order-row ${sudahVerif ? 'order-verified' : 'order-unverified'}">
         <div>
           <div class="order-top">
-            <span>${o.namaAsli} • ${o.namaProduk}</span>
+            <span>${o.namaAsli} • ${o.namaProduk}${o.jobKe ? ' (Job #' + o.jobKe + ')' : ''}</span>
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
               ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
@@ -1202,6 +1320,132 @@
     `;
     }).join('');
   }
+
+  function renderAdminJobs() {
+    const listEl = document.getElementById('listAdminJobs');
+    if (!listEl) return;
+
+    const orders = cachedData.orders || [];
+    const jobMap = {};
+    let totalCoAll = 0;
+    let totalKomisiAll = 0;
+    let totalDiterimaAll = 0;
+
+    orders.forEach(o => {
+      const rawJob = (o.jobKe || '').toString().trim();
+      const key = rawJob !== '' ? rawJob : '__NONE__';
+      if (!jobMap[key]) {
+        jobMap[key] = {
+          jobKey: key,
+          jobLabel: rawJob !== '' ? 'Job #' + rawJob : 'Tanpa Nomor Job',
+          jobNum: rawJob !== '' ? Number(rawJob) : -1,
+          totalOrder: 0,
+          totalQty: 0,
+          orderDiterima: 0,
+          totalCo: 0,
+          totalKomisi: 0,
+          terverifikasi: 0,
+          members: {},
+          produks: new Set()
+        };
+      }
+
+      const grp = jobMap[key];
+      const hargaCo = Number(o.hargaCo || 0);
+      const komisi = Number(o.komisi || 0);
+      const qty = Number(o.qty || 1);
+      const isDiterima = (o.ketPengiriman || '').toUpperCase() === 'BARANG DITERIMA';
+
+      grp.totalOrder += 1;
+      grp.totalQty += qty;
+      grp.totalCo += hargaCo;
+      grp.totalKomisi += komisi;
+      if (komisi > 0) grp.terverifikasi += 1;
+      if (isDiterima) grp.orderDiterima += 1;
+      if (o.namaProduk) grp.produks.add(o.namaProduk);
+
+      const mName = o.namaAsli || 'Tanpa Nama';
+      grp.members[mName] = (grp.members[mName] || 0) + 1;
+
+      totalCoAll += hargaCo;
+      totalKomisiAll += komisi;
+      if (isDiterima) totalDiterimaAll += 1;
+    });
+
+    const allGroups = Object.values(jobMap);
+    const validJobCount = allGroups.filter(g => g.jobKey !== '__NONE__').length;
+    document.getElementById('admTotalJobCount').innerText = validJobCount + ' Job';
+    document.getElementById('admJobOrderCount').innerText = orders.length + ' total pesanan';
+    document.getElementById('admJobTotalCo').innerText = formatRp(totalCoAll);
+    document.getElementById('admJobTotalKomisi').innerText = formatRp(totalKomisiAll);
+    document.getElementById('admJobDiterimaCount').innerText = totalDiterimaAll + ' barang diterima';
+
+    const q = (document.getElementById('adminCariJob').value || '').toLowerCase().trim();
+    const sortDir = document.getElementById('adminSortJob').value;
+
+    const filtered = allGroups.filter(g => {
+      if (!q) return true;
+      const memberNames = Object.keys(g.members).join(' ').toLowerCase();
+      const prodNames = Array.from(g.produks).join(' ').toLowerCase();
+      return g.jobLabel.toLowerCase().includes(q) ||
+        g.jobKey.toLowerCase().includes(q) ||
+        memberNames.includes(q) ||
+        prodNames.includes(q);
+    });
+
+    filtered.sort((a, b) => {
+      if (a.jobKey === '__NONE__') return 1;
+      if (b.jobKey === '__NONE__') return -1;
+      return sortDir === 'ASC' ? (a.jobNum - b.jobNum) : (b.jobNum - a.jobNum);
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada kelompok job yang sesuai.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(g => {
+      const memberEntries = Object.entries(g.members).sort((a, b) => b[1] - a[1]);
+      const prodList = Array.from(g.produks).slice(0, 3).join(', ') + (g.produks.size > 3 ? ' +' + (g.produks.size - 3) + ' lainnya' : '');
+      const semuaVerif = g.totalOrder > 0 && g.terverifikasi === g.totalOrder;
+
+      return `
+        <div class="order-row ${semuaVerif ? 'order-verified' : ''}">
+          <div>
+            <div class="order-top">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="pill pill-job" style="font-size:11px; padding:4px 10px;">${g.jobLabel}</span>
+                <span>${g.totalOrder} Pesanan (${g.totalQty} pcs)</span>
+              </div>
+              <span class="pill ${semuaVerif ? 'pill-ok' : 'pill-wait'}">${g.terverifikasi}/${g.totalOrder} Verif</span>
+            </div>
+            <div style="margin-bottom:4px;">
+              Produk: <b>${prodList || '-'}</b>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--text-muted);">
+              <span>Member: <b style="color:var(--text-main);">${memberEntries.length} orang</b></span>
+              <span>Diterima: <b style="color:#15803d;">${g.orderDiterima}/${g.totalOrder}</b></span>
+              <span>Total CO: <b style="color:var(--text-main);">${formatRp(g.totalCo)}</b></span>
+              <span>Komisi: <b style="color:var(--primary);">${formatRp(g.totalKomisi)}</b></span>
+            </div>
+            <div class="job-member-chips">
+              ${memberEntries.map(([nama, jml]) => `<span class="job-chip">${nama}: <b>${jml}x</b></span>`).join('')}
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-small" onclick="bukaPesananJob('${g.jobKey}')">Lihat Pesanan ${g.jobLabel} →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.bukaPesananJob = function(jobKey) {
+    const sel = document.getElementById('adminFilterJob');
+    if (sel) sel.value = jobKey;
+    renderAdminOrders();
+    switchTab('tab-admin-orders');
+  };
 
   function renderAdminKlaim() {
     const listEl = document.getElementById('listAdminKlaim');
@@ -1429,6 +1673,7 @@
 
     if (dataSalinan) {
       card.querySelector('.apk').value = dataSalinan.apk;
+      card.querySelector('.jobKe').value = dataSalinan.jobKe || '';
       card.querySelector('.namaPenerima').value = dataSalinan.namaPenerima;
       pSel.value = dataSalinan.pSel;
       if (dataSalinan.pSel === '__MANUAL__') { pMan.style.display = 'block'; pMan.value = dataSalinan.pMan; }
@@ -1446,6 +1691,7 @@
     card.querySelector('.btn-duplikat').addEventListener('click', () => {
       tambahBaris({
         apk: card.querySelector('.apk').value,
+        jobKe: card.querySelector('.jobKe').value,
         namaPenerima: card.querySelector('.namaPenerima').value,
         pSel: pSel.value, pMan: pMan.value,
         qty: card.querySelector('.qty').value,
@@ -1536,6 +1782,7 @@
         const aSel = c.querySelector('.alamatSelect').value;
         const namaProduk = pSel === '__MANUAL__' ? c.querySelector('.produkManual').value.trim() : pSel;
         const alamat = aSel === '__MANUAL__' ? c.querySelector('.alamatManual').value.trim() : aSel;
+        const jobKe = cleanAngka(c.querySelector('.jobKe').value);
         const namaPenerima = c.querySelector('.namaPenerima').value.trim();
         const qty = c.querySelector('.qty').value;
         const hargaCo = cleanAngka(c.querySelector('.hargaCo').value);
@@ -1546,8 +1793,8 @@
         const file = c.querySelector('.ssFile').files[0];
         const hasReady = c.dataset.readyFileData && c.dataset.readyFileName;
 
-        if (!namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !noResi || !tglOrder || (!file && !hasReady)) {
-          alert('Lengkapi semua kolom wajib (*), termasuk Nomer Resi & Screenshot di Pesanan #' + (i + 1));
+        if (!jobKe || Number(jobKe) < 1 || !namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !noResi || !tglOrder || (!file && !hasReady)) {
+          alert('Lengkapi semua kolom wajib (*), termasuk Job Ke (angka minimal 1), Nomer Resi & Screenshot di Pesanan #' + (i + 1));
           btn.disabled = false;
           btn.innerText = 'Kirim Semua Data CO';
           return;
@@ -1556,7 +1803,9 @@
           ? { fileData: c.dataset.readyFileData, fileName: c.dataset.readyFileName }
           : await bacaFile(file);
         items.push({
-          apk: c.querySelector('.apk').value, namaPenerima, namaProduk, qty, alamat,
+          apk: c.querySelector('.apk').value,
+          jobKe: Number(jobKe),
+          namaPenerima, namaProduk, qty, alamat,
           hargaCo, hargaMax, noPesanan,
           noResi,
           ketPengiriman: c.querySelector('.ketPengiriman').value,
@@ -1619,7 +1868,10 @@
   document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
   document.getElementById('filterStatusMember').addEventListener('change', renderMemberPantauan);
   document.getElementById('adminCariNama').addEventListener('input', renderAdminOrders);
+  document.getElementById('adminFilterJob').addEventListener('change', renderAdminOrders);
   document.getElementById('adminFilterStatus').addEventListener('change', renderAdminOrders);
+  document.getElementById('adminCariJob').addEventListener('input', renderAdminJobs);
+  document.getElementById('adminSortJob').addEventListener('change', renderAdminJobs);
   document.getElementById('adminCariMember').addEventListener('input', renderAdminMembers);
   document.getElementById('adminFilterMemberSaldo').addEventListener('change', renderAdminMembers);
 
