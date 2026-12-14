@@ -877,6 +877,10 @@
                 <input type="text" id="edTglDiterima_${r}" value="${o.tglDiterima}">
               </div>
             </div>
+            <div class="form-group">
+           <label>Ganti Screenshot (Opsional — kosongkan jika foto lama sudah benar)</label>
+           <input type="file" id="edSsFile_${r}" accept="image/*">
+         </div>
             <div style="display:flex; gap:8px; margin-top:6px;">
               <button type="button" class="btn-submit" style="padding:8px; font-size:12px;" onclick="simpanEditMember(${r})">Simpan Perubahan</button>
               <button type="button" class="btn-logout" onclick="toggleEditMember(${r})">Batal</button>
@@ -901,6 +905,17 @@
       alert('Nomer Resi wajib diisi dan tidak boleh kosong!');
       return;
     }
+const edFileInput = document.getElementById('edSsFile_' + rowNumber);
+    const edFile = edFileInput && edFileInput.files ? edFileInput.files[0] : null;
+    let filePayload = { fileData: null, fileName: null };
+    if (edFile) {
+      try {
+        filePayload = await bacaFile(edFile);
+      } catch (err) {
+        alert('Foto pengganti gagal dibaca. Pilih ulang file screenshot lewat File Manager.');
+        return;
+      }
+    }
 
     const orderData = {
       rowNumber: rowNumber,
@@ -916,7 +931,9 @@
       ketPengiriman: document.getElementById('edKet_' + rowNumber).value,
       namaKurir: document.getElementById('edKurir_' + rowNumber).value.trim(),
       tglOrder: document.getElementById('edTglOrder_' + rowNumber).value.trim(),
-      tglDiterima: document.getElementById('edTglDiterima_' + rowNumber).value.trim()
+      tglDiterima: document.getElementById('edTglDiterima_' + rowNumber).value.trim(),
+      fileData: filePayload.fileData,
+      fileName: filePayload.fileName
     };
 
     const res = await fetch(API_URL, {
