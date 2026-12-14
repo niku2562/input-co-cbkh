@@ -81,6 +81,43 @@
       cursor: pointer;
     }
 
+    .announcement-banner {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      color: #78350f;
+    }
+
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+
+    .announcement-body {
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #451a03;
+    }
+
+    .admin-announce-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
     .nav-tabs {
       display: flex;
       gap: 8px;
@@ -104,6 +141,18 @@
     }
 
     .nav-btn.active { background: var(--primary); color: #ffffff; }
+
+    .nav-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
 
     .stats-grid {
       display: grid;
@@ -159,7 +208,7 @@
     label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #4a3c3c; }
     label span.req { color: #c53030; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       max-width: 100%;
       padding: 9px 11px;
@@ -172,6 +221,11 @@
       font-family: inherit;
     }
 
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
     input[type="date"] {
       display: block;
       width: 100%;
@@ -180,7 +234,7 @@
       -webkit-appearance: none;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(99, 74, 74, 0.14);
@@ -290,6 +344,18 @@
       justify-content: space-between;
     }
 
+    .order-verified {
+      background: #f0fdf4 !important;
+      border-color: #86efac !important;
+      border-left: 4px solid #16a34a !important;
+    }
+
+    .order-unverified {
+      background: #fffbeb !important;
+      border-color: #fde68a !important;
+      border-left: 4px solid #d97706 !important;
+    }
+
     .order-top {
       display: flex;
       justify-content: space-between;
@@ -368,6 +434,29 @@
     </div>
   </div>
 
+  <!-- BANNER PENGUMUMAN UNTUK MEMBER -->
+  <div class="announcement-banner" id="memberAnnouncementBox" style="display:none;">
+    <div class="announcement-header">
+      <span>📢 Pengumuman Admin CBKH</span>
+      <span id="memberAnnouncementTime" style="font-weight:500; font-size:10px;"></span>
+    </div>
+    <div class="announcement-body" id="memberAnnouncementText"></div>
+  </div>
+
+  <!-- KOTAK EDIT PENGUMUMAN UNTUK ADMIN -->
+  <div class="admin-announce-box" id="adminAnnouncementBox" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span style="font-size:12px; font-weight:700; color:var(--primary);">📢 Pengumuman ke Semua Portal Member</span>
+      <span id="adminAnnouncementTime" style="font-size:11px; color:var(--text-muted);"></span>
+    </div>
+    <textarea id="inputPengumumanAdmin" placeholder="Tulis pengumuman penting untuk semua member di sini (misal: info jadwal CO, batas input resi, atau info pencairan)..."></textarea>
+    <div style="display:flex; gap:8px; margin-top:8px; align-items:center;">
+      <button type="button" class="btn-submit" id="btnSimpanPengumuman" style="padding:8px 14px; font-size:12px; width:auto;">Simpan & Tayangkan</button>
+      <button type="button" class="btn-hapus" id="btnHapusPengumuman" style="padding:8px 12px; font-size:12px;">Hapus / Sembunyikan</button>
+      <span id="statusPengumumanMsg" style="font-size:12px; font-weight:600;"></span>
+    </div>
+  </div>
+
   <!-- MENU MEMBER -->
   <div class="nav-tabs" id="memberNav">
     <button type="button" class="nav-btn active" data-tab="tab-dashboard">Dashboard</button>
@@ -380,7 +469,7 @@
   <!-- MENU ADMIN -->
   <div class="nav-tabs" id="adminNav" style="display:none;">
     <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim</button>
-    <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee</button>
+    <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee <span class="nav-badge" id="badgeAdminKlaim" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-admin-members">Pantau Akun Member</button>
   </div>
 
@@ -636,7 +725,7 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec';
   let currentUser = null;
-  let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [] };
+  let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [], pengumuman: { teks: '', updatedAt: '' } };
   let masterData = { produk: [], alamat: [] };
 
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
@@ -665,10 +754,13 @@
     if (userObj.role === 'ADMIN') {
       document.getElementById('memberNav').style.display = 'none';
       document.getElementById('adminNav').style.display = 'flex';
+      document.getElementById('memberAnnouncementBox').style.display = 'none';
+      document.getElementById('adminAnnouncementBox').style.display = 'block';
       switchTab('tab-admin-orders');
     } else {
       document.getElementById('memberNav').style.display = 'flex';
       document.getElementById('adminNav').style.display = 'none';
+      document.getElementById('adminAnnouncementBox').style.display = 'none';
       document.getElementById('namaAsli').value = userObj.namaAsli;
       document.getElementById('noDana').value = userObj.noDana;
       document.getElementById('klaimTujuanDana').value = 'DANA - ' + userObj.noDana;
@@ -729,6 +821,71 @@
     }
   }
 
+  function renderPengumuman() {
+    const info = cachedData.pengumuman || { teks: '', updatedAt: '' };
+    if (currentUser && currentUser.role === 'ADMIN') {
+      document.getElementById('inputPengumumanAdmin').value = info.teks || '';
+      document.getElementById('adminAnnouncementTime').innerText = info.updatedAt ? 'Terakhir diubah: ' + info.updatedAt : 'Belum ada pengumuman aktif';
+    } else {
+      const box = document.getElementById('memberAnnouncementBox');
+      if (info.teks && info.teks.trim() !== '') {
+        document.getElementById('memberAnnouncementText').innerText = info.teks;
+        document.getElementById('memberAnnouncementTime').innerText = info.updatedAt ? 'Update: ' + info.updatedAt : '';
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+  }
+
+  async function simpanPengumumanAdmin(teksBaru) {
+    const msgEl = document.getElementById('statusPengumumanMsg');
+    const btnSave = document.getElementById('btnSimpanPengumuman');
+    const btnDel = document.getElementById('btnHapusPengumuman');
+    btnSave.disabled = true;
+    btnDel.disabled = true;
+    msgEl.style.color = '#786868';
+    msgEl.innerText = 'Menyimpan...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminSavePengumuman',
+          username: currentUser.username,
+          password: currentUser.password,
+          teks: teksBaru
+        })
+      }).then(r => r.json());
+
+      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.innerText = res.pesan;
+      if (res.status === 'sukses') {
+        muatDataPortal();
+        setTimeout(() => { msgEl.innerText = ''; }, 3500);
+      }
+    } catch (e) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Gagal menyimpan pengumuman.';
+    } finally {
+      btnSave.disabled = false;
+      btnDel.disabled = false;
+    }
+  }
+
+  document.getElementById('btnSimpanPengumuman').addEventListener('click', () => {
+    const teks = document.getElementById('inputPengumumanAdmin').value;
+    simpanPengumumanAdmin(teks);
+  });
+
+  document.getElementById('btnHapusPengumuman').addEventListener('click', () => {
+    if (!confirm('Hapus dan sembunyikan pengumuman dari portal semua member?')) return;
+    document.getElementById('inputPengumumanAdmin').value = '';
+    simpanPengumumanAdmin('');
+  });
+
   async function muatDataPortal() {
     if (!currentUser) return;
     try {
@@ -745,6 +902,7 @@
 
       if (res.status === 'sukses') {
         cachedData = res;
+        renderPengumuman();
         if (currentUser.role === 'ADMIN') {
           renderAdminOrders();
           renderAdminKlaim();
@@ -878,9 +1036,9 @@
               </div>
             </div>
             <div class="form-group">
-           <label>Ganti Screenshot (Opsional — kosongkan jika foto lama sudah benar)</label>
-           <input type="file" id="edSsFile_${r}" accept="image/*">
-         </div>
+              <label>Ganti Screenshot (Opsional — kosongkan jika foto lama sudah benar)</label>
+              <input type="file" id="edSsFile_${r}" accept="image/*">
+            </div>
             <div style="display:flex; gap:8px; margin-top:6px;">
               <button type="button" class="btn-submit" style="padding:8px; font-size:12px;" onclick="simpanEditMember(${r})">Simpan Perubahan</button>
               <button type="button" class="btn-logout" onclick="toggleEditMember(${r})">Batal</button>
@@ -905,7 +1063,8 @@
       alert('Nomer Resi wajib diisi dan tidak boleh kosong!');
       return;
     }
-const edFileInput = document.getElementById('edSsFile_' + rowNumber);
+
+    const edFileInput = document.getElementById('edSsFile_' + rowNumber);
     const edFile = edFileInput && edFileInput.files ? edFileInput.files[0] : null;
     let filePayload = { fileData: null, fileName: null };
     if (edFile) {
@@ -1013,12 +1172,17 @@ const edFileInput = document.getElementById('edSsFile_' + rowNumber);
       return;
     }
 
-    listEl.innerHTML = filtered.map(o => `
-      <div class="order-row">
+    listEl.innerHTML = filtered.map(o => {
+      const sudahVerif = Number(o.komisi || 0) > 0;
+      return `
+      <div class="order-row ${sudahVerif ? 'order-verified' : 'order-unverified'}">
         <div>
           <div class="order-top">
             <span>${o.namaAsli} • ${o.namaProduk}</span>
-            ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
+              ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+            </div>
           </div>
           <div>Penerima: ${o.namaPenerima} | ID: ${o.noPesanan} | Resi: ${o.noResi || '-'}</div>
           <div>Harga CO: ${formatRp(o.hargaCo)} | DANA: ${o.noDana}</div>
@@ -1035,11 +1199,24 @@ const edFileInput = document.getElementById('edSsFile_' + rowNumber);
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function renderAdminKlaim() {
     const listEl = document.getElementById('listAdminKlaim');
+    const badgeEl = document.getElementById('badgeAdminKlaim');
+    const pendingCount = cachedData.klaimList.filter(k => k.status === 'PENDING').length;
+
+    if (badgeEl) {
+      if (pendingCount > 0) {
+        badgeEl.innerText = pendingCount;
+        badgeEl.style.display = 'inline-block';
+      } else {
+        badgeEl.style.display = 'none';
+      }
+    }
+
     if (cachedData.klaimList.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; padding:20px;">Belum ada pengajuan klaim.</div>';
       return;
