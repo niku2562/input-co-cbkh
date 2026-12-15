@@ -5024,107 +5024,113 @@ RAM/ROM: 8/128GB"></textarea>
   // =========================================================================
   // AKUN MEMBER (3 WARNA: KUNING = ADA SALDO, HIJAU = SUDAH DIKLAIM SEMUA, ABU-ABU = BELUM PUNYA SALDO)
   // =========================================================================
-  function renderAdminMembers() {
-    const q = (document.getElementById('adminCariMember').value || '').toLowerCase();
-    const filterSaldo = document.getElementById('adminFilterMemberSaldo').value;
-    const listEl = document.getElementById('listAdminMembers');
-    const summaryEl = document.getElementById('adminMemberSummaryLine');
-    const allMembers = cachedData.memberStats || [];
+function renderAdminMembers() {
+  const q = (document.getElementById('adminCariMember').value || '').toLowerCase();
+  const filterSaldo = document.getElementById('adminFilterMemberSaldo').value;
+  const listEl = document.getElementById('listAdminMembers');
+  const summaryEl = document.getElementById('adminMemberSummaryLine');
+  const allMembers = cachedData.memberStats || [];
 
-    let sumBelumKlaim = 0, sumPending = 0, sumSudahDibayar = 0, countPunyaSaldo = 0;
+  let sumBelumKlaim = 0, sumPending = 0, sumSudahDibayar = 0, countPunyaSaldo = 0;
 
-    allMembers.forEach(m => {
-      const saldo = Number(m.saldoSiapKlaim || 0);
-      sumBelumKlaim += saldo;
-      sumPending += Number(m.totalPending || 0);
-      sumSudahDibayar += Number(m.totalCair || 0);
-      if (saldo > 0) countPunyaSaldo++;
-    });
+  allMembers.forEach(m => {
+    const saldo = Number(m.sisaSaldo ?? m.saldoSiapKlaim ?? 0);
+    const pendingVal = Number(m.pending ?? m.totalPending ?? 0);
+    const cairVal = Number(m.sudahCair ?? m.totalCair ?? 0);
 
-    document.getElementById('admTotalBelumKlaim').innerText = formatRp(sumBelumKlaim);
-    document.getElementById('admCountPunyaSaldo').innerText = countPunyaSaldo + ' member punya saldo';
-    document.getElementById('admTotalPendingKlaim').innerText = formatRp(sumPending);
-    document.getElementById('admTotalSudahDibayar').innerText = formatRp(sumSudahDibayar);
+    sumBelumKlaim += saldo;
+    sumPending += pendingVal;
+    sumSudahDibayar += cairVal;
+    if (saldo > 0) countPunyaSaldo++;
+  });
 
-    const filtered = allMembers.filter(m => {
-      const matchText = (m.namaAsli || '').toLowerCase().includes(q) || (m.username || '').toLowerCase().includes(q) || (m.noDana || '').toLowerCase().includes(q);
-      const saldo = Number(m.saldoSiapKlaim || 0);
-      const totalKomisi = Number(m.totalKomisiSemua || 0);
-      const totalCair = Number(m.totalCair || 0);
-      const sudahDiklaimSemua = (saldo === 0 && (totalKomisi > 0 || totalCair > 0));
-      const belumPunyaSaldo = (saldo === 0 && totalKomisi === 0 && totalCair === 0);
+  document.getElementById('admTotalBelumKlaim').innerText = formatRp(sumBelumKlaim);
+  document.getElementById('admCountPunyaSaldo').innerText = countPunyaSaldo + ' member punya saldo';
+  document.getElementById('admTotalPendingKlaim').innerText = formatRp(sumPending);
+  document.getElementById('admTotalSudahDibayar').innerText = formatRp(sumSudahDibayar);
 
-      let matchSaldo = true;
-      if (filterSaldo === 'ADA_SALDO') matchSaldo = saldo > 0;
-      else if (filterSaldo === 'SUDAH_CAIR') matchSaldo = sudahDiklaimSemua;
-      else if (filterSaldo === 'BELUM_ORDER') matchSaldo = belumPunyaSaldo;
-      return matchText && matchSaldo;
-    });
+  const filtered = allMembers.filter(m => {
+    const matchText = (m.namaAsli || '').toLowerCase().includes(q) ||
+                      (m.username || '').toLowerCase().includes(q) ||
+                      (m.noDana || '').toLowerCase().includes(q);
+    const saldo = Number(m.sisaSaldo ?? m.saldoSiapKlaim ?? 0);
+    const totalKomisi = Number(m.komisiDiterima ?? m.totalKomisiSemua ?? 0);
+    const totalCair = Number(m.sudahCair ?? m.totalCair ?? 0);
+    const sudahDiklaimSemua = (saldo === 0 && (totalKomisi > 0 || totalCair > 0));
+    const belumPunyaSaldo = (saldo === 0 && totalKomisi === 0 && totalCair === 0);
 
-    if (summaryEl) summaryEl.innerText = 'Menampilkan ' + filtered.length + ' dari ' + allMembers.length + ' akun member.';
+    let matchSaldo = true;
+    if (filterSaldo === 'ADA_SALDO') matchSaldo = saldo > 0;
+    else if (filterSaldo === 'SUDAH_CAIR') matchSaldo = sudahDiklaimSemua;
+    else if (filterSaldo === 'BELUM_ORDER') matchSaldo = belumPunyaSaldo;
+    return matchText && matchSaldo;
+  });
 
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada akun member yang cocok.</div>';
-      return;
+  if (summaryEl) summaryEl.innerText = 'Menampilkan ' + filtered.length + ' dari ' + allMembers.length + ' akun member.';
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada akun member yang cocok.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(m => {
+    const saldo = Number(m.sisaSaldo ?? m.saldoSiapKlaim ?? 0);
+    const pendingVal = Number(m.pending ?? m.totalPending ?? 0);
+    const totalKomisi = Number(m.komisiDiterima ?? m.totalKomisiSemua ?? 0);
+    const totalCair = Number(m.sudahCair ?? m.totalCair ?? 0);
+    const sudahDiklaimSemua = (saldo === 0 && (totalKomisi > 0 || totalCair > 0));
+    const safeNama = (m.namaAsli || '').replace(/'/g, "\\'");
+
+    let cardClass = 'order-neutral';
+    let pillClass = 'pill-neutral';
+    let pillText = 'Belum Punya Saldo';
+
+    if (saldo > 0) {
+      cardClass = 'order-unverified';
+      pillClass = 'pill-wait';
+      pillText = 'Saldo: ' + formatRp(saldo);
+    } else if (sudahDiklaimSemua) {
+      cardClass = 'order-verified';
+      pillClass = 'pill-ok';
+      pillText = 'Sudah Diklaim Semua (Rp0)';
     }
 
-    listEl.innerHTML = filtered.map(m => {
-      const saldo = Number(m.saldoSiapKlaim || 0);
-      const totalKomisi = Number(m.totalKomisiSemua || 0);
-      const totalCair = Number(m.totalCair || 0);
-      const sudahDiklaimSemua = (saldo === 0 && (totalKomisi > 0 || totalCair > 0));
-      const safeNama = (m.namaAsli || '').replace(/'/g, "\\'");
-
-      let cardClass = 'order-neutral';
-      let pillClass = 'pill-neutral';
-      let pillText = 'Belum Punya Saldo';
-
-      if (saldo > 0) {
-        cardClass = 'order-unverified';
-        pillClass = 'pill-wait';
-        pillText = 'Saldo: ' + formatRp(saldo);
-      } else if (sudahDiklaimSemua) {
-        cardClass = 'order-verified';
-        pillClass = 'pill-ok';
-        pillText = 'Sudah Diklaim Semua (Rp0)';
-      }
-
-      return `
-        <div class="order-row card-spacious ${cardClass}">
-          <div>
-            <div class="order-top">
-              <div>
-                <span style="font-size:15px;">${m.namaAsli}</span>
-                <span style="color:var(--text-muted); font-weight:500; font-size:12.5px;"> (@${m.username})</span>
-              </div>
-              <span class="pill ${pillClass}">${pillText}</span>
+    return `
+      <div class="order-row card-spacious ${cardClass}">
+        <div>
+          <div class="order-top">
+            <div>
+              <span style="font-size:15px;">${m.namaAsli}</span>
+              <span style="color:var(--text-muted); font-weight:500; font-size:12.5px;"> (@${m.username})</span>
             </div>
-            <div style="color:var(--text-muted); margin-bottom:10px; font-size:13px;">
-              DANA: <b style="color:var(--slate-deep);">${m.noDana || '-'}</b> • Total Order: <b>${m.totalOrder}</b> (${m.orderDiterima} diterima)
-            </div>
-            <div class="row-3 stat-strip" style="background:rgba(255,255,255,0.82); border:1px solid rgba(44,64,61,0.12);">
-              <div>
-                <div style="color:var(--text-muted); font-size:11.5px;">Belum Diklaim</div>
-                <div class="stat-strip-val" style="font-weight:800; color:${saldo > 0 ? '#A16207' : 'var(--text-muted)'};">${formatRp(saldo)}</div>
-              </div>
-              <div>
-                <div style="color:var(--text-muted); font-size:11.5px;">Pending Klaim</div>
-                <div class="stat-strip-val" style="font-weight:800; color:var(--gold-dark);">${formatRp(m.totalPending)}</div>
-              </div>
-              <div>
-                <div style="color:var(--text-muted); font-size:11.5px;">Sudah Dibayar</div>
-                <div class="stat-strip-val" style="font-weight:800; color:var(--verif-green);">${formatRp(totalCair)}</div>
-              </div>
-            </div>
+            <span class="pill ${pillClass}">${pillText}</span>
           </div>
-          <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(44, 64, 61, 0.14); display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:12px; color:var(--text-muted);">Total Komisi: <b>${formatRp(totalKomisi)}</b></span>
-            <button type="button" class="btn-pill-view" onclick="bukaPesananMemberDariAdmin('${safeNama}')">Lihat Pesanan →</button>
+          <div style="color:var(--text-muted); margin-bottom:10px; font-size:13px;">
+            DANA: <b style="color:var(--slate-deep);">${m.noDana || '-'}</b> • Total Order: <b>${m.totalOrder}</b> (${m.orderDiterima} diterima)
+          </div>
+          <div class="row-3 stat-strip" style="background:rgba(255,255,255,0.82); border:1px solid rgba(44,64,61,0.12);">
+            <div>
+              <div style="color:var(--text-muted); font-size:11.5px;">Belum Diklaim</div>
+              <div class="stat-strip-val" style="font-weight:800; color:${saldo > 0 ? '#A16207' : 'var(--text-muted)'};">${formatRp(saldo)}</div>
+            </div>
+            <div>
+              <div style="color:var(--text-muted); font-size:11.5px;">Pending Klaim</div>
+              <div class="stat-strip-val" style="font-weight:800; color:var(--gold-dark);">${formatRp(pendingVal)}</div>
+            </div>
+            <div>
+              <div style="color:var(--text-muted); font-size:11.5px;">Sudah Dibayar</div>
+              <div class="stat-strip-val" style="font-weight:800; color:var(--verif-green);">${formatRp(totalCair)}</div>
+            </div>
           </div>
         </div>
-      `;
-    }).join('');
-  }
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(44, 64, 61, 0.14); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:12px; color:var(--text-muted);">Total Komisi: <b>${formatRp(totalKomisi)}</b></span>
+          <button type="button" class="btn-pill-view" onclick="bukaPesananMemberDariAdmin('${safeNama}')">Lihat Pesanan →</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
   window.simpanVerifikasiAdmin = async function(rowNumber) {
     const ket = document.getElementById('admKet_' + rowNumber).value;
