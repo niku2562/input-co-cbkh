@@ -10,70 +10,136 @@
       --primary-dark: #4E0913;
       --primary-soft: #FDF2F4;
       --primary-border: #E5C8CC;
-      --accent-gold: #D9A05B;
-      --bg-body: #F8F4F5;
+      --accent-blue: #007AFF;
+      --bg-body: #F5F5F7;
+      --sidebar-bg: #FBFBFD;
       --surface: #FFFFFF;
-      --text-main: #2D2222;
-      --text-muted: #786868;
-      --success: #16a34a;
-      --warning: #d97706;
-      --danger: #dc2626;
+      --text-main: #1D1D1F;
+      --text-muted: #6E6E73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --success: #28CD41;
+      --success-dark: #15803d;
+      --warning: #FF9500;
+      --danger: #FF3B30;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background-color: var(--bg-body); color: var(--text-main); padding-bottom: 50px; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 16px 20px;
+    body {
+      margin: 0;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      padding-bottom: 40px;
+    }
+
+    /* SHELL LAYOUT: MOBILE TOP BAR + PC FIXED SIDEBAR */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar-pc {
+      display: none;
+    }
+
+    .main-viewport {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-mobile {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(78, 9, 19, 0.2);
     }
-    .header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
-    .header p { margin: 3px 0 0; font-size: 11px; color: #f3d5d9; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FDE68A;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.3px;
+      flex-shrink: 0;
+    }
+
+    .header-mobile h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .badge-role {
-      background: rgba(217, 160, 91, 0.22);
-      border: 1px solid rgba(217, 160, 91, 0.55);
-      color: #fde68a;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
       padding: 2px 7px;
-      border-radius: 99px;
+      border-radius: 6px;
       font-size: 10px;
       font-weight: 700;
-      margin-left: 6px;
+      letter-spacing: 0.3px;
     }
 
     .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(22, 163, 74, 0.22);
-      border: 1px solid rgba(134, 239, 172, 0.45);
-      color: #dcfce7;
+      background: rgba(40, 205, 65, 0.12);
+      color: #15803d;
       padding: 2px 8px;
       border-radius: 99px;
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 600;
     }
     .live-pill.paused {
-      background: rgba(217, 119, 6, 0.25);
-      border-color: rgba(253, 224, 71, 0.45);
-      color: #fef08a;
+      background: rgba(255, 149, 0, 0.14);
+      color: #b45309;
     }
     .live-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #4ade80;
+      background: #28CD41;
       animation: pulseLive 1.8s infinite;
     }
     .live-pill.paused .live-dot {
-      background: #facc15;
+      background: #FF9500;
       animation: none;
     }
     @keyframes pulseLive {
@@ -81,60 +147,38 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    .toast-stack {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      left: 16px;
-      max-width: 440px;
-      margin: 0 auto;
-      z-index: 9999;
+    /* NAVIGASI HP */
+    .nav-bar-mobile {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .toast-card {
-      pointer-events: auto;
-      background: #2D2222;
-      color: #ffffff;
-      border-left: 4px solid #4ade80;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 12px;
-      line-height: 1.45;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .toast-card.warn { border-left-color: #facc15; }
-    .toast-card.info { border-left-color: #60a5fa; }
-
-    .nav-bar {
-      display: flex;
-      background: var(--surface);
-      border-bottom: 1px solid var(--primary-border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
       overflow-x: auto;
       position: sticky;
-      top: 63px;
-      z-index: 15;
+      top: 59px;
+      z-index: 20;
+      padding: 0 8px;
+      scrollbar-width: none;
     }
+    .nav-bar-mobile::-webkit-scrollbar { display: none; }
+
     .nav-btn {
-      flex: 1;
-      padding: 12px 10px;
+      padding: 11px 12px;
       border: none;
       background: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       white-space: nowrap;
-      border-bottom: 3px solid transparent;
-      transition: 0.15s;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s;
     }
-    .nav-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #fffafb; }
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
     .nav-badge {
       background: var(--danger);
       color: white;
@@ -145,7 +189,7 @@
       font-weight: 700;
     }
     .nav-badge-green {
-      background: var(--success);
+      background: var(--success-dark);
       color: white;
       font-size: 10px;
       padding: 1px 6px;
@@ -154,64 +198,267 @@
       font-weight: 700;
     }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    /* LAYOUT PC LEBAR PENUH (APPLE APP STORE STYLE) */
+    @media (min-width: 1024px) {
+      body { padding-bottom: 24px; }
+      .header-mobile, .nav-bar-mobile { display: none !important; }
+
+      .sidebar-pc {
+        display: flex;
+        flex-direction: column;
+        width: 260px;
+        flex-shrink: 0;
+        background: var(--sidebar-bg);
+        border-right: 1px solid var(--hairline);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 20px 14px;
+        justify-content: space-between;
+        z-index: 30;
+      }
+
+      .sb-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 8px 16px;
+      }
+      .sb-brand-title {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--text-main);
+      }
+      .sb-brand-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+
+      .sb-search-box {
+        position: relative;
+        margin-bottom: 16px;
+      }
+      .sb-search-box input {
+        background: rgba(118, 118, 128, 0.1);
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 13px;
+        color: var(--text-main);
+      }
+      .sb-search-box input:focus {
+        background: #FFFFFF;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(114, 16, 30, 0.12);
+      }
+
+      .sb-group-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        padding: 8px 10px 4px;
+        letter-spacing: 0.2px;
+      }
+
+      .sb-menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .sb-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 11px;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.12s;
+      }
+      .sb-item:hover {
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .sb-item.active {
+        background: rgba(114, 16, 30, 0.1);
+        color: var(--primary);
+        font-weight: 700;
+      }
+      .sb-item-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .sb-icon {
+        font-size: 15px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .sb-footer {
+        border-top: 1px solid var(--hairline);
+        padding-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .pc-topbar {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 28px 12px;
+        border-bottom: 1px solid var(--hairline);
+        background: rgba(245, 245, 247, 0.85);
+        backdrop-filter: blur(16px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+    }
+
+    .pc-topbar { display: none; }
+    .pc-page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    /* CONTAINER LEBAR PENUH DI PC */
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    @media (min-width: 1024px) {
+      .container {
+        padding: 20px 28px;
+      }
+    }
+
     .card {
       background: var(--surface);
-      border-radius: 14px;
+      border-radius: var(--radius-lg);
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(114, 16, 30, 0.05);
-      border: 1px solid #EFE4E6;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--hairline);
     }
-    .section-title { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 12px; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* GRID MULTI-KOLOM DI LAYAR LEBAR PC */
+    .cards-grid-pc {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid-pc {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1360px) {
+      .cards-grid-pc {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .input-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 1024px) {
+      .input-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
     .ann-card {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #f59e0b;
-      border-left: 4px solid #d97706;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: #FFFBEB;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid #F59E0B;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
     .ann-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #92400e;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400E;
     }
     .ann-body {
-      font-size: 12.5px;
-      color: #451a03;
+      font-size: 13px;
+      color: #451A03;
       line-height: 1.5;
       white-space: pre-wrap;
     }
 
     .dup-alert-banner {
-      background: #fef2f2;
-      border: 1.5px solid #ef4444;
-      border-left: 5px solid #dc2626;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: #FEF2F2;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .dup-alert-title { font-size: 13px; font-weight: 800; color: #991b1b; margin-bottom: 2px; }
-    .dup-alert-desc { font-size: 11.5px; color: #7f1d1d; line-height: 1.4; }
+    .dup-alert-title { font-size: 13px; font-weight: 700; color: #991B1B; margin-bottom: 2px; }
+    .dup-alert-desc { font-size: 12px; color: #7F1D1D; }
 
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .stats-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
     .stat-box {
       background: var(--surface);
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #EFE4E6;
-      transition: transform 0.12s, box-shadow 0.12s;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s;
     }
     .stat-box.primary {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -219,38 +466,39 @@
       border: none;
     }
     .stat-box.clickable { cursor: pointer; }
-    .stat-box.clickable:active { transform: scale(0.98); }
-    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-    .stat-box.primary .stat-label { color: #f3d5d9; }
-    .stat-val { font-size: 17px; font-weight: 700; color: var(--text-main); }
+    .stat-box.clickable:hover { transform: translateY(-1px); }
+    .stat-label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+    .stat-box.primary .stat-label { color: rgba(255, 255, 255, 0.8); }
+    .stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; color: var(--text-main); }
     .stat-box.primary .stat-val { color: #ffffff; }
-    .stat-sub { font-size: 10px; margin-top: 4px; opacity: 0.9; }
+    .stat-sub { font-size: 11px; margin-top: 4px; opacity: 0.85; }
 
     .form-group { margin-bottom: 11px; }
-    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #4A3B3B; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #3A3A3C; }
     .req { color: var(--danger); }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 11px;
-      border: 1px solid #D8C7CA;
-      border-radius: 9px;
-      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
       background-color: #FFFFFF;
       color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(114, 16, 30, 0.12);
     }
-    input[readonly] { background-color: #F4ECEE; color: var(--text-muted); font-weight: 600; }
+    input[readonly] { background-color: #F2F2F7; color: var(--text-muted); font-weight: 600; }
 
     .picker-trigger {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #D8C7CA;
-      border-radius: 9px;
+      padding: 9px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: var(--radius-sm);
       font-size: 13.5px;
       background-color: #FFFFFF;
       color: var(--text-main);
@@ -260,13 +508,9 @@
       gap: 8px;
       cursor: pointer;
       text-align: left;
-      min-height: 41px;
-      transition: 0.15s;
+      min-height: 39px;
     }
-    .picker-trigger:hover, .picker-trigger:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(114, 16, 30, 0.12);
-    }
+    .picker-trigger:hover { border-color: var(--primary); }
     .picker-trigger-text {
       flex: 1;
       overflow: hidden;
@@ -274,15 +518,15 @@
       white-space: nowrap;
       font-weight: 600;
     }
-    .picker-placeholder { color: #9a8888; font-weight: 400; }
+    .picker-placeholder { color: #8E8E93; font-weight: 400; }
     .picker-arrow { color: var(--primary); font-size: 11px; flex-shrink: 0; font-weight: 700; }
 
     .ss-upload-box {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px dashed #c9aeb3;
+      border: 1.5px dashed rgba(114, 16, 30, 0.35);
       border-radius: 10px;
-      background: #fffafb;
+      background: #FFFDFD;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -291,8 +535,8 @@
     }
     .ss-upload-box.has-file {
       border-style: solid;
-      border-color: #16a34a;
-      background: #f0fdf4;
+      border-color: #28CD41;
+      background: #F0FDF4;
     }
     .ss-preview-wrap {
       margin-top: 8px;
@@ -300,23 +544,26 @@
       align-items: center;
       gap: 10px;
       background: #ffffff;
-      border: 1px solid #bbf7d0;
+      border: 1px solid #BBF7D0;
       border-radius: 9px;
       padding: 7px 10px;
     }
     .ss-thumb {
-      width: 46px;
-      height: 46px;
-      border-radius: 7px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
       object-fit: cover;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #E5E5EA;
       flex-shrink: 0;
     }
 
+    /* CUSTOM DIALOG & PICKER MODALS (MENGGANTIKAN ALERT HITAM BROWSER) */
     .picker-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(30, 10, 14, 0.55);
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 999;
       display: none;
       align-items: flex-end;
@@ -328,17 +575,78 @@
     .picker-modal {
       background: #FFFFFF;
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 82vh;
       border-radius: 18px 18px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
     @media (min-width: 640px) {
       .picker-modal { border-radius: 16px; max-height: 78vh; }
     }
+
+    .dialog-modal {
+      background: #FFFFFF;
+      width: calc(100% - 32px);
+      max-width: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      margin: auto;
+      animation: popDialog 0.16s ease-out;
+    }
+    @keyframes popDialog {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .dialog-body {
+      padding: 22px 20px 18px;
+      text-align: center;
+    }
+    .dialog-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .dialog-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 6px;
+    }
+    .dialog-msg {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .dialog-actions {
+      display: flex;
+      border-top: 1px solid var(--hairline);
+    }
+    .dialog-btn {
+      flex: 1;
+      padding: 13px 10px;
+      border: none;
+      background: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .dialog-btn:hover { background: #F5F5F7; }
+    .dialog-btn + .dialog-btn { border-left: 1px solid var(--hairline); }
+    .dialog-btn.primary { color: var(--primary); font-weight: 700; }
+    .dialog-btn.danger { color: var(--danger); font-weight: 700; }
+
     .picker-header {
       padding: 14px 16px;
       background: var(--primary);
@@ -347,21 +655,21 @@
       justify-content: space-between;
       align-items: center;
     }
-    .picker-header h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .picker-header h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
     .picker-close {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border: none;
       color: #ffffff;
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
     .picker-search-box {
       padding: 10px 14px;
-      background: #fdf8f9;
-      border-bottom: 1px solid var(--primary-border);
+      background: #F9F9FB;
+      border-bottom: 1px solid var(--hairline);
     }
     .picker-list {
       overflow-y: auto;
@@ -371,9 +679,9 @@
       gap: 8px;
     }
     .picker-item {
-      border: 1px solid #eadce0;
+      border: 1px solid var(--hairline);
       background: #ffffff;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 12px;
       cursor: pointer;
       display: flex;
@@ -381,349 +689,193 @@
       align-items: center;
       gap: 10px;
       text-align: left;
-      transition: 0.12s;
       width: 100%;
     }
-    .picker-item:hover, .picker-item:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-    .picker-item.selected {
-      background: var(--primary-soft);
-      border: 1.5px solid var(--primary);
-    }
-    .picker-item.manual-opt {
-      background: #fffbeb;
-      border: 1px dashed #d97706;
-      color: #92400e;
-      font-weight: 700;
-      justify-content: center;
-    }
-    .job-badge-pill {
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 7px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .picker-item:hover { background: var(--primary-soft); border-color: var(--primary-border); }
+    .picker-item.selected { background: var(--primary-soft); border: 1.5px solid var(--primary); }
+    .picker-item.manual-opt { background: #FFFBEB; border: 1px dashed #D97706; color: #92400E; font-weight: 700; justify-content: center; }
+    .job-badge-pill { background: var(--primary); color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; white-space: nowrap; flex-shrink: 0; }
     .job-item-main { flex: 1; min-width: 0; }
-    .job-item-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.35;
-      word-break: break-word;
-    }
-    .ram-tag {
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 99px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .apk-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .job-item-title { font-size: 13px; font-weight: 600; color: var(--text-main); line-height: 1.35; }
+    .ram-tag { background: #F2F2F7; color: #3A3A3C; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+    .apk-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
     .cal-body { padding: 14px 16px 18px; }
     .cal-quick-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .cal-quick-btn {
-      flex: 1;
-      padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--primary-border);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cal-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .cal-nav-btn {
-      background: #f4ecee;
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .cal-month-label { font-size: 14px; font-weight: 800; color: var(--text-main); }
+    .cal-quick-btn { flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--primary-border); background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-nav-btn { background: #F2F2F7; border: none; color: var(--primary); border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .cal-month-label { font-size: 14px; font-weight: 700; color: var(--text-main); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
-    .cal-dow { font-size: 11px; font-weight: 700; color: var(--text-muted); padding-bottom: 4px; }
-    .cal-day {
-      padding: 9px 0;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: #fdfafb;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-    .cal-day:hover { background: var(--primary-soft); border-color: var(--primary-border); }
-    .cal-day.today { border-color: var(--primary); color: var(--primary); font-weight: 800; }
-    .cal-day.selected { background: var(--primary); color: #ffffff; font-weight: 800; }
+    .cal-dow { font-size: 11px; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; }
+    .cal-day { padding: 8px 0; border-radius: 8px; border: 1px solid transparent; background: #F9F9FB; font-size: 13px; font-weight: 600; color: var(--text-main); cursor: pointer; }
+    .cal-day.today { border-color: var(--primary); color: var(--primary); }
+    .cal-day.selected { background: var(--primary); color: #ffffff; }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #F3E8EA;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; margin-bottom: 12px; }
     .card-title { font-weight: 700; color: var(--primary); font-size: 14px; }
 
-    .btn-hapus {
-      background: #fee2e2;
-      color: var(--danger);
-      border: none;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-duplikat {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-right: 4px;
-    }
-    .btn-tambah {
-      width: 100%;
-      background-color: var(--surface);
-      color: var(--primary);
-      border: 2px dashed var(--primary);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
+    .btn-hapus { background: rgba(255, 59, 48, 0.1); color: var(--danger); border: none; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .btn-duplikat { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+    .btn-tambah { width: 100%; background-color: var(--surface); color: var(--primary); border: 1.5px dashed var(--primary); padding: 11px; border-radius: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
     .btn-submit {
       width: 100%;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: white;
       border: none;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 15px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(114, 16, 30, 0.25);
+      box-shadow: 0 4px 12px rgba(114, 16, 30, 0.22);
     }
-    .btn-submit:disabled { background: #a89699; box-shadow: none; cursor: not-allowed; }
-    .btn-logout {
-      background: #F4ECEE;
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-small {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-danger-solid {
-      background: var(--danger);
-      color: white;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .btn-submit:disabled { background: #AEAEB2; box-shadow: none; cursor: not-allowed; }
+    .btn-logout { background: #F2F2F7; color: var(--text-main); border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-logout:hover { background: #E5E5EA; }
+    .btn-small { background: var(--primary); color: white; border: none; padding: 6px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .btn-pill-view { background: #F2F2F7; color: var(--accent-blue); border: none; padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-pill-view:hover { background: #E5E5EA; }
+    .btn-danger-solid { background: var(--danger); color: white; border: none; padding: 6px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
-    .status-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-    .status-chip {
-      border: 1px solid var(--primary-border);
-      background: #fffafb;
-      color: var(--text-muted);
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .status-chip.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .status-chip.chip-dup {
-      border-color: #fca5a5;
-      color: #b91c1c;
-      background: #fef2f2;
-    }
-    .status-chip.chip-dup.active {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
+    .status-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .status-chip { border: 1px solid var(--hairline); background: #F2F2F7; color: var(--text-muted); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .status-chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .status-chip.chip-dup { color: var(--danger); background: #FEF2F2; border-color: rgba(255, 59, 48, 0.3); }
+    .status-chip.chip-dup.active { background: var(--danger); color: #ffffff; }
 
+    /* KARTU DATA GAYA APP STORE CLEAN ROW/CARD */
     .order-row {
-      border: 1px solid #EFE4E6;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 9px;
-      font-size: 12px;
-      background: #FFFCFC;
-      transition: transform 0.1s, border-color 0.15s;
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+    .order-row:hover {
+      box-shadow: var(--shadow-md);
     }
     .order-row.order-verified {
-      background: #f0fdf4;
-      border-color: #86efac;
-      border-left: 4px solid #16a34a;
+      border-left: 4px solid #28CD41;
     }
     .order-row.order-unverified {
-      background: #fffbeb;
-      border-color: #fde68a;
-      border-left: 4px solid #d97706;
+      border-left: 4px solid #FF9500;
     }
     .order-row.order-duplicate {
-      background: #fef2f2 !important;
-      border: 1.5px solid #ef4444 !important;
-      border-left: 5px solid #dc2626 !important;
+      background: #FFF9F9 !important;
+      border: 1.5px solid var(--danger) !important;
+      border-left: 5px solid var(--danger) !important;
     }
     .order-row.job-closed-card {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-      opacity: 0.78;
+      background: #F9F9FB;
+      opacity: 0.72;
     }
-    .member-clickable-card { cursor: pointer; }
-    .member-clickable-card:hover {
-      border-color: var(--primary);
-      background: #fff5f7;
-    }
-    .order-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; gap: 8px; }
-    .pill { padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
-    .pill-ok { background: #dcfce7; color: #166534; }
-    .pill-wait { background: #fef3c7; color: #92400e; }
-    .pill-job { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
-    .pill-event { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .pill-dup { background: #dc2626; color: #ffffff; }
-    .pill-closed { background: #e2e8f0; color: #475569; }
-    .dup-note {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 11px;
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       font-weight: 700;
       margin-bottom: 6px;
+      gap: 8px;
+    }
+    .pill { padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: rgba(40, 205, 65, 0.14); color: #15803d; }
+    .pill-wait { background: rgba(255, 149, 0, 0.15); color: #b45309; }
+    .pill-job { background: var(--primary-soft); color: var(--primary); }
+    .pill-event { background: rgba(0, 122, 255, 0.1); color: #005BB5; }
+    .pill-dup { background: var(--danger); color: #ffffff; }
+    .pill-closed { background: #E5E5EA; color: #636366; }
+
+    .dup-note {
+      background: rgba(255, 59, 48, 0.1);
+      color: #B91C1C;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 7px;
     }
 
     .pricing-hint-box {
-      margin-top: 6px;
-      padding: 7px 9px;
+      margin-top: 7px;
+      padding: 7px 10px;
       border-radius: 8px;
       font-size: 11px;
       line-height: 1.4;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
+      border: 1px solid var(--hairline);
+      background: #F9F9FB;
     }
-    .pricing-hint-rata {
-      background: #f0fdf4;
-      border-color: #86efac;
-      color: #166534;
-    }
-    .pricing-hint-selisih {
-      background: #eff6ff;
-      border-color: #93c5fd;
-      color: #1e40af;
-    }
-    .pricing-hint-over {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
+    .pricing-hint-rata { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+    .pricing-hint-selisih { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+    .pricing-hint-over { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
 
-    .job-member-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--primary-border);
-    }
-    .job-chip {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      padding: 3px 8px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .job-member-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+    .job-chip { background: #F2F2F7; color: var(--text-main); padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
 
     .edit-drawer {
       margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--primary-border);
-      background: #FFF7F8;
-      padding: 10px;
-      border-radius: 8px;
+      border-top: 1px solid var(--hairline);
+      background: #F9F9FB;
+      padding: 11px;
+      border-radius: 10px;
       display: none;
     }
 
-    .login-box { max-width: 390px; margin: 55px auto; padding: 16px; }
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin: 0 0 0 auto;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-card {
+      pointer-events: auto;
+      background: rgba(29, 29, 31, 0.94);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border-left: 4px solid #28CD41;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .toast-card.warn { border-left-color: #FF9500; }
+    .toast-card.info { border-left-color: #007AFF; }
+
+    .login-box { max-width: 400px; margin: 70px auto; padding: 16px; }
     .login-logo {
-      width: 54px;
-      height: 54px;
-      background: var(--primary);
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #fde68a;
-      border-radius: 14px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
-      margin: 0 auto 12px;
-      box-shadow: 0 6px 16px rgba(114, 16, 30, 0.25);
+      font-size: 17px;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 20px rgba(114, 16, 30, 0.22);
     }
     #status, #loginStatus { text-align: center; margin-top: 12px; font-weight: 600; font-size: 13px; }
   </style>
@@ -731,6 +883,18 @@
 <body>
 
 <div id="toastStack" class="toast-stack"></div>
+
+<!-- MODAL DIALOG NOTIFIKASI & KONFIRMASI KUSTOM (PENGGANTI ALERT HITAM BAWAAN HP) -->
+<div id="customDialogOverlay" class="picker-overlay" style="z-index:2000; align-items:center;">
+  <div class="dialog-modal">
+    <div class="dialog-body">
+      <div class="dialog-icon" id="dialogIcon" style="background:var(--primary-soft); color:var(--primary);">ℹ️</div>
+      <h3 class="dialog-title" id="dialogTitle">Informasi</h3>
+      <p class="dialog-msg" id="dialogMessage">Pesan sistem.</p>
+    </div>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </div>
+</div>
 
 <!-- MODAL PICKER UNIVERSAL -->
 <div id="universalPickerOverlay" class="picker-overlay">
@@ -757,7 +921,7 @@
       <div class="cal-quick-row">
         <button type="button" class="cal-quick-btn" id="calBtnHariIni">Hari Ini</button>
         <button type="button" class="cal-quick-btn" id="calBtnKemarin">Kemarin</button>
-        <button type="button" class="cal-quick-btn" id="calBtnKosong" style="background:#f8fafc; color:#64748b; border-color:#cbd5e1;">Kosongkan</button>
+        <button type="button" class="cal-quick-btn" id="calBtnKosong" style="background:#F2F2F7; color:#6E6E73; border-color:transparent;">Kosongkan</button>
       </div>
       <div class="cal-nav">
         <button type="button" class="cal-nav-btn" id="calPrevMonth">‹</button>
@@ -771,10 +935,10 @@
 
 <!-- LAYAR LOGIN -->
 <div id="login-screen" class="login-box">
-  <div class="card">
+  <div class="card" style="padding:24px;">
     <div class="login-logo">CBKH</div>
-    <h2 style="text-align:center; color:var(--primary); margin:0 0 4px;">Portal Tim CO Berkah</h2>
-    <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:18px;">Masuk dengan Username & Password akun Anda</p>
+    <h2 style="text-align:center; color:var(--text-main); margin:0 0 4px; font-size:20px; letter-spacing:-0.4px;">Portal Tim CO Berkah</h2>
+    <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-bottom:20px;">Masuk dengan Username & Password akun Anda</p>
     <div class="form-group">
       <label>Username</label>
       <input type="text" id="loginUser" placeholder="Masukkan username">
@@ -783,463 +947,578 @@
       <label>Password</label>
       <input type="password" id="loginPass" placeholder="Masukkan password">
     </div>
-    <button type="button" class="btn-submit" id="btnLogin">Masuk</button>
+    <button type="button" class="btn-submit" id="btnLogin" style="margin-top:6px;">Masuk ke Portal</button>
     <div id="loginStatus"></div>
   </div>
 </div>
 
 <!-- APLIKASI UTAMA -->
 <div id="app-screen" style="display:none;">
-  <div class="header">
-    <div>
-      <h1>Portal Tim CBKH <span id="roleBadge" class="badge-role">MEMBER</span></h1>
-      <div style="display:flex; align-items:center; gap:8px; margin-top:3px; flex-wrap:wrap;">
-        <p id="welcomeText" style="margin:0;">Memuat...</p>
-        <span id="liveStatusPill" class="live-pill">
-          <span class="live-dot"></span>
-          <span id="liveStatusText">Live • Sinkron</span>
-        </span>
-      </div>
-    </div>
-    <div style="display:flex; gap:6px;">
-      <button type="button" class="btn-logout" id="btnRefresh">Refresh</button>
-      <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
-    </div>
-  </div>
+  <div class="app-shell">
 
-  <!-- NAVIGASI MEMBER -->
-  <div id="memberNav" class="nav-bar" style="display:none;">
-    <button class="nav-btn active" data-tab="tab-dashboard">Dashboard</button>
-    <button class="nav-btn" data-tab="tab-input">Input Barang <span id="badgeMemberJobAktif" class="nav-badge-green" style="display:none;">0</span></button>
-    <button class="nav-btn" data-tab="tab-pantauan">Pantauan Barang <span id="badgeMemberDup" class="nav-badge" style="display:none;">0</span></button>
-    <button class="nav-btn" data-tab="tab-klaim">Klaim Fee</button>
-    <button class="nav-btn" data-tab="tab-profil">Profil & Saran</button>
-  </div>
-
-  <!-- NAVIGASI ADMIN -->
-  <div id="adminNav" class="nav-bar" style="display:none;">
-    <button class="nav-btn active" data-tab="tab-admin-orders">Verifikasi Pesanan <span id="badgeAdminDup" class="nav-badge" style="display:none;">0</span></button>
-    <button class="nav-btn" data-tab="tab-admin-masterjob">Kelola Job</button>
-    <button class="nav-btn" data-tab="tab-admin-events">Rekap Event</button>
-    <button class="nav-btn" data-tab="tab-admin-jobs">Rekap Job</button>
-    <button class="nav-btn" data-tab="tab-admin-klaim">Pencairan Fee <span id="badgeAdminKlaim" class="nav-badge" style="display:none;">0</span></button>
-    <button class="nav-btn" data-tab="tab-admin-members">Akun Member</button>
-    <button class="nav-btn" data-tab="tab-admin-saran">Saran Member <span id="badgeAdminSaran" class="nav-badge" style="display:none;">0</span></button>
-  </div>
-
-  <div class="container">
-    <!-- BANNER PERINGATAN DATA GANDA -->
-    <div id="duplicateAlertBanner" class="dup-alert-banner" style="display:none;">
+    <!-- SIDEBAR KHUSUS PC (APPLE APP STORE STYLE) -->
+    <aside class="sidebar-pc">
       <div>
-        <div class="dup-alert-title">⚠️ Peringatan: Terdeteksi Data Pesanan Ganda (Dobel)</div>
-        <div class="dup-alert-desc" id="duplicateAlertText">Terdapat pesanan dengan ID Pesanan atau Nomor Resi yang kembar.</div>
-      </div>
-      <button type="button" class="btn-danger-solid" id="btnCekDuplikat">Cek Data</button>
-    </div>
-
-    <!-- PENGUMUMAN ADMIN (TAMPIL DI PORTAL MEMBER) -->
-    <div id="memberAnnouncementBox" class="ann-card" style="display:none;">
-      <div class="ann-header">
-        <span>📢 Pengumuman & Info Admin CBKH</span>
-        <span id="memberAnnouncementTime" style="font-size:10px; font-weight:600; color:#b45309;"></span>
-      </div>
-      <div id="memberAnnouncementText" class="ann-body"></div>
-    </div>
-
-    <!-- PANEL PENGUMUMAN (KHUSUS ADMIN) -->
-    <div id="adminAnnouncementBox" class="card" style="display:none; border-left: 4px solid #d97706;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div class="section-title" style="margin:0;">📢 Papan Pengumuman Member</div>
-        <span id="adminAnnouncementTime" style="font-size:11px; color:var(--text-muted);"></span>
-      </div>
-      <div class="form-group" style="margin-bottom:8px;">
-        <textarea id="inputPengumumanAdmin" rows="2" placeholder="Tulis pengumuman penting untuk semua member (jadwal event, batas kirim resi, info pencairan)..."></textarea>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button type="button" class="btn-small" id="btnSimpanPengumuman">Simpan & Tayangkan</button>
-        <button type="button" class="btn-logout" id="btnHapusPengumuman">Hapus Pengumuman</button>
-        <span id="statusPengumumanMsg" style="font-size:11px; font-weight:600;"></span>
-      </div>
-    </div>
-
-    <!-- ================= TAB MEMBER ================= -->
-    <div id="tab-dashboard" class="tab-content">
-      <div class="stats-grid">
-        <div class="stat-box primary clickable" id="cardSaldoSiapKlaim" title="Ketuk untuk mengajukan klaim fee">
-          <div class="stat-label">Saldo Siap Klaim (Diterima)</div>
-          <div class="stat-val" id="statSiapKlaim">Rp0</div>
-          <div class="stat-sub">Ketuk untuk cairkan →</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Komisi Terdata</div>
-          <div class="stat-val" id="statTotalKomisi">Rp0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Sudah Dicairkan</div>
-          <div class="stat-val" id="statSudahCair" style="color:var(--success);">Rp0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Pesanan CO</div>
-          <div class="stat-val" id="statTotalOrder">0</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">Alur & Ketentuan Komisi CBKH</div>
-        <p style="font-size:12px; color:#5A4A4A; line-height:1.6; margin:0 0 10px;">
-          1. Komisi hanya dapat diklaim jika status barang sudah <b>BARANG DITERIMA</b> dan nominal komisi telah diverifikasi Admin.<br>
-          2. Selama komisi belum terverifikasi, Anda masih dapat mengedit atau menghapus data pesanan di menu <b>Pantauan Barang</b>.<br>
-          3. Pencairan ditransfer langsung ke <b>Nomor DANA</b> terdaftar Anda.
-        </p>
-        <button type="button" class="btn-logout" id="btnShortcutSaran" style="width:100%; text-align:center;">💬 Punya Saran atau Masukan untuk Admin? Kirim di Sini (Bisa Anonim)</button>
-      </div>
-    </div>
-
-    <div id="tab-input" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Identitas Member</div>
-        <div class="row-2">
-          <div class="form-group">
-            <label>Nama Asli</label>
-            <input type="text" id="namaAsli" readonly>
+        <div class="sb-brand">
+          <div class="brand-icon">CBKH</div>
+          <div>
+            <div class="sb-brand-title">Portal CBKH <span id="pcRoleBadge" class="badge-role">MEMBER</span></div>
+            <div class="sb-brand-sub" id="pcWelcomeSub">Memuat akun...</div>
           </div>
-          <div class="form-group">
-            <label>No DANA Pencairan</label>
-            <input type="text" id="noDana" readonly>
+        </div>
+
+        <div class="sb-search-box">
+          <input type="text" id="pcQuickSearchInput" placeholder="⌘ Cari pesanan, member, job...">
+        </div>
+
+        <!-- MENU SIDEBAR MEMBER -->
+        <div id="pcMemberSidebarMenu" style="display:none;">
+          <div class="sb-group-label">Menu Utama</div>
+          <div class="sb-menu-list">
+            <button type="button" class="sb-item active" data-tab="tab-dashboard">
+              <span class="sb-item-left"><span class="sb-icon">📊</span>Dashboard</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-input">
+              <span class="sb-item-left"><span class="sb-icon">➕</span>Input Barang CO</span>
+              <span id="pcBadgeMemberJob" class="nav-badge-green" style="display:none;">0</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-pantauan">
+              <span class="sb-item-left"><span class="sb-icon">📦</span>Pantauan Barang</span>
+              <span id="pcBadgeMemberDup" class="nav-badge" style="display:none;">0</span>
+            </button>
+          </div>
+          <div class="sb-group-label" style="margin-top:10px;">Keuangan & Akun</div>
+          <div class="sb-menu-list">
+            <button type="button" class="sb-item" data-tab="tab-klaim">
+              <span class="sb-item-left"><span class="sb-icon">💸</span>Klaim Fee DANA</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-profil">
+              <span class="sb-item-left"><span class="sb-icon">👤</span>Profil & Saran</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MENU SIDEBAR ADMIN -->
+        <div id="pcAdminSidebarMenu" style="display:none;">
+          <div class="sb-group-label">Operasional</div>
+          <div class="sb-menu-list">
+            <button type="button" class="sb-item active" data-tab="tab-admin-orders">
+              <span class="sb-item-left"><span class="sb-icon">✅</span>Verifikasi Pesanan</span>
+              <span id="pcBadgeAdminDup" class="nav-badge" style="display:none;">0</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-masterjob">
+              <span class="sb-item-left"><span class="sb-icon">🏷️</span>Kelola Job</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-klaim">
+              <span class="sb-item-left"><span class="sb-icon">💸</span>Pencairan Fee</span>
+              <span id="pcBadgeAdminKlaim" class="nav-badge" style="display:none;">0</span>
+            </button>
+          </div>
+          <div class="sb-group-label" style="margin-top:10px;">Rekap & Tim</div>
+          <div class="sb-menu-list">
+            <button type="button" class="sb-item" data-tab="tab-admin-events">
+              <span class="sb-item-left"><span class="sb-icon">📅</span>Rekap Event</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-jobs">
+              <span class="sb-item-left"><span class="sb-icon">📈</span>Rekap Job</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-members">
+              <span class="sb-item-left"><span class="sb-icon">👥</span>Akun Member</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-saran">
+              <span class="sb-item-left"><span class="sb-icon">💬</span>Saran Member</span>
+              <span id="pcBadgeAdminSaran" class="nav-badge" style="display:none;">0</span>
+            </button>
           </div>
         </div>
       </div>
-      <div id="items-container"></div>
-      <button type="button" class="btn-tambah" id="btnTambah">+ Tambah Pesanan Lainnya</button>
-      <button type="button" class="btn-submit" id="btnSubmit">Kirim Semua Data CO</button>
-      <div id="status"></div>
-    </div>
 
-    <div id="tab-pantauan" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Pantauan Status Pengiriman</div>
-        <input type="hidden" id="filterStatusMember" value="ALL">
-        <div class="status-chips" id="memberStatusChips">
-          <button type="button" class="status-chip active" data-status="ALL">Semua (<span id="cntAllMem">0</span>)</button>
-          <button type="button" class="status-chip chip-dup" id="chipDupMem" data-status="DUPLICATE" style="display:none;">⚠️ Dobel (<span id="cntDupMem">0</span>)</button>
-          <button type="button" class="status-chip" data-status="BARANG DITERIMA">Diterima (<span id="cntOkMem">0</span>)</button>
-          <button type="button" class="status-chip" data-status="DALAM PENGIRIMAN">Dikirim (<span id="cntShipMem">0</span>)</button>
-          <button type="button" class="status-chip" data-status="DIKEMAS">Dikemas (<span id="cntPackMem">0</span>)</button>
+      <div class="sb-footer">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:0 4px;">
+          <span id="pcLiveStatusPill" class="live-pill">
+            <span class="live-dot"></span>
+            <span id="pcLiveStatusText">Live • Sinkron</span>
+          </span>
         </div>
-        <div id="listPantauanMember"></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-logout" id="pcBtnRefresh" style="flex:1;">Refresh</button>
+          <button type="button" class="btn-logout" id="pcBtnLogout" style="flex:1; color:var(--danger);">Keluar</button>
+        </div>
       </div>
-    </div>
+    </aside>
 
-    <div id="tab-klaim" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Ajukan Pencairan Fee ke DANA</div>
-        <div class="stat-box primary" style="margin-bottom:12px;">
-          <div class="stat-label">Saldo Tersedia untuk Diklaim</div>
-          <div class="stat-val" id="klaimSaldoView">Rp0</div>
-          <div style="font-size:11px; margin-top:4px;" id="klaimPendingInfo"></div>
-        </div>
-        <div class="form-group">
-          <label>Nominal Klaim (Rp)</label>
-          <input type="number" id="inputNominalKlaim" placeholder="Masukkan nominal yang ingin dicairkan">
-        </div>
-        <div class="form-group">
-          <label>Tujuan Transfer</label>
-          <input type="text" id="klaimTujuanDana" readonly>
-        </div>
-        <button type="button" class="btn-submit" id="btnAjukanKlaim">Ajukan Klaim Sekarang</button>
-        <div id="klaimStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
+    <!-- AREA KONTEN UTAMA -->
+    <div class="main-viewport">
+      <!-- TOP BAR PC -->
+      <div class="pc-topbar">
+        <h2 class="pc-page-title" id="pcActivePageTitle">Dashboard</h2>
+        <div style="font-size:12px; color:var(--text-muted);" id="pcTopRightInfo">Portal Operasional CO Berkah</div>
       </div>
 
-      <div class="card">
-        <div class="section-title">Riwayat Pengajuan Klaim</div>
-        <div id="listRiwayatKlaim"></div>
-      </div>
-    </div>
-
-    <div id="tab-profil" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Pengaturan Akun & Nomor DANA</div>
-        <div class="form-group">
-          <label>Nama Lengkap</label>
-          <input type="text" id="profNama" readonly>
+      <!-- HEADER MOBILE -->
+      <div class="header-mobile">
+        <div class="brand-row">
+          <div class="brand-icon">CBKH</div>
+          <div>
+            <h1>Portal CBKH <span id="roleBadge" class="badge-role">MEMBER</span></h1>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+              <span id="welcomeText" style="font-size:11px; color:var(--text-muted);">Memuat...</span>
+              <span id="liveStatusPill" class="live-pill">
+                <span class="live-dot"></span>
+                <span id="liveStatusText">Live</span>
+              </span>
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="profUser" readonly>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-logout" id="btnRefresh">Refresh</button>
+          <button type="button" class="btn-logout" id="btnLogout" style="color:var(--danger);">Keluar</button>
         </div>
-        <div class="form-group">
-          <label>Nomor DANA Aktif</label>
-          <input type="tel" id="profDana" placeholder="08xxxxxxxxxx">
-        </div>
-        <div class="form-group">
-          <label>Password Baru (Kosongkan jika tidak ingin mengganti)</label>
-          <input type="password" id="profPassBaru" placeholder="Isi password baru">
-        </div>
-        <button type="button" class="btn-submit" id="btnSimpanProfil">Simpan Perubahan Profil</button>
-        <div id="profilStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
       </div>
 
-      <div class="card" id="boxSaranMember" style="border-left: 4px solid var(--primary);">
-        <div class="section-title">💬 Kotak Saran & Masukan untuk Admin</div>
-        <p style="font-size:12px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
-          Sampaikan usulan fitur web, kendala sistem, atau masukan untuk kebaikan tim CBKH. Anda bisa memilih mengirim secara <b>Anonim</b> (identitas Anda disembunyikan dari Admin).
-        </p>
-        <div class="form-group">
-          <label>Kategori Masukan</label>
-          <select id="saranKategori">
-            <option value="Saran Fitur Web">Saran Fitur Web Portal</option>
-            <option value="Kendala / Bug Sistem">Laporan Kendala / Bug</option>
-            <option value="Sistem Kerja & Job">Masukan Sistem Kerja & Job</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Isi Saran / Masukan <span class="req">*</span></label>
-          <textarea id="saranPesan" rows="3" placeholder="Tulis saran atau masukan Anda dengan jelas di sini..."></textarea>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; background:#fffafb; padding:9px 11px; border-radius:9px; border:1px solid var(--primary-border);">
-          <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; font-size:12px;">
-            <input type="checkbox" id="chkSaranAnonim" style="width:auto;" checked>
-            <span>Kirim sebagai <b>Anonim</b> (Rahasiakan nama saya)</span>
-          </label>
-        </div>
-        <div id="saranIdentitasPreview" style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
-          Mode rahasia aktif: Admin hanya melihat <b style="color:var(--primary);">Anonim (Member CBKH)</b>
-        </div>
-        <button type="button" class="btn-submit" id="btnKirimSaran">Kirim Saran ke Admin</button>
-        <div id="saranStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
+      <!-- NAVIGASI MOBILE MEMBER -->
+      <div id="memberNav" class="nav-bar-mobile" style="display:none;">
+        <button class="nav-btn active" data-tab="tab-dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="tab-input">Input Barang <span id="badgeMemberJobAktif" class="nav-badge-green" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-pantauan">Pantauan <span id="badgeMemberDup" class="nav-badge" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-klaim">Klaim Fee</button>
+        <button class="nav-btn" data-tab="tab-profil">Profil & Saran</button>
       </div>
-    </div>
 
-    <!-- ================= TAB ADMIN ================= -->
-    <div id="tab-admin-orders" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Kelola & Verifikasi Pesanan Tim</div>
-        <div class="form-group">
-          <input type="text" id="adminCariNama" placeholder="Cari nama member, produk, nomor job, ID pesanan, atau resi...">
-        </div>
-        <div class="row-3" style="margin-bottom:10px;">
-          <select id="adminFilterEvent">
-            <option value="ALL">Semua Event</option>
-          </select>
-          <select id="adminFilterJob">
-            <option value="ALL">Semua Job Ke</option>
-          </select>
-          <select id="adminFilterStatus">
-            <option value="ALL">Semua Status</option>
-            <option value="DUPLICATE">⚠️ Data Ganda</option>
-            <option value="BARANG DITERIMA">Barang Diterima</option>
-            <option value="DALAM PENGIRIMAN">Dalam Pengiriman</option>
-            <option value="DIKEMAS">Dikemas</option>
-          </select>
-        </div>
-        <div id="adminOrdersSummaryLine" style="font-size:11px; color:var(--text-muted); margin-bottom:10px;"></div>
-        <div id="listAdminOrders"></div>
+      <!-- NAVIGASI MOBILE ADMIN -->
+      <div id="adminNav" class="nav-bar-mobile" style="display:none;">
+        <button class="nav-btn active" data-tab="tab-admin-orders">Verifikasi <span id="badgeAdminDup" class="nav-badge" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-admin-masterjob">Kelola Job</button>
+        <button class="nav-btn" data-tab="tab-admin-events">Event</button>
+        <button class="nav-btn" data-tab="tab-admin-jobs">Rekap Job</button>
+        <button class="nav-btn" data-tab="tab-admin-klaim">Pencairan <span id="badgeAdminKlaim" class="nav-badge" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-admin-members">Member</button>
+        <button class="nav-btn" data-tab="tab-admin-saran">Saran <span id="badgeAdminSaran" class="nav-badge" style="display:none;">0</span></button>
       </div>
-    </div>
 
-    <!-- TAB ADMIN: KELOLA PILIHAN JOB (DENGAN HARGA MAX & HARGA TAMPUNG) -->
-    <div id="tab-admin-masterjob" class="tab-content" style="display:none;">
-      <div class="card" style="border-left: 4px solid var(--success);">
-        <div class="section-title">📋 Tempel Daftar Job dari Grup WA (Otomatis)</div>
-        <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;">
-          Tempel langsung pesan daftar job dari grup WhatsApp. Sistem akan otomatis membaca <b>Nomor Job</b>, <b>Nama Produk</b>, dan <b>RAM/ROM</b>. (Harga Max & Harga Tampung dapat dilengkapi pada setiap kartu job di bawah).
-        </p>
-        <div class="form-group">
-          <textarea id="inputBulkJobText" rows="5" placeholder="Contoh:
+      <div class="container">
+        <!-- BANNER PERINGATAN DATA GANDA -->
+        <div id="duplicateAlertBanner" class="dup-alert-banner" style="display:none;">
+          <div>
+            <div class="dup-alert-title">⚠️ Peringatan: Terdeteksi Data Pesanan Ganda (Dobel)</div>
+            <div class="dup-alert-desc" id="duplicateAlertText">Terdapat pesanan dengan ID Pesanan atau Nomor Resi yang kembar.</div>
+          </div>
+          <button type="button" class="btn-danger-solid" id="btnCekDuplikat">Cek Data</button>
+        </div>
+
+        <!-- PENGUMUMAN ADMIN (TAMPIL DI PORTAL MEMBER) -->
+        <div id="memberAnnouncementBox" class="ann-card" style="display:none;">
+          <div class="ann-header">
+            <span>📢 Pengumuman & Info Admin CBKH</span>
+            <span id="memberAnnouncementTime" style="font-size:11px; font-weight:600; color:#b45309;"></span>
+          </div>
+          <div id="memberAnnouncementText" class="ann-body"></div>
+        </div>
+
+        <!-- PANEL PENGUMUMAN (KHUSUS ADMIN) -->
+        <div id="adminAnnouncementBox" class="card" style="display:none; border-left: 4px solid #F59E0B;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="section-title" style="margin:0; font-size:14.5px;">📢 Papan Pengumuman Member</div>
+            <span id="adminAnnouncementTime" style="font-size:11px; color:var(--text-muted);"></span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap;">
+            <textarea id="inputPengumumanAdmin" rows="2" style="flex:1; min-width:260px;" placeholder="Tulis pengumuman penting untuk semua member..."></textarea>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="btn-small" id="btnSimpanPengumuman">Simpan & Tayangkan</button>
+              <button type="button" class="btn-logout" id="btnHapusPengumuman">Hapus</button>
+            </div>
+          </div>
+          <div id="statusPengumumanMsg" style="font-size:11.5px; font-weight:600; margin-top:6px;"></div>
+        </div>
+
+        <!-- ================= TAB MEMBER ================= -->
+        <div id="tab-dashboard" class="tab-content">
+          <div class="stats-grid">
+            <div class="stat-box primary clickable" id="cardSaldoSiapKlaim">
+              <div class="stat-label">Saldo Siap Klaim (Diterima)</div>
+              <div class="stat-val" id="statSiapKlaim">Rp0</div>
+              <div class="stat-sub">Ketuk untuk cairkan ke DANA →</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Komisi Terdata</div>
+              <div class="stat-val" id="statTotalKomisi">Rp0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Sudah Dicairkan</div>
+              <div class="stat-val" id="statSudahCair" style="color:var(--success-dark);">Rp0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Pesanan CO</div>
+              <div class="stat-val" id="statTotalOrder">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Alur & Ketentuan Komisi CBKH</div>
+            <p style="font-size:13px; color:#3A3A3C; line-height:1.65; margin:0 0 12px;">
+              1. Komisi hanya dapat diklaim jika status barang sudah <b>BARANG DITERIMA</b> dan nominal komisi telah diverifikasi Admin.<br>
+              2. Selama komisi belum terverifikasi, Anda masih dapat mengedit atau menghapus data pesanan di menu <b>Pantauan Barang</b>.<br>
+              3. Pencairan ditransfer langsung ke <b>Nomor DANA</b> terdaftar Anda.
+            </p>
+            <button type="button" class="btn-logout" id="btnShortcutSaran" style="width:100%; text-align:center;">💬 Kirim Saran atau Masukan untuk Admin (Bisa Anonim)</button>
+          </div>
+        </div>
+
+        <div id="tab-input" class="tab-content" style="display:none;">
+          <div class="card">
+            <div class="section-title">Identitas Member</div>
+            <div class="row-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Nama Asli</label>
+                <input type="text" id="namaAsli" readonly>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>No DANA Pencairan</label>
+                <input type="text" id="noDana" readonly>
+              </div>
+            </div>
+          </div>
+          <div id="items-container" class="input-cards-grid"></div>
+          <div style="max-width:520px; margin:14px auto 0;">
+            <button type="button" class="btn-tambah" id="btnTambah">+ Tambah Pesanan Lainnya</button>
+            <button type="button" class="btn-submit" id="btnSubmit">Kirim Semua Data CO</button>
+            <div id="status"></div>
+          </div>
+        </div>
+
+        <div id="tab-pantauan" class="tab-content" style="display:none;">
+          <div class="card">
+            <div class="section-title">Pantauan Status Pengiriman</div>
+            <input type="hidden" id="filterStatusMember" value="ALL">
+            <div class="status-chips" id="memberStatusChips">
+              <button type="button" class="status-chip active" data-status="ALL">Semua (<span id="cntAllMem">0</span>)</button>
+              <button type="button" class="status-chip chip-dup" id="chipDupMem" data-status="DUPLICATE" style="display:none;">⚠️ Dobel (<span id="cntDupMem">0</span>)</button>
+              <button type="button" class="status-chip" data-status="BARANG DITERIMA">Diterima (<span id="cntOkMem">0</span>)</button>
+              <button type="button" class="status-chip" data-status="DALAM PENGIRIMAN">Dikirim (<span id="cntShipMem">0</span>)</button>
+              <button type="button" class="status-chip" data-status="DIKEMAS">Dikemas (<span id="cntPackMem">0</span>)</button>
+            </div>
+            <div id="listPantauanMember" class="cards-grid-pc"></div>
+            <div id="btnMoreMemberWrap" style="text-align:center; margin-top:14px; display:none;">
+              <button type="button" class="btn-logout" id="btnMoreMember">Muat Lebih Banyak Pesanan...</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-klaim" class="tab-content" style="display:none;">
+          <div class="input-cards-grid">
+            <div class="card">
+              <div class="section-title">Ajukan Pencairan Fee ke DANA</div>
+              <div class="stat-box primary" style="margin-bottom:14px;">
+                <div class="stat-label">Saldo Tersedia untuk Diklaim</div>
+                <div class="stat-val" id="klaimSaldoView">Rp0</div>
+                <div style="font-size:11.5px; margin-top:4px;" id="klaimPendingInfo"></div>
+              </div>
+              <div class="form-group">
+                <label>Nominal Klaim (Rp)</label>
+                <input type="number" id="inputNominalKlaim" placeholder="Masukkan nominal yang ingin dicairkan">
+              </div>
+              <div class="form-group">
+                <label>Tujuan Transfer</label>
+                <input type="text" id="klaimTujuanDana" readonly>
+              </div>
+              <button type="button" class="btn-submit" id="btnAjukanKlaim">Ajukan Klaim Sekarang</button>
+              <div id="klaimStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Riwayat Pengajuan Klaim</div>
+              <div id="listRiwayatKlaim" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-profil" class="tab-content" style="display:none;">
+          <div class="input-cards-grid">
+            <div class="card">
+              <div class="section-title">Pengaturan Akun & Nomor DANA</div>
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="profNama" readonly>
+              </div>
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="profUser" readonly>
+              </div>
+              <div class="form-group">
+                <label>Nomor DANA Aktif</label>
+                <input type="tel" id="profDana" placeholder="08xxxxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label>Password Baru (Kosongkan jika tidak ingin mengganti)</label>
+                <input type="password" id="profPassBaru" placeholder="Isi password baru">
+              </div>
+              <button type="button" class="btn-submit" id="btnSimpanProfil">Simpan Perubahan Profil</button>
+              <div id="profilStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
+            </div>
+
+            <div class="card" id="boxSaranMember" style="border-left: 4px solid var(--primary);">
+              <div class="section-title">💬 Kotak Saran & Masukan untuk Admin</div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
+                Sampaikan usulan fitur web, kendala sistem, atau masukan untuk kebaikan tim CBKH. Anda bisa memilih mengirim secara <b>Anonim</b>.
+              </p>
+              <div class="form-group">
+                <label>Kategori Masukan</label>
+                <select id="saranKategori">
+                  <option value="Saran Fitur Web">Saran Fitur Web Portal</option>
+                  <option value="Kendala / Bug Sistem">Laporan Kendala / Bug</option>
+                  <option value="Sistem Kerja & Job">Masukan Sistem Kerja & Job</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Isi Saran / Masukan <span class="req">*</span></label>
+                <textarea id="saranPesan" rows="3" placeholder="Tulis saran atau masukan Anda dengan jelas di sini..."></textarea>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; background:#F9F9FB; padding:9px 11px; border-radius:9px; border:1px solid var(--hairline);">
+                <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; font-size:12.5px;">
+                  <input type="checkbox" id="chkSaranAnonim" style="width:auto;" checked>
+                  <span>Kirim sebagai <b>Anonim</b> (Rahasiakan nama saya)</span>
+                </label>
+              </div>
+              <div id="saranIdentitasPreview" style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+                Mode rahasia aktif: Admin hanya melihat <b style="color:var(--primary);">Anonim (Member CBKH)</b>
+              </div>
+              <button type="button" class="btn-submit" id="btnKirimSaran">Kirim Saran ke Admin</button>
+              <div id="saranStatusMsg" style="text-align:center; margin-top:10px; font-size:13px; font-weight:600;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB ADMIN ================= -->
+        <div id="tab-admin-orders" class="tab-content" style="display:none;">
+          <div class="card">
+            <div class="section-title">Kelola & Verifikasi Pesanan Tim</div>
+            <div class="row-2" style="margin-bottom:10px;">
+              <input type="text" id="adminCariNama" placeholder="Cari nama member, produk, nomor job, ID pesanan, atau resi...">
+              <div class="row-3">
+                <select id="adminFilterEvent">
+                  <option value="ALL">Semua Event</option>
+                </select>
+                <select id="adminFilterJob">
+                  <option value="ALL">Semua Job Ke</option>
+                </select>
+                <select id="adminFilterStatus">
+                  <option value="ALL">Semua Status</option>
+                  <option value="DUPLICATE">⚠️ Data Ganda</option>
+                  <option value="BARANG DITERIMA">Barang Diterima</option>
+                  <option value="DALAM PENGIRIMAN">Dalam Pengiriman</option>
+                  <option value="DIKEMAS">Dikemas</option>
+                </select>
+              </div>
+            </div>
+            <div id="adminOrdersSummaryLine" style="font-size:12px; color:var(--text-muted); margin-bottom:12px;"></div>
+            <div id="listAdminOrders" class="cards-grid-pc"></div>
+            <div id="btnMoreAdminWrap" style="text-align:center; margin-top:16px; display:none;">
+              <button type="button" class="btn-logout" id="btnMoreAdmin">Muat 50 Pesanan Berikutnya...</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB ADMIN: KELOLA PILIHAN JOB -->
+        <div id="tab-admin-masterjob" class="tab-content" style="display:none;">
+          <div class="input-cards-grid">
+            <div class="card" style="border-left: 4px solid var(--success);">
+              <div class="section-title">📋 Tempel Daftar Job dari Grup WA</div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;">
+                Tempel langsung pesan daftar job dari grup WhatsApp. Sistem otomatis membaca <b>Nomor Job</b>, <b>Nama Produk</b>, dan <b>RAM/ROM</b>.
+              </p>
+              <div class="form-group">
+                <textarea id="inputBulkJobText" rows="5" placeholder="Contoh:
 JOB 40 — POCO C71
 RAM/ROM: 4/128GB
 
 JOB 42 — Redmi 13X
 RAM/ROM: 8/128GB"></textarea>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-size:11.5px;">
-            <input type="checkbox" id="chkReplaceJobs" style="width:auto;">
-            <span>Ganti semua daftar job lama dengan daftar baru ini</span>
-          </label>
-          <button type="button" class="btn-small" id="btnProsesBulkJob">Proses & Impor Semua Job</button>
-        </div>
-        <div id="statusBulkJobMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
-      </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-size:12px;">
+                  <input type="checkbox" id="chkReplaceJobs" style="width:auto;">
+                  <span>Ganti semua daftar job lama</span>
+                </label>
+                <button type="button" class="btn-small" id="btnProsesBulkJob">Proses & Impor Semua Job</button>
+              </div>
+              <div id="statusBulkJobMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
+            </div>
 
-      <div class="card">
-        <div class="section-title" id="formMasterJobTitle">➕ Tambah / Edit Job Satuan</div>
-        <input type="hidden" id="mjRowNumber" value="">
-        <div class="row-2">
-          <div class="form-group">
-            <label>Job Ke <span class="req">*</span></label>
-            <input type="text" id="mjJobLabel" placeholder="Contoh: JOB 50">
+            <div class="card">
+              <div class="section-title" id="formMasterJobTitle">➕ Tambah / Edit Job Satuan</div>
+              <input type="hidden" id="mjRowNumber" value="">
+              <div class="row-2">
+                <div class="form-group">
+                  <label>Job Ke <span class="req">*</span></label>
+                  <input type="text" id="mjJobLabel" placeholder="Contoh: JOB 50">
+                </div>
+                <div class="form-group">
+                  <label>RAM/ROM / Varian</label>
+                  <input type="text" id="mjRamRom" placeholder="Contoh: 8/256GB">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Nama Produk <span class="req">*</span></label>
+                <input type="text" id="mjProduk" placeholder="Contoh: POCO C71">
+              </div>
+              <div class="row-3">
+                <div class="form-group">
+                  <label>Harga Max (Rp)</label>
+                  <input type="number" id="mjHargaMax" placeholder="Batas atas">
+                </div>
+                <div class="form-group">
+                  <label>Harga Tampung (Rp)</label>
+                  <input type="number" id="mjHargaTampung" placeholder="Batas tampung">
+                </div>
+                <div class="form-group">
+                  <label>Fee Rata (Rp)</label>
+                  <input type="number" id="mjFeeRata" placeholder="Fee flat">
+                </div>
+              </div>
+              <div style="font-size:11px; color:var(--text-muted); margin:-4px 0 10px; line-height:1.4;">
+                *Khusus Admin (tidak tampil di Member): rentang <b>Harga Tampung s.d. Harga Max</b> = <b>Fee Rata</b>; di bawah <b>Harga Tampung</b> = <b>Fee Selisih</b>.
+              </div>
+              <div class="form-group">
+                <label>Status Tampil di Member</label>
+                <select id="mjStatus">
+                  <option value="AKTIF">AKTIF (Tampil di Form Member)</option>
+                  <option value="TUTUP">TUTUP (Sembunyikan)</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-submit" id="btnSimpanMasterJob" style="padding:10px; font-size:13px;">Simpan Pilihan Job</button>
+                <button type="button" class="btn-logout" id="btnBatalEditJob" style="display:none;">Batal</button>
+              </div>
+              <div id="statusMasterJobMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
+            </div>
           </div>
-          <div class="form-group">
-            <label>RAM/ROM / Varian</label>
-            <input type="text" id="mjRamRom" placeholder="Contoh: 8/256GB">
+
+          <div class="card">
+            <div class="section-title">Daftar Pilihan Job Aktif & Riwayat</div>
+            <div class="form-group" style="max-width:420px;">
+              <input type="text" id="adminCariMasterJob" placeholder="Cari nomor job atau nama produk...">
+            </div>
+            <div id="listMasterJobsAdmin" class="cards-grid-pc"></div>
           </div>
         </div>
-        <div class="form-group">
-          <label>Nama Produk <span class="req">*</span></label>
-          <input type="text" id="mjProduk" placeholder="Contoh: POCO C71">
-        </div>
-        <div class="row-3">
-          <div class="form-group">
-            <label>Harga Max (Rp)</label>
-            <input type="number" id="mjHargaMax" placeholder="Batas atas">
+
+        <!-- TAB ADMIN: REKAP & KELOLA EVENT -->
+        <div id="tab-admin-events" class="tab-content" style="display:none;">
+          <div class="card" style="border-left: 4px solid var(--primary);">
+            <div class="section-title">Mulai Event Baru di Sheet Utama</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="inputNamaEventBaru" style="flex:1; min-width:240px;" placeholder="Contoh: Event 1.1 Januari 2027">
+              <button type="button" class="btn-small" id="btnTambahEventBaru" style="padding:10px 16px;">+ Mulai Event Baru</button>
+            </div>
+            <div id="statusEventBaruMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
           </div>
-          <div class="form-group">
-            <label>Harga Tampung (Rp)</label>
-            <input type="number" id="mjHargaTampung" placeholder="Batas tampung">
+
+          <div class="stats-grid-3">
+            <div class="stat-box">
+              <div class="stat-label">Total Event</div>
+              <div class="stat-val" id="admEventCount">0</div>
+              <div class="stat-sub" id="admEventTotalOrderSub" style="color:var(--text-muted);">0 pesanan</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Pemasukan CO</div>
+              <div class="stat-val" id="admEventTotalCo" style="color:#B45309;">Rp0</div>
+              <div class="stat-sub" id="admEventTotalDiterimaSub" style="color:var(--success-dark);">0 diterima</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Komisi Member</div>
+              <div class="stat-val" id="admEventTotalKomisi" style="color:var(--primary);">Rp0</div>
+              <div class="stat-sub" id="admEventSelisihSub" style="color:var(--text-muted);">Selisih: Rp0</div>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Fee Rata (Rp)</label>
-            <input type="number" id="mjFeeRata" placeholder="Fee flat">
+
+          <div class="card">
+            <div class="section-title">Rincian Pemasukan & Komisi per Event</div>
+            <div id="listAdminEvents" class="cards-grid-pc"></div>
           </div>
         </div>
-        <div style="font-size:11px; color:var(--text-muted); margin:-4px 0 10px; line-height:1.4;">
-          *Aturan khusus Admin (tidak terlihat di Member): jika <b>Harga CO</b> berada di rentang <b>Harga Tampung s.d. Harga Max</b> maka berlaku <b>Fee Rata</b>; jika <b>di bawah Harga Tampung</b> maka komisi mengikuti <b>selisih</b>.
-        </div>
-        <div class="form-group">
-          <label>Status Tampil di Member</label>
-          <select id="mjStatus">
-            <option value="AKTIF">AKTIF (Tampil di Form Member)</option>
-            <option value="TUTUP">TUTUP (Sembunyikan)</option>
-          </select>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-submit" id="btnSimpanMasterJob" style="padding:11px; font-size:13px;">Simpan Pilihan Job</button>
-          <button type="button" class="btn-logout" id="btnBatalEditJob" style="display:none;">Batal</button>
-        </div>
-        <div id="statusMasterJobMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
-      </div>
 
-      <div class="card">
-        <div class="section-title">Daftar Pilihan Job Aktif & Riwayat</div>
-        <div class="form-group">
-          <input type="text" id="adminCariMasterJob" placeholder="Cari nomor job atau nama produk...">
-        </div>
-        <div id="listMasterJobsAdmin"></div>
-      </div>
-    </div>
+        <!-- TAB ADMIN: REKAP PER JOB -->
+        <div id="tab-admin-jobs" class="tab-content" style="display:none;">
+          <div class="stats-grid-3">
+            <div class="stat-box">
+              <div class="stat-label">Total Job Terdata</div>
+              <div class="stat-val" id="admTotalJobCount">0</div>
+              <div class="stat-sub" id="admJobOrderCount" style="color:var(--text-muted);">0 pesanan</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Nominal CO</div>
+              <div class="stat-val" id="admJobTotalCo" style="color:#B45309;">Rp0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Komisi Job</div>
+              <div class="stat-val" id="admJobTotalKomisi" style="color:var(--primary);">Rp0</div>
+              <div class="stat-sub" id="admJobDiterimaCount" style="color:var(--success-dark);">0 diterima</div>
+            </div>
+          </div>
 
-    <!-- TAB ADMIN: REKAP & KELOLA EVENT -->
-    <div id="tab-admin-events" class="tab-content" style="display:none;">
-      <div class="card" style="border-left: 4px solid var(--primary);">
-        <div class="section-title">Mulai Event Baru di Sheet Utama</div>
-        <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;">
-          Membuat baris pembatas event baru di bagian bawah sheet <b>12.12 desember 2026</b>. Semua pesanan baru setelah ini otomatis masuk ke event baru tersebut.
-        </p>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="inputNamaEventBaru" placeholder="Contoh: Event 1.1 Januari 2027">
-          <button type="button" class="btn-small" id="btnTambahEventBaru" style="white-space:nowrap; padding:0 14px;">+ Mulai Event</button>
+          <div class="card">
+            <div class="section-title">Rekapitulasi Pesanan per Nomor Job</div>
+            <div class="row-2" style="margin-bottom:12px;">
+              <input type="text" id="adminCariJob" placeholder="Cari nomor job, produk, atau nama member...">
+              <select id="adminSortJob">
+                <option value="DESC">Urutkan: Job Terbaru (Terbesar)</option>
+                <option value="ASC">Urutkan: Job Terlama (Terkecil)</option>
+              </select>
+            </div>
+            <div id="listAdminJobs" class="cards-grid-pc"></div>
+          </div>
         </div>
-        <div id="statusEventBaruMsg" style="font-size:12px; font-weight:600; margin-top:8px;"></div>
-      </div>
 
-      <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="stat-label">Total Event</div>
-          <div class="stat-val" id="admEventCount">0</div>
-          <div class="stat-sub" id="admEventTotalOrderSub" style="color:var(--text-muted);">0 pesanan</div>
+        <!-- TAB ADMIN: PENCAIRAN FEE -->
+        <div id="tab-admin-klaim" class="tab-content" style="display:none;">
+          <div class="card">
+            <div class="section-title">Antrean & Riwayat Pencairan Fee Member</div>
+            <div id="listAdminKlaim" class="cards-grid-pc"></div>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Pemasukan CO</div>
-          <div class="stat-val" id="admEventTotalCo" style="color:var(--warning); font-size:15px;">Rp0</div>
-          <div class="stat-sub" id="admEventTotalDiterimaSub" style="color:var(--success);">0 diterima</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Komisi Member</div>
-          <div class="stat-val" id="admEventTotalKomisi" style="color:var(--primary); font-size:15px;">Rp0</div>
-          <div class="stat-sub" id="admEventSelisihSub" style="color:var(--text-muted);">Selisih: Rp0</div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="section-title">Rincian Pemasukan & Komisi per Event</div>
-        <div id="listAdminEvents"></div>
-      </div>
-    </div>
+        <!-- TAB ADMIN: AKUN MEMBER -->
+        <div id="tab-admin-members" class="tab-content" style="display:none;">
+          <div class="stats-grid-3">
+            <div class="stat-box">
+              <div class="stat-label">Belum Diklaim</div>
+              <div class="stat-val" id="admTotalBelumKlaim" style="color:var(--success-dark);">Rp0</div>
+              <div class="stat-sub" id="admCountPunyaSaldo" style="color:var(--text-muted);">0 member</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Antrean Pending</div>
+              <div class="stat-val" id="admTotalPendingKlaim" style="color:#B45309;">Rp0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Sudah Dibayar</div>
+              <div class="stat-val" id="admTotalSudahDibayar" style="color:var(--primary);">Rp0</div>
+            </div>
+          </div>
 
-    <!-- TAB ADMIN: REKAP PER JOB -->
-    <div id="tab-admin-jobs" class="tab-content" style="display:none;">
-      <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="stat-label">Total Job Terdata</div>
-          <div class="stat-val" id="admTotalJobCount">0</div>
-          <div class="stat-sub" id="admJobOrderCount" style="color:var(--text-muted);">0 pesanan</div>
+          <div class="card">
+            <div class="section-title">Daftar Akun & Saldo Semua Member</div>
+            <div class="row-2" style="margin-bottom:10px;">
+              <input type="text" id="adminCariMember" placeholder="Cari nama, username, atau no DANA...">
+              <select id="adminFilterMemberSaldo">
+                <option value="ALL">Semua Member</option>
+                <option value="ADA_SALDO">Punya Saldo Belum Diklaim</option>
+                <option value="SUDAH_CAIR">Pernah Cair Fee</option>
+                <option value="BELUM_ORDER">Belum Pernah Order</option>
+              </select>
+            </div>
+            <div id="adminMemberSummaryLine" style="font-size:12px; color:var(--text-muted); margin-bottom:12px;"></div>
+            <div id="listAdminMembers" class="cards-grid-pc"></div>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Nominal CO</div>
-          <div class="stat-val" id="admJobTotalCo" style="color:var(--warning); font-size:15px;">Rp0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Komisi Job</div>
-          <div class="stat-val" id="admJobTotalKomisi" style="color:var(--primary); font-size:15px;">Rp0</div>
-          <div class="stat-sub" id="admJobDiterimaCount" style="color:var(--success);">0 diterima</div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="section-title">Rekapitulasi Pesanan per Nomor Job</div>
-        <div class="row-2" style="margin-bottom:10px;">
-          <input type="text" id="adminCariJob" placeholder="Cari nomor job, produk, atau nama member...">
-          <select id="adminSortJob">
-            <option value="DESC">Urutkan: Job Terbaru (Terbesar)</option>
-            <option value="ASC">Urutkan: Job Terlama (Terkecil)</option>
-          </select>
+        <!-- TAB ADMIN: KOTAK SARAN MEMBER -->
+        <div id="tab-admin-saran" class="tab-content" style="display:none;">
+          <div class="card">
+            <div class="section-title">💬 Kotak Saran & Masukan dari Member</div>
+            <div id="listAdminSaran" class="cards-grid-pc"></div>
+          </div>
         </div>
-        <div id="listAdminJobs"></div>
-      </div>
-    </div>
-
-    <!-- TAB ADMIN: PENCAIRAN FEE -->
-    <div id="tab-admin-klaim" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">Antrean & Riwayat Pencairan Fee Member</div>
-        <div id="listAdminKlaim"></div>
-      </div>
-    </div>
-
-    <!-- TAB ADMIN: AKUN MEMBER -->
-    <div id="tab-admin-members" class="tab-content" style="display:none;">
-      <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="stat-label">Belum Diklaim</div>
-          <div class="stat-val" id="admTotalBelumKlaim" style="color:var(--success); font-size:15px;">Rp0</div>
-          <div class="stat-sub" id="admCountPunyaSaldo" style="color:var(--text-muted);">0 member</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Antrean Pending</div>
-          <div class="stat-val" id="admTotalPendingKlaim" style="color:var(--warning); font-size:15px;">Rp0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Sudah Dibayar</div>
-          <div class="stat-val" id="admTotalSudahDibayar" style="color:var(--primary); font-size:15px;">Rp0</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">Daftar Akun & Saldo Semua Member</div>
-        <div class="row-2" style="margin-bottom:8px;">
-          <input type="text" id="adminCariMember" placeholder="Cari nama, username, atau no DANA...">
-          <select id="adminFilterMemberSaldo">
-            <option value="ALL">Semua Member</option>
-            <option value="ADA_SALDO">Punya Saldo Belum Diklaim</option>
-            <option value="SUDAH_CAIR">Pernah Cair Fee</option>
-            <option value="BELUM_ORDER">Belum Pernah Order</option>
-          </select>
-        </div>
-        <div id="adminMemberSummaryLine" style="font-size:11px; color:var(--text-muted); margin-bottom:10px;"></div>
-        <div id="listAdminMembers"></div>
-      </div>
-    </div>
-
-    <!-- TAB ADMIN: KOTAK SARAN MEMBER -->
-    <div id="tab-admin-saran" class="tab-content" style="display:none;">
-      <div class="card">
-        <div class="section-title">💬 Kotak Saran & Masukan dari Member</div>
-        <p style="font-size:12px; color:var(--text-muted); margin:0 0 12px;">
-          Masukan yang dikirim member dengan mode rahasia akan tampil sebagai <b>Anonim (Member CBKH)</b>.
-        </p>
-        <div id="listAdminSaran"></div>
       </div>
     </div>
   </div>
@@ -1247,7 +1526,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 <!-- TEMPLATE KARTU INPUT BARANG -->
 <template id="card-template">
-  <div class="card item-card">
+  <div class="card item-card" style="margin-bottom:0;">
     <div class="card-header">
       <span class="card-title">Pesanan #1</span>
       <div>
@@ -1384,6 +1663,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec';
+  const SNAPSHOT_STORAGE_KEY = 'cbkh_dash_snapshot_v1';
   let currentUser = null;
   let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [], masterJobs: [], saranList: [], pengumuman: { teks: '', updatedAt: '' } };
   let masterData = { produk: [], alamat: [] };
@@ -1392,6 +1672,9 @@ RAM/ROM: 8/128GB"></textarea>
   let isInitialLoadDone = false;
   let autoRefreshTimer = null;
   let isSyncingNow = false;
+  let adminOrdersRenderLimit = 60;
+  let memberOrdersRenderLimit = 50;
+
   let prevSignature = {
     annText: '',
     annTime: '',
@@ -1401,6 +1684,21 @@ RAM/ROM: 8/128GB"></textarea>
     orderCount: 0,
     saldoSiap: 0,
     verifiedCount: 0
+  };
+
+  const TAB_TITLES = {
+    'tab-dashboard': 'Dashboard',
+    'tab-input': 'Input Barang CO',
+    'tab-pantauan': 'Pantauan Status Barang',
+    'tab-klaim': 'Klaim Fee ke DANA',
+    'tab-profil': 'Profil & Kotak Saran',
+    'tab-admin-orders': 'Verifikasi Pesanan Tim',
+    'tab-admin-masterjob': 'Kelola Pilihan Job',
+    'tab-admin-events': 'Rekap & Kelola Event',
+    'tab-admin-jobs': 'Rekapitulasi per Job',
+    'tab-admin-klaim': 'Pencairan Fee Member',
+    'tab-admin-members': 'Akun & Saldo Member',
+    'tab-admin-saran': 'Saran & Masukan Member'
   };
 
   const APK_OPTIONS = [
@@ -1421,6 +1719,77 @@ RAM/ROM: 8/128GB"></textarea>
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
   const cleanAngka = (v) => (v || '').toString().replace(/[^0-9]/g, '');
 
+  // ==========================================
+  // MODAL DIALOG KUSTOM (PENGGANTI ALERT HITAM BAWAAN HP/BROWSER)
+  // ==========================================
+  function showAppAlert(pesan, judul, tipe) {
+    return new Promise(resolve => {
+      const overlay = document.getElementById('customDialogOverlay');
+      const iconEl = document.getElementById('dialogIcon');
+      const titleEl = document.getElementById('dialogTitle');
+      const msgEl = document.getElementById('dialogMessage');
+      const actionsEl = document.getElementById('dialogActions');
+
+      const mode = tipe || 'info';
+      if (mode === 'success') {
+        iconEl.style.background = 'rgba(40, 205, 65, 0.15)';
+        iconEl.style.color = '#15803d';
+        iconEl.innerText = '✓';
+        titleEl.innerText = judul || 'Berhasil';
+      } else if (mode === 'error' || mode === 'danger') {
+        iconEl.style.background = 'rgba(255, 59, 48, 0.14)';
+        iconEl.style.color = '#dc2626';
+        iconEl.innerText = '!';
+        titleEl.innerText = judul || 'Perhatian';
+      } else {
+        iconEl.style.background = 'var(--primary-soft)';
+        iconEl.style.color = 'var(--primary)';
+        iconEl.innerText = 'ℹ';
+        titleEl.innerText = judul || 'Informasi';
+      }
+
+      msgEl.innerText = pesan;
+      actionsEl.innerHTML = `<button type="button" class="dialog-btn primary" id="dlgOkBtn">Mengerti</button>`;
+      overlay.style.display = 'flex';
+
+      document.getElementById('dlgOkBtn').onclick = () => {
+        overlay.style.display = 'none';
+        resolve(true);
+      };
+    });
+  }
+
+  function showAppConfirm(pesan, judul, labelYa, isDanger) {
+    return new Promise(resolve => {
+      const overlay = document.getElementById('customDialogOverlay');
+      const iconEl = document.getElementById('dialogIcon');
+      const titleEl = document.getElementById('dialogTitle');
+      const msgEl = document.getElementById('dialogMessage');
+      const actionsEl = document.getElementById('dialogActions');
+
+      iconEl.style.background = isDanger ? 'rgba(255, 59, 48, 0.14)' : 'var(--primary-soft)';
+      iconEl.style.color = isDanger ? '#dc2626' : 'var(--primary)';
+      iconEl.innerText = isDanger ? '!' : '?';
+      titleEl.innerText = judul || 'Konfirmasi';
+      msgEl.innerText = pesan;
+
+      actionsEl.innerHTML = `
+        <button type="button" class="dialog-btn" id="dlgCancelBtn">Batal</button>
+        <button type="button" class="dialog-btn ${isDanger ? 'danger' : 'primary'}" id="dlgConfirmBtn">${labelYa || 'Ya, Lanjutkan'}</button>
+      `;
+      overlay.style.display = 'flex';
+
+      document.getElementById('dlgCancelBtn').onclick = () => {
+        overlay.style.display = 'none';
+        resolve(false);
+      };
+      document.getElementById('dlgConfirmBtn').onclick = () => {
+        overlay.style.display = 'none';
+        resolve(true);
+      };
+    });
+  }
+
   function tampilkanToast(pesan, tipe) {
     const stack = document.getElementById('toastStack');
     if (!stack) return;
@@ -1428,29 +1797,36 @@ RAM/ROM: 8/128GB"></textarea>
     card.className = 'toast-card ' + (tipe || '');
     card.innerHTML = `
       <div style="flex:1;">${pesan}</div>
-      <button type="button" style="background:none; border:none; color:#cbd5e1; font-weight:800; cursor:pointer; padding:0 2px; font-size:13px;">✕</button>
+      <button type="button" style="background:none; border:none; color:#AEAEB2; font-weight:800; cursor:pointer; padding:0 2px; font-size:13px;">✕</button>
     `;
     const removeCard = () => { if (card.parentNode) card.remove(); };
     card.querySelector('button').addEventListener('click', removeCard);
     stack.appendChild(card);
-    setTimeout(removeCard, 5500);
+    setTimeout(removeCard, 5000);
   }
 
   function updateLiveIndicator(stateMode, labelText) {
-    const pill = document.getElementById('liveStatusPill');
-    const txt = document.getElementById('liveStatusText');
-    if (!pill || !txt) return;
-    pill.classList.toggle('paused', stateMode === 'paused');
-    txt.innerText = labelText;
+    const pairs = [
+      ['liveStatusPill', 'liveStatusText'],
+      ['pcLiveStatusPill', 'pcLiveStatusText']
+    ];
+    pairs.forEach(([pId, tId]) => {
+      const pill = document.getElementById(pId);
+      const txt = document.getElementById(tId);
+      if (pill) pill.classList.toggle('paused', stateMode === 'paused');
+      if (txt) txt.innerText = labelText;
+    });
   }
 
   function sedangMengetikAtauBukaForm() {
     const active = document.activeElement;
-    if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) && active.id !== 'loginUser' && active.id !== 'loginPass') {
+    if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) &&
+        !['loginUser', 'loginPass', 'pcQuickSearchInput', 'adminCariNama', 'adminCariMasterJob', 'adminCariJob', 'adminCariMember'].includes(active.id)) {
       return true;
     }
     if (document.getElementById('universalPickerOverlay').style.display === 'flex') return true;
     if (document.getElementById('calendarPickerOverlay').style.display === 'flex') return true;
+    if (document.getElementById('customDialogOverlay').style.display === 'flex') return true;
     const editDrawers = document.querySelectorAll('.edit-drawer');
     for (let i = 0; i < editDrawers.length; i++) {
       if (editDrawers[i].style.display === 'block') return true;
@@ -1474,9 +1850,9 @@ RAM/ROM: 8/128GB"></textarea>
   }
 
   function getAlasanDuplikat(o) {
-    if (o.dupPesanan && o.dupResi) return '⚠️ ID Pesanan & Nomor Resi ganda terdeteksi di database!';
-    if (o.dupPesanan) return '⚠️ ID Pesanan (' + o.noPesanan + ') ganda / kembar di database!';
-    if (o.dupResi) return '⚠️ Nomor Resi (' + o.noResi + ') ganda / kembar di database!';
+    if (o.dupPesanan && o.dupResi) return '⚠️ ID Pesanan & Nomor Resi ganda terdeteksi!';
+    if (o.dupPesanan) return '⚠️ ID Pesanan (' + o.noPesanan + ') ganda / kembar!';
+    if (o.dupResi) return '⚠️ Nomor Resi (' + o.noResi + ') ganda / kembar!';
     return '';
   }
 
@@ -1500,7 +1876,6 @@ RAM/ROM: 8/128GB"></textarea>
     return j.ramRom ? (namaBersih + ' (' + j.ramRom + ')') : namaBersih;
   }
 
-  // Evaluasi Harga CO terhadap Harga Max & Harga Tampung (Khusus Admin)
   function evaluasiHargaJobAdmin(orderObj) {
     const jobStr = String(orderObj.jobKe || '').trim();
     if (!jobStr) return null;
@@ -1518,7 +1893,7 @@ RAM/ROM: 8/128GB"></textarea>
     if (hMax > 0 && hargaCo > hMax) {
       return {
         kelas: 'pricing-hint-over',
-        label: '⚠️ Melebihi Harga Max (' + formatRp(hMax) + ') • Selisih +' + formatRp(hargaCo - hMax),
+        label: '⚠️ Melebihi Harga Max (' + formatRp(hMax) + ') • +' + formatRp(hargaCo - hMax),
         saranKomisi: 0
       };
     }
@@ -1526,7 +1901,7 @@ RAM/ROM: 8/128GB"></textarea>
     if (hTampung > 0 && hargaCo >= hTampung) {
       return {
         kelas: 'pricing-hint-rata',
-        label: '✔ Rentang Fee Rata (Tampung ' + formatRp(hTampung) + ' – Max ' + formatRp(hMax) + ')' + (feeRata > 0 ? ' → Fee Rata: ' + formatRp(feeRata) : ''),
+        label: '✔ Rentang Fee Rata (Tampung ' + formatRp(hTampung) + ' – Max ' + formatRp(hMax) + ')' + (feeRata > 0 ? ' → ' + formatRp(feeRata) : ''),
         saranKomisi: feeRata
       };
     }
@@ -1535,7 +1910,7 @@ RAM/ROM: 8/128GB"></textarea>
       const selisih = hTampung - hargaCo;
       return {
         kelas: 'pricing-hint-selisih',
-        label: '📉 Di Bawah Harga Tampung (' + formatRp(hTampung) + ') → Fee Selisih: ' + formatRp(selisih),
+        label: '📉 Di Bawah Tampung (' + formatRp(hTampung) + ') → Selisih: ' + formatRp(selisih),
         saranKomisi: selisih
       };
     }
@@ -1543,7 +1918,6 @@ RAM/ROM: 8/128GB"></textarea>
     return null;
   }
 
-  // Kompresi & Pengunci Gambar Android
   function prosesDanKunciGambar(file) {
     return new Promise((resolve, reject) => {
       if (!file) return reject(new Error('File kosong'));
@@ -1578,7 +1952,7 @@ RAM/ROM: 8/128GB"></textarea>
         };
         img.src = rawDataUrl;
       };
-      reader.onerror = function() { reject(new Error('Gagal membaca file dari galeri HP')); };
+      reader.onerror = function() { reject(new Error('Gagal membaca file')); };
       reader.readAsDataURL(file);
     });
   }
@@ -1589,10 +1963,7 @@ RAM/ROM: 8/128GB"></textarea>
   const calMonthYearEl = document.getElementById('calMonthYearLabel');
   const calGridEl = document.getElementById('calGridContainer');
 
-  function tutupKalenderPicker() {
-    calOverlay.style.display = 'none';
-    activeCalState = null;
-  }
+  function tutupKalenderPicker() { calOverlay.style.display = 'none'; activeCalState = null; }
   document.getElementById('calCloseBtn').addEventListener('click', tutupKalenderPicker);
   calOverlay.addEventListener('click', (e) => { if (e.target === calOverlay) tutupKalenderPicker(); });
 
@@ -1621,9 +1992,7 @@ RAM/ROM: 8/128GB"></textarea>
   }
 
   document.getElementById('calBtnHariIni').addEventListener('click', () => terapkanTanggalKeKartu(toIsoDate(new Date())));
-  document.getElementById('calBtnKemarin').addEventListener('click', () => {
-    const d = new Date(); d.setDate(d.getDate() - 1); terapkanTanggalKeKartu(toIsoDate(d));
-  });
+  document.getElementById('calBtnKemarin').addEventListener('click', () => { const d = new Date(); d.setDate(d.getDate() - 1); terapkanTanggalKeKartu(toIsoDate(d)); });
   document.getElementById('calBtnKosong').addEventListener('click', () => terapkanTanggalKeKartu(''));
   document.getElementById('calPrevMonth').addEventListener('click', () => {
     if (!activeCalState) return;
@@ -1664,10 +2033,7 @@ RAM/ROM: 8/128GB"></textarea>
   const pickerSearchEl = document.getElementById('pickerSearchInput');
   const pickerListEl = document.getElementById('pickerListContainer');
 
-  function tutupUniversalPicker() {
-    pickerOverlay.style.display = 'none';
-    activePickerState = null;
-  }
+  function tutupUniversalPicker() { pickerOverlay.style.display = 'none'; activePickerState = null; }
   document.getElementById('pickerCloseBtn').addEventListener('click', tutupUniversalPicker);
   pickerOverlay.addEventListener('click', (e) => { if (e.target === pickerOverlay) tutupUniversalPicker(); });
 
@@ -1747,9 +2113,7 @@ RAM/ROM: 8/128GB"></textarea>
         return `
           <button type="button" class="picker-item ${isSel ? 'selected' : ''}" onclick="pilihItemJob(${j.rowNumber})">
             <span class="job-badge-pill">${j.jobLabel}</span>
-            <div class="job-item-main">
-              <div class="job-item-title">${judulRingkas}</div>
-            </div>
+            <div class="job-item-main"><div class="job-item-title">${judulRingkas}</div></div>
             ${j.ramRom ? `<span class="ram-tag">${j.ramRom}</span>` : ''}
           </button>
         `;
@@ -1779,7 +2143,7 @@ RAM/ROM: 8/128GB"></textarea>
     }).join('');
 
     if (filtered.length === 0) {
-      html = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Tidak ditemukan di daftar. Gunakan tombol ketik manual di bawah.</div>`;
+      html = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Tidak ditemukan di daftar.</div>`;
     }
     html += `<button type="button" class="picker-item manual-opt" onclick="pilihItemList('${type}', '__MANUAL__')">+ Ketik Manual (${type === 'PRODUK' ? 'Produk Baru' : 'Alamat Baru'})</button>`;
     pickerListEl.innerHTML = html;
@@ -1850,13 +2214,15 @@ RAM/ROM: 8/128GB"></textarea>
 
   function switchTab(tabId) {
     document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabId);
-    });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+    document.querySelectorAll('.sb-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+
     const target = document.getElementById(tabId);
     if (target) target.style.display = 'block';
 
-    // Render spesifik tab yang dibuka agar responsif
+    const titleEl = document.getElementById('pcActivePageTitle');
+    if (titleEl && TAB_TITLES[tabId]) titleEl.innerText = TAB_TITLES[tabId];
+
     if (currentUser && currentUser.role === 'ADMIN') {
       if (tabId === 'tab-admin-orders') renderAdminOrders();
       else if (tabId === 'tab-admin-masterjob') renderMasterJobsAdmin();
@@ -1865,11 +2231,25 @@ RAM/ROM: 8/128GB"></textarea>
       else if (tabId === 'tab-admin-klaim') renderAdminKlaim();
       else if (tabId === 'tab-admin-members') renderAdminMembers();
       else if (tabId === 'tab-admin-saran') renderAdminSaran();
+    } else if (currentUser) {
+      if (tabId === 'tab-pantauan') renderMemberPantauan();
     }
   }
 
-  document.querySelectorAll('.nav-btn').forEach(btn => {
+  document.querySelectorAll('.nav-btn, .sb-item').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Quick Search Sidebar PC
+  document.getElementById('pcQuickSearchInput').addEventListener('input', function() {
+    const q = this.value;
+    if (!currentUser) return;
+    if (currentUser.role === 'ADMIN') {
+      document.getElementById('adminCariNama').value = q;
+      switchTab('tab-admin-orders');
+    } else {
+      switchTab('tab-pantauan');
+    }
   });
 
   document.getElementById('cardSaldoSiapKlaim').addEventListener('click', () => switchTab('tab-klaim'));
@@ -1882,23 +2262,58 @@ RAM/ROM: 8/128GB"></textarea>
     }, 100);
   });
 
+  function terapkanDataKeUI(res, skipFormCheck) {
+    cachedData = res;
+    renderPeringatanDuplikat();
+    renderPengumuman();
+
+    const sedangEdit = !skipFormCheck && sedangMengetikAtauBukaForm();
+    if (currentUser.role === 'ADMIN') {
+      if (!sedangEdit) {
+        isiDropdownFilterEvent();
+        isiDropdownFilterJob();
+        const activeTabBtn = document.querySelector('#adminNav .nav-btn.active');
+        const activeTabId = activeTabBtn ? activeTabBtn.dataset.tab : 'tab-admin-orders';
+        if (activeTabId === 'tab-admin-orders') renderAdminOrders();
+        else if (activeTabId === 'tab-admin-masterjob') renderMasterJobsAdmin();
+        else if (activeTabId === 'tab-admin-events') renderAdminEvents();
+        else if (activeTabId === 'tab-admin-jobs') renderAdminJobs();
+        else if (activeTabId === 'tab-admin-members') renderAdminMembers();
+      }
+      renderAdminKlaim();
+      renderAdminSaran();
+    } else {
+      renderMemberDashboard();
+      perbaruiBadgeJobMember();
+      perbaruiHitunganChipMember();
+      if (!sedangEdit) renderMemberPantauan();
+      renderMemberKlaim();
+    }
+  }
+
   function masukAplikasi(userObj) {
     currentUser = userObj;
     isInitialLoadDone = false;
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
     document.getElementById('roleBadge').innerText = userObj.role;
+    document.getElementById('pcRoleBadge').innerText = userObj.role;
     document.getElementById('welcomeText').innerText = 'Halo, ' + userObj.namaAsli;
+    document.getElementById('pcWelcomeSub').innerText = userObj.namaAsli;
 
     if (userObj.role === 'ADMIN') {
       document.getElementById('memberNav').style.display = 'none';
       document.getElementById('adminNav').style.display = 'flex';
+      document.getElementById('pcMemberSidebarMenu').style.display = 'none';
+      document.getElementById('pcAdminSidebarMenu').style.display = 'block';
       document.getElementById('memberAnnouncementBox').style.display = 'none';
       document.getElementById('adminAnnouncementBox').style.display = 'block';
       switchTab('tab-admin-orders');
     } else {
       document.getElementById('memberNav').style.display = 'flex';
       document.getElementById('adminNav').style.display = 'none';
+      document.getElementById('pcMemberSidebarMenu').style.display = 'block';
+      document.getElementById('pcAdminSidebarMenu').style.display = 'none';
       document.getElementById('adminAnnouncementBox').style.display = 'none';
       document.getElementById('namaAsli').value = userObj.namaAsli;
       document.getElementById('noDana').value = userObj.noDana;
@@ -1911,6 +2326,19 @@ RAM/ROM: 8/128GB"></textarea>
       switchTab('tab-dashboard');
       muatMasterData();
     }
+
+    // Stale-While-Revalidate: Tampilkan snapshot terakhir dari localStorage dalam 0.05 detik!
+    try {
+      const snapStr = localStorage.getItem(SNAPSHOT_STORAGE_KEY + '_' + userObj.username.toLowerCase());
+      if (snapStr) {
+        const snapData = JSON.parse(snapStr);
+        if (snapData && snapData.status === 'sukses') {
+          terapkanDataKeUI(snapData, true);
+          updateLiveIndicator('live', 'Live • Sinkronisasi...');
+        }
+      }
+    } catch (e) {}
+
     muatDataPortal({ silent: false });
     mulaiSmartAutoRefresh();
   }
@@ -1958,11 +2386,10 @@ RAM/ROM: 8/128GB"></textarea>
       statusEl.innerText = 'Koneksi gagal: ' + e;
     } finally {
       btn.disabled = false;
-      btn.innerText = 'Masuk';
+      btn.innerText = 'Masuk ke Portal';
     }
   }
 
-  // Saran & Masukan
   function perbaruiPreviewIdentitasSaran() {
     const isAnon = document.getElementById('chkSaranAnonim').checked;
     const prevEl = document.getElementById('saranIdentitasPreview');
@@ -1990,7 +2417,7 @@ RAM/ROM: 8/128GB"></textarea>
     }
 
     btn.disabled = true;
-    msgEl.style.color = '#786868';
+    msgEl.style.color = '#6E6E73';
     msgEl.innerText = 'Mengirim masukan ke Admin...';
 
     try {
@@ -2006,7 +2433,7 @@ RAM/ROM: 8/128GB"></textarea>
         })
       }).then(r => r.json());
 
-      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
       msgEl.innerText = res.pesan;
       if (res.status === 'sukses') {
         document.getElementById('saranPesan').value = '';
@@ -2024,17 +2451,17 @@ RAM/ROM: 8/128GB"></textarea>
   function renderAdminSaran() {
     const listEl = document.getElementById('listAdminSaran');
     const badgeEl = document.getElementById('badgeAdminSaran');
+    const pcBadgeEl = document.getElementById('pcBadgeAdminSaran');
     const saranList = cachedData.saranList || [];
     const baruCount = saranList.filter(s => s.status === 'BARU').length;
 
-    if (badgeEl) {
-      badgeEl.innerText = baruCount;
-      badgeEl.style.display = baruCount > 0 ? 'inline-block' : 'none';
-    }
+    [badgeEl, pcBadgeEl].forEach(el => {
+      if (el) { el.innerText = baruCount; el.style.display = baruCount > 0 ? 'inline-block' : 'none'; }
+    });
     if (!listEl) return;
 
     if (saranList.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada saran atau masukan dari member.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Belum ada saran atau masukan dari member.</div>';
       return;
     }
 
@@ -2051,7 +2478,7 @@ RAM/ROM: 8/128GB"></textarea>
               </div>
               <span class="pill ${isBaru ? 'pill-wait' : 'pill-ok'}">${s.status}</span>
             </div>
-            <div style="font-size:13px; color:var(--text-main); white-space:pre-wrap; margin:8px 0; background:#ffffff; padding:10px; border-radius:8px; border:1px solid #ede7e7;">${s.pesan}</div>
+            <div style="font-size:13px; color:var(--text-main); white-space:pre-wrap; margin:8px 0; background:#F9F9FB; padding:10px; border-radius:9px;">${s.pesan}</div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
             <span style="font-size:11px; color:var(--text-muted);">${s.timestamp}</span>
@@ -2076,7 +2503,8 @@ RAM/ROM: 8/128GB"></textarea>
   };
 
   window.hapusSaranAdmin = async function(rowNumber) {
-    if (!confirm('Hapus masukan ini secara permanen?')) return;
+    const ok = await showAppConfirm('Hapus masukan ini secara permanen?', 'Hapus Masukan', 'Hapus', true);
+    if (!ok) return;
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
@@ -2090,22 +2518,25 @@ RAM/ROM: 8/128GB"></textarea>
     const dupOrders = (cachedData.orders || []).filter(o => o.isDuplicate);
     const banner = document.getElementById('duplicateAlertBanner');
     const textEl = document.getElementById('duplicateAlertText');
-    const badgeMem = document.getElementById('badgeMemberDup');
-    const badgeAdm = document.getElementById('badgeAdminDup');
+    const badges = [
+      document.getElementById('badgeMemberDup'),
+      document.getElementById('pcBadgeMemberDup'),
+      document.getElementById('badgeAdminDup'),
+      document.getElementById('pcBadgeAdminDup')
+    ];
 
     if (dupOrders.length > 0) {
       banner.style.display = 'flex';
       if (currentUser && currentUser.role === 'ADMIN') {
-        textEl.innerText = 'Ditemukan ' + dupOrders.length + ' baris pesanan dengan ID Pesanan atau Nomor Resi yang kembar di sheet utama.';
-        if (badgeAdm) { badgeAdm.innerText = dupOrders.length; badgeAdm.style.display = 'inline-block'; }
+        textEl.innerText = 'Ditemukan ' + dupOrders.length + ' baris pesanan dengan ID Pesanan atau Nomor Resi kembar di database.';
+        ['badgeAdminDup', 'pcBadgeAdminDup'].forEach(id => { const el = document.getElementById(id); if (el) { el.innerText = dupOrders.length; el.style.display = 'inline-block'; } });
       } else {
-        textEl.innerText = 'Terdapat ' + dupOrders.length + ' pesanan Anda yang memiliki ID Pesanan atau Nomor Resi sama dengan data lain di database.';
-        if (badgeMem) { badgeMem.innerText = dupOrders.length; badgeMem.style.display = 'inline-block'; }
+        textEl.innerText = 'Terdapat ' + dupOrders.length + ' pesanan Anda yang memiliki ID Pesanan atau Nomor Resi sama dengan data lain.';
+        ['badgeMemberDup', 'pcBadgeMemberDup'].forEach(id => { const el = document.getElementById(id); if (el) { el.innerText = dupOrders.length; el.style.display = 'inline-block'; } });
       }
     } else {
       banner.style.display = 'none';
-      if (badgeMem) badgeMem.style.display = 'none';
-      if (badgeAdm) badgeAdm.style.display = 'none';
+      badges.forEach(el => { if (el) el.style.display = 'none'; });
     }
   }
 
@@ -2144,7 +2575,7 @@ RAM/ROM: 8/128GB"></textarea>
     const btnSave = document.getElementById('btnSimpanPengumuman');
     const btnDel = document.getElementById('btnHapusPengumuman');
     btnSave.disabled = true; btnDel.disabled = true;
-    msgEl.style.color = '#786868'; msgEl.innerText = 'Menyimpan...';
+    msgEl.style.color = '#6E6E73'; msgEl.innerText = 'Menyimpan...';
 
     try {
       const res = await fetch(API_URL, {
@@ -2154,7 +2585,7 @@ RAM/ROM: 8/128GB"></textarea>
         body: JSON.stringify({ action: 'adminSavePengumuman', username: currentUser.username, password: currentUser.password, teks: teksBaru })
       }).then(r => r.json());
 
-      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
       msgEl.innerText = res.pesan;
       if (res.status === 'sukses') {
         muatDataPortal({ silent: true });
@@ -2168,13 +2599,14 @@ RAM/ROM: 8/128GB"></textarea>
   }
 
   document.getElementById('btnSimpanPengumuman').addEventListener('click', () => simpanPengumumanAdmin(document.getElementById('inputPengumumanAdmin').value));
-  document.getElementById('btnHapusPengumuman').addEventListener('click', () => {
-    if (!confirm('Hapus dan sembunyikan pengumuman dari portal semua member?')) return;
+  document.getElementById('btnHapusPengumuman').addEventListener('click', async () => {
+    const ok = await showAppConfirm('Hapus dan sembunyikan pengumuman dari portal semua member?', 'Hapus Pengumuman', 'Hapus', true);
+    if (!ok) return;
     document.getElementById('inputPengumumanAdmin').value = '';
     simpanPengumumanAdmin('');
   });
 
-  // Kelola Master Job (Admin: Harga Max, Harga Tampung, Fee Rata)
+  // Kelola Master Job
   function parseTeksDaftarJobWA(rawText) {
     const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l !== '');
     const results = [];
@@ -2226,10 +2658,13 @@ RAM/ROM: 8/128GB"></textarea>
       msgEl.innerText = 'Tidak ditemukan baris berawalan "JOB [angka]".';
       return;
     }
-    if (replaceAll && !confirm('Yakin ganti seluruh daftar pilihan job lama dengan ' + parsed.length + ' job baru ini?')) return;
+    if (replaceAll) {
+      const ok = await showAppConfirm('Yakin ganti seluruh daftar pilihan job lama dengan ' + parsed.length + ' job baru ini?', 'Ganti Daftar Job', 'Ganti Semua', true);
+      if (!ok) return;
+    }
 
     btn.disabled = true;
-    msgEl.style.color = '#786868';
+    msgEl.style.color = '#6E6E73';
     msgEl.innerText = 'Mengimpor ' + parsed.length + ' job...';
 
     try {
@@ -2246,7 +2681,7 @@ RAM/ROM: 8/128GB"></textarea>
         })
       }).then(r => r.json());
 
-      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
       msgEl.innerText = res.pesan;
       if (res.status === 'sukses') {
         document.getElementById('inputBulkJobText').value = '';
@@ -2301,7 +2736,7 @@ RAM/ROM: 8/128GB"></textarea>
     }
 
     btn.disabled = true;
-    msgEl.style.color = '#786868';
+    msgEl.style.color = '#6E6E73';
     msgEl.innerText = 'Menyimpan...';
 
     try {
@@ -2317,7 +2752,7 @@ RAM/ROM: 8/128GB"></textarea>
         })
       }).then(r => r.json());
 
-      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
       msgEl.innerText = res.pesan;
       if (res.status === 'sukses') {
         resetFormMasterJob();
@@ -2342,7 +2777,7 @@ RAM/ROM: 8/128GB"></textarea>
     });
 
     if (jobs.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada daftar job yang diatur.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada daftar job yang diatur.</div>';
       return;
     }
 
@@ -2355,23 +2790,23 @@ RAM/ROM: 8/128GB"></textarea>
             <div class="order-top">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="pill pill-job">${j.jobLabel}</span>
-                <span style="font-size:11px; color:var(--text-muted);">Angka Sheet: <b>${j.jobNum}</b></span>
+                <span style="font-size:11px; color:var(--text-muted);">Sheet #${j.jobNum}</span>
               </div>
               <span class="pill ${isAktif ? 'pill-ok' : 'pill-closed'}">${j.status}</span>
             </div>
-            <div style="font-size:13px; font-weight:700; margin-bottom:2px;">${j.namaProduk}</div>
-            <div style="color:var(--text-muted); margin-bottom:6px;">RAM/ROM / Varian: <b>${j.ramRom || '-'}</b></div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; background:#ffffff; border:1px solid var(--primary-border); border-radius:8px; padding:7px 9px; font-size:11px;">
-              <span>Harga Max: <b style="color:#991b1b;">${j.hargaMax > 0 ? formatRp(j.hargaMax) : '-'}</b></span>
+            <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">${j.namaProduk}</div>
+            <div style="color:var(--text-muted); margin-bottom:7px; font-size:12px;">Varian: <b>${j.ramRom || '-'}</b></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; background:#F9F9FB; border:1px solid var(--hairline); border-radius:8px; padding:7px 9px; font-size:11px;">
+              <span>Max: <b style="color:#991B1B;">${j.hargaMax > 0 ? formatRp(j.hargaMax) : '-'}</b></span>
               <span>•</span>
-              <span>Harga Tampung: <b style="color:#1e40af;">${j.hargaTampung > 0 ? formatRp(j.hargaTampung) : '-'}</b></span>
+              <span>Tampung: <b style="color:#1E40AF;">${j.hargaTampung > 0 ? formatRp(j.hargaTampung) : '-'}</b></span>
               <span>•</span>
-              <span>Fee Rata: <b style="color:#166534;">${j.feeRata > 0 ? formatRp(j.feeRata) : '-'}</b></span>
+              <span>Fee Rata: <b style="color:#15803d;">${j.feeRata > 0 ? formatRp(j.feeRata) : '-'}</b></span>
             </div>
           </div>
-          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--primary-border);">
-            <button type="button" class="btn-small" onclick="toggleStatusMasterJob(${j.rowNumber}, '${nextStatus}')">
-              ${isAktif ? 'Sembunyikan (Tutup)' : 'Tampilkan (Aktif)'}
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--hairline);">
+            <button type="button" class="btn-pill-view" onclick="toggleStatusMasterJob(${j.rowNumber}, '${nextStatus}')">
+              ${isAktif ? 'Tutup Job' : 'Aktifkan'}
             </button>
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn-small" onclick="editMasterJob(${j.rowNumber})">Edit</button>
@@ -2407,11 +2842,12 @@ RAM/ROM: 8/128GB"></textarea>
       body: JSON.stringify({ action: 'adminToggleMasterJobStatus', username: currentUser.username, password: currentUser.password, rowNumber, statusBaru })
     }).then(r => r.json());
     if (res.status === 'sukses') muatDataPortal({ silent: true });
-    else alert(res.pesan);
+    else showAppAlert(res.pesan, 'Gagal', 'error');
   };
 
   window.hapusMasterJob = async function(rowNumber) {
-    if (!confirm('Hapus job ini dari daftar pilihan?')) return;
+    const ok = await showAppConfirm('Hapus job ini dari daftar pilihan?', 'Hapus Job', 'Hapus', true);
+    if (!ok) return;
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
@@ -2419,16 +2855,15 @@ RAM/ROM: 8/128GB"></textarea>
       body: JSON.stringify({ action: 'adminDeleteMasterJob', username: currentUser.username, password: currentUser.password, rowNumber })
     }).then(r => r.json());
     if (res.status === 'sukses') muatDataPortal({ silent: true });
-    else alert(res.pesan);
+    else showAppAlert(res.pesan, 'Gagal', 'error');
   };
 
   function perbaruiBadgeJobMember() {
     const jobs = cachedData.masterJobs || [];
-    const badgeEl = document.getElementById('badgeMemberJobAktif');
-    if (badgeEl) {
-      badgeEl.innerText = jobs.length;
-      badgeEl.style.display = jobs.length > 0 ? 'inline-block' : 'none';
-    }
+    ['badgeMemberJobAktif', 'pcBadgeMemberJob'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.innerText = jobs.length; el.style.display = jobs.length > 0 ? 'inline-block' : 'none'; }
+    });
   }
 
   document.getElementById('btnTambahEventBaru').addEventListener('click', async () => {
@@ -2442,10 +2877,11 @@ RAM/ROM: 8/128GB"></textarea>
       msgEl.innerText = 'Isi nama event baru terlebih dahulu.';
       return;
     }
-    if (!confirm("Tambahkan pembatas '" + namaEvent + "' di bagian bawah sheet utama?")) return;
+    const ok = await showAppConfirm("Tambahkan pembatas '" + namaEvent + "' di bagian bawah sheet utama?", 'Mulai Event Baru', 'Tambahkan', false);
+    if (!ok) return;
 
     btn.disabled = true;
-    msgEl.style.color = '#786868';
+    msgEl.style.color = '#6E6E73';
     msgEl.innerText = 'Menambahkan pembatas event...';
 
     try {
@@ -2456,7 +2892,7 @@ RAM/ROM: 8/128GB"></textarea>
         body: JSON.stringify({ action: 'adminTambahPembatasEvent', username: currentUser.username, password: currentUser.password, namaEvent })
       }).then(r => r.json());
 
-      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
       msgEl.innerText = res.pesan;
       if (res.status === 'sukses') {
         inputEl.value = '';
@@ -2475,16 +2911,10 @@ RAM/ROM: 8/128GB"></textarea>
     if (autoRefreshTimer) clearInterval(autoRefreshTimer);
     autoRefreshTimer = setInterval(() => {
       if (!currentUser) return;
-      if (document.hidden) {
-        updateLiveIndicator('paused', 'Jeda • Tab Latar');
-        return;
-      }
-      if (sedangMengetikAtauBukaForm()) {
-        updateLiveIndicator('paused', 'Jeda • Sedang Mengisi');
-        return;
-      }
+      if (document.hidden) { updateLiveIndicator('paused', 'Jeda • Tab Latar'); return; }
+      if (sedangMengetikAtauBukaForm()) { updateLiveIndicator('paused', 'Jeda • Form Aktif'); return; }
       muatDataPortal({ silent: true });
-    }, 25000);
+    }, 30000);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -2541,7 +2971,7 @@ RAM/ROM: 8/128GB"></textarea>
     if (!currentUser || isSyncingNow) return;
     const isSilent = !!(opts && opts.silent);
     isSyncingNow = true;
-    if (isSilent) updateLiveIndicator('live', 'Live • Cek Data...');
+    updateLiveIndicator('live', 'Live • Cek Data...');
 
     try {
       const res = await fetch(API_URL, {
@@ -2553,32 +2983,11 @@ RAM/ROM: 8/128GB"></textarea>
 
       if (res.status === 'sukses') {
         deteksiDanTampilkanNotifPerubahan(res);
-        cachedData = res;
-        renderPeringatanDuplikat();
-        renderPengumuman();
+        terapkanDataKeUI(res, false);
 
-        const sedangEdit = sedangMengetikAtauBukaForm();
-        if (currentUser.role === 'ADMIN') {
-          if (!sedangEdit) {
-            isiDropdownFilterEvent();
-            isiDropdownFilterJob();
-            const activeTabBtn = document.querySelector('#adminNav .nav-btn.active');
-            const activeTabId = activeTabBtn ? activeTabBtn.dataset.tab : 'tab-admin-orders';
-            if (activeTabId === 'tab-admin-orders') renderAdminOrders();
-            else if (activeTabId === 'tab-admin-masterjob') renderMasterJobsAdmin();
-            else if (activeTabId === 'tab-admin-events') renderAdminEvents();
-            else if (activeTabId === 'tab-admin-jobs') renderAdminJobs();
-            else if (activeTabId === 'tab-admin-members') renderAdminMembers();
-          }
-          renderAdminKlaim();
-          renderAdminSaran();
-        } else {
-          renderMemberDashboard();
-          perbaruiBadgeJobMember();
-          perbaruiHitunganChipMember();
-          if (!sedangEdit) renderMemberPantauan();
-          renderMemberKlaim();
-        }
+        try {
+          localStorage.setItem(SNAPSHOT_STORAGE_KEY + '_' + currentUser.username.toLowerCase(), JSON.stringify(res));
+        } catch (e) {}
 
         const jamWib = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         updateLiveIndicator('live', 'Live • ' + jamWib);
@@ -2619,6 +3028,7 @@ RAM/ROM: 8/128GB"></textarea>
   }
 
   function pilihFilterChipMember(statusVal) {
+    memberOrdersRenderLimit = 50;
     document.getElementById('filterStatusMember').value = statusVal;
     document.querySelectorAll('#memberStatusChips .status-chip').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.status === statusVal);
@@ -2629,9 +3039,15 @@ RAM/ROM: 8/128GB"></textarea>
     btn.addEventListener('click', () => pilihFilterChipMember(btn.dataset.status));
   });
 
+  document.getElementById('btnMoreMember').addEventListener('click', () => {
+    memberOrdersRenderLimit += 50;
+    renderMemberPantauan();
+  });
+
   function renderMemberPantauan() {
     const filter = document.getElementById('filterStatusMember').value;
     const listEl = document.getElementById('listPantauanMember');
+    const moreWrap = document.getElementById('btnMoreMemberWrap');
     const filtered = (cachedData.orders || []).filter(o => {
       if (filter === 'ALL') return true;
       if (filter === 'DUPLICATE') return o.isDuplicate;
@@ -2639,11 +3055,15 @@ RAM/ROM: 8/128GB"></textarea>
     });
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Tidak ada data pesanan yang sesuai.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada data pesanan yang sesuai.</div>';
+      moreWrap.style.display = 'none';
       return;
     }
 
-    listEl.innerHTML = filtered.map(o => {
+    const visibleSlice = filtered.slice(0, memberOrdersRenderLimit);
+    moreWrap.style.display = filtered.length > memberOrdersRenderLimit ? 'block' : 'none';
+
+    listEl.innerHTML = visibleSlice.map(o => {
       const isOk = o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA';
       const terkunci = o.komisi > 0;
       const r = o.rowNumber;
@@ -2660,14 +3080,14 @@ RAM/ROM: 8/128GB"></textarea>
                 <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
               </div>
             </div>
-            <div>Penerima: <b>${o.namaPenerima}</b> | APK: ${o.apk} | Harga CO: ${formatRp(o.hargaCo)}</div>
-            <div>ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b> | Alamat: ${o.alamat}</div>
+            <div style="margin-bottom:2px;">Penerima: <b>${o.namaPenerima}</b> • APK: ${o.apk} • CO: <b>${formatRp(o.hargaCo)}</b></div>
+            <div style="color:var(--text-muted); font-size:11.5px;">ID: <b>${o.noPesanan}</b> • Resi: <b>${o.noResi || '-'}</b></div>
           </div>
-          <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="color:var(--primary); font-weight:700;">Komisi: ${terkunci ? formatRp(o.komisi) + ' (Terkunci)' : 'Menunggu Verifikasi Admin'}</span>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--primary); font-weight:700;">Komisi: ${terkunci ? formatRp(o.komisi) + ' (Terkunci)' : 'Menunggu Verifikasi'}</span>
             ${!terkunci ? `
               <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-small" onclick="toggleEditMember(${r})">Edit</button>
+                <button type="button" class="btn-pill-view" onclick="toggleEditMember(${r})">Edit</button>
                 <button type="button" class="btn-hapus" onclick="hapusOrderMember(${r})">Hapus</button>
               </div>
             ` : ''}
@@ -2675,7 +3095,7 @@ RAM/ROM: 8/128GB"></textarea>
 
           ${!terkunci ? `
           <div class="edit-drawer" id="editBox_${r}">
-            <div class="section-title" style="margin-bottom:8px;">Edit Data Pesanan</div>
+            <div class="section-title" style="margin-bottom:8px; font-size:13.5px;">Edit Data Pesanan</div>
             <div class="row-2">
               <div class="form-group">
                 <label>APK CO</label>
@@ -2790,8 +3210,8 @@ RAM/ROM: 8/128GB"></textarea>
     const noResiVal = document.getElementById('edNoResi_' + rowNumber).value.trim();
     const jobKeVal = cleanAngka(document.getElementById('edJobKe_' + rowNumber).value);
 
-    if (!noResiVal) { alert('Nomer Resi wajib diisi!'); return; }
-    if (!jobKeVal || Number(jobKeVal) < 1) { alert('Job Ke wajib diisi dengan angka minimal 1!'); return; }
+    if (!noResiVal) { showAppAlert('Nomer Resi wajib diisi!', 'Data Belum Lengkap', 'error'); return; }
+    if (!jobKeVal || Number(jobKeVal) < 1) { showAppAlert('Job Ke wajib diisi dengan angka minimal 1!', 'Data Belum Lengkap', 'error'); return; }
 
     let filePayload = { fileData: null, fileName: null };
     if (lockedEditFiles[rowNumber]) {
@@ -2804,7 +3224,7 @@ RAM/ROM: 8/128GB"></textarea>
           const proc = await prosesDanKunciGambar(edFile);
           filePayload = { fileData: proc.fileData, fileName: proc.fileName };
         } catch (err) {
-          alert('Foto pengganti gagal dibaca. Pilih ulang file screenshot.');
+          showAppAlert('Foto pengganti gagal dibaca. Pilih ulang file screenshot.', 'Gagal Membaca Foto', 'error');
           return;
         }
       }
@@ -2836,7 +3256,7 @@ RAM/ROM: 8/128GB"></textarea>
       body: JSON.stringify({ action: 'memberEditOrder', username: currentUser.username, password: currentUser.password, orderData })
     }).then(r => r.json());
 
-    alert(res.pesan);
+    await showAppAlert(res.pesan, res.status === 'sukses' ? 'Berhasil' : 'Gagal', res.status === 'sukses' ? 'success' : 'error');
     if (res.status === 'sukses') {
       delete lockedEditFiles[rowNumber];
       muatDataPortal({ silent: true });
@@ -2844,7 +3264,8 @@ RAM/ROM: 8/128GB"></textarea>
   };
 
   window.hapusOrderMember = async function(rowNumber) {
-    if (!confirm('Yakin ingin menghapus pesanan ini secara permanen?')) return;
+    const ok = await showAppConfirm('Yakin ingin menghapus pesanan ini secara permanen?', 'Hapus Pesanan', 'Hapus', true);
+    if (!ok) return;
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
@@ -2852,7 +3273,7 @@ RAM/ROM: 8/128GB"></textarea>
       body: JSON.stringify({ action: 'memberDeleteOrder', username: currentUser.username, password: currentUser.password, rowNumber })
     }).then(r => r.json());
 
-    alert(res.pesan);
+    await showAppAlert(res.pesan, res.status === 'sukses' ? 'Terhapus' : 'Gagal', res.status === 'sukses' ? 'success' : 'error');
     if (res.status === 'sukses') muatDataPortal({ silent: true });
   };
 
@@ -2866,7 +3287,7 @@ RAM/ROM: 8/128GB"></textarea>
 
     const listEl = document.getElementById('listRiwayatKlaim');
     if ((cachedData.klaimList || []).length === 0) {
-      listEl.innerHTML = '<div style="font-size:12px; color:#786868;">Belum ada riwayat klaim.</div>';
+      listEl.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted);">Belum ada riwayat klaim.</div>';
       return;
     }
 
@@ -2876,7 +3297,7 @@ RAM/ROM: 8/128GB"></textarea>
           <span>${formatRp(k.nominal)} → DANA ${k.noDana}</span>
           <span class="pill ${k.status === 'DONE' ? 'pill-ok' : 'pill-wait'}">${k.status}</span>
         </div>
-        <div style="color:#786868;">Diajukan: ${k.timestamp}</div>
+        <div style="color:var(--text-muted); font-size:11.5px;">Diajukan: ${k.timestamp}</div>
       </div>
     `).join('');
   }
@@ -2919,6 +3340,11 @@ RAM/ROM: 8/128GB"></textarea>
     if (Array.from(sel.options).some(opt => opt.value === valLama)) sel.value = valLama;
   }
 
+  document.getElementById('btnMoreAdmin').addEventListener('click', () => {
+    adminOrdersRenderLimit += 50;
+    renderAdminOrders();
+  });
+
   function renderAdminOrders() {
     const q = document.getElementById('adminCariNama').value.toLowerCase();
     const evFilter = document.getElementById('adminFilterEvent').value;
@@ -2926,6 +3352,7 @@ RAM/ROM: 8/128GB"></textarea>
     const st = document.getElementById('adminFilterStatus').value;
     const listEl = document.getElementById('listAdminOrders');
     const sumLineEl = document.getElementById('adminOrdersSummaryLine');
+    const moreWrap = document.getElementById('btnMoreAdminWrap');
 
     const filtered = (cachedData.orders || []).filter(o => {
       const jobStr = (o.jobKe || '').toString().trim();
@@ -2939,15 +3366,19 @@ RAM/ROM: 8/128GB"></textarea>
     if (sumLineEl) {
       const totCo = filtered.reduce((acc, o) => acc + Number(o.hargaCo || 0), 0);
       const totKom = filtered.reduce((acc, o) => acc + Number(o.komisi || 0), 0);
-      sumLineEl.innerHTML = `Menampilkan <b>${filtered.length}</b> pesanan | Total CO: <b>${formatRp(totCo)}</b> | Total Komisi: <b>${formatRp(totKom)}</b>`;
+      sumLineEl.innerHTML = `Menampilkan <b>${Math.min(filtered.length, adminOrdersRenderLimit)}</b> dari <b>${filtered.length}</b> pesanan | Total CO: <b>${formatRp(totCo)}</b> | Total Komisi: <b>${formatRp(totKom)}</b>`;
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; padding:20px;">Tidak ada data pesanan.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Tidak ada data pesanan.</div>';
+      moreWrap.style.display = 'none';
       return;
     }
 
-    listEl.innerHTML = filtered.map(o => {
+    const visibleSlice = filtered.slice(0, adminOrdersRenderLimit);
+    moreWrap.style.display = filtered.length > adminOrdersRenderLimit ? 'block' : 'none';
+
+    listEl.innerHTML = visibleSlice.map(o => {
       const sudahVerif = Number(o.komisi || 0) > 0;
       const cardClass = o.isDuplicate ? 'order-duplicate' : (sudahVerif ? 'order-verified' : 'order-unverified');
       const alasanDup = getAlasanDuplikat(o);
@@ -2956,18 +3387,18 @@ RAM/ROM: 8/128GB"></textarea>
       return `
       <div class="order-row ${cardClass}">
         <div>
-          ${o.isDuplicate ? `<div class="dup-note">${alasanDup} (Baris Sheet #${o.rowNumber})</div>` : ''}
+          ${o.isDuplicate ? `<div class="dup-note">${alasanDup} (Baris #${o.rowNumber})</div>` : ''}
           <div class="order-top">
-            <span>${o.namaAsli} • ${o.namaProduk}${o.jobKe ? ' (Job #' + o.jobKe + ')' : ''}</span>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-              ${o.isDuplicate ? '<span class="pill pill-dup">⚠️ DOBEL</span>' : ''}
-              <span class="pill pill-event">${o.eventName}</span>
-              <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
-              ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+            <span style="font-size:13px;">${o.namaAsli}${o.jobKe ? ' <span class="pill pill-job">Job #' + o.jobKe + '</span>' : ''}</span>
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+              ${o.isDuplicate ? '<span class="pill pill-dup">DOBEL</span>' : ''}
+              <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ VERIF' : '⏳ PENDING'}</span>
+              ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" class="btn-pill-view" style="text-decoration:none;">Lihat SS</a>` : ''}
             </div>
           </div>
-          <div>Penerima: ${o.namaPenerima} | ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b></div>
-          <div>Harga CO: <b>${formatRp(o.hargaCo)}</b> | DANA: ${o.noDana}</div>
+          <div style="font-weight:600; color:var(--text-main); margin-bottom:2px;">${o.namaProduk}</div>
+          <div style="font-size:11.5px; color:var(--text-muted);">Penerima: ${o.namaPenerima} • ID: <b>${o.noPesanan}</b></div>
+          <div style="font-size:11.5px; color:var(--text-muted);">Resi: <b>${o.noResi || '-'}</b> • CO: <b style="color:var(--text-main);">${formatRp(o.hargaCo)}</b></div>
           ${evalHarga ? `
             <div class="pricing-hint-box ${evalHarga.kelas}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -2977,14 +3408,14 @@ RAM/ROM: 8/128GB"></textarea>
             </div>
           ` : ''}
         </div>
-        <div class="row-2" style="margin-top:8px;">
-          <select id="admSt_${o.rowNumber}">
+        <div class="row-2" style="margin-top:9px; padding-top:8px; border-top:1px solid var(--hairline);">
+          <select id="admSt_${o.rowNumber}" style="padding:7px 9px; font-size:12px;">
             <option value="BARANG DITERIMA" ${o.ketPengiriman === 'BARANG DITERIMA' ? 'selected' : ''}>BARANG DITERIMA</option>
             <option value="DALAM PENGIRIMAN" ${o.ketPengiriman === 'DALAM PENGIRIMAN' ? 'selected' : ''}>DALAM PENGIRIMAN</option>
             <option value="DIKEMAS" ${o.ketPengiriman === 'DIKEMAS' ? 'selected' : ''}>DIKEMAS</option>
           </select>
-          <div style="display:flex; gap:6px;">
-            <input type="number" id="admKom_${o.rowNumber}" value="${o.komisi || ''}" placeholder="Komisi Rp">
+          <div style="display:flex; gap:5px;">
+            <input type="number" id="admKom_${o.rowNumber}" value="${o.komisi || ''}" placeholder="Komisi Rp" style="padding:7px 9px; font-size:12px;">
             <button type="button" class="btn-small" onclick="simpanEditAdmin(${o.rowNumber})">Simpan</button>
           </div>
         </div>
@@ -3032,7 +3463,7 @@ RAM/ROM: 8/128GB"></textarea>
     document.getElementById('admEventSelisihSub').innerText = 'Selisih CO - Komisi: ' + formatRp(totalCoAll - totalKomisiAll);
 
     if (eventList.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada data event.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada data event.</div>';
       return;
     }
 
@@ -3044,15 +3475,15 @@ RAM/ROM: 8/128GB"></textarea>
         <div class="order-row ${isAktif ? 'order-verified' : ''}">
           <div>
             <div class="order-top">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="pill pill-event" style="font-size:11px; padding:4px 10px;">${ev.eventName}</span>
-                ${isAktif ? '<span class="pill pill-ok">EVENT AKTIF</span>' : ''}
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="pill pill-event">${ev.eventName}</span>
+                ${isAktif ? '<span class="pill pill-ok">AKTIF</span>' : ''}
               </div>
               <span style="font-size:11px; color:var(--text-muted);">${ev.terverifikasi}/${ev.totalOrder} Verif</span>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#ffffff; border:1px solid var(--primary-border); border-radius:8px; padding:9px; margin:8px 0;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#F9F9FB; border-radius:9px; padding:9px; margin:8px 0;">
               <div>
-                <div style="font-size:10px; color:var(--text-muted); font-weight:700;">TOTAL PEMASUKAN / CO</div>
+                <div style="font-size:10px; color:var(--text-muted); font-weight:700;">TOTAL PEMASUKAN CO</div>
                 <div style="font-size:14px; font-weight:800; color:#b45309;">${formatRp(ev.totalCo)}</div>
                 <div style="font-size:10px; color:#15803d;">Diterima: ${formatRp(ev.totalCoDiterima)}</div>
               </div>
@@ -3062,15 +3493,14 @@ RAM/ROM: 8/128GB"></textarea>
                 <div style="font-size:10px; color:var(--text-muted);">Selisih: <b>${formatRp(selisih)}</b></div>
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--text-muted);">
-              <span>Pesanan: <b style="color:var(--text-main);">${ev.totalOrder} order (${ev.totalQty} pcs)</b></span>
-              <span>Diterima: <b style="color:#15803d;">${ev.orderDiterima}/${ev.totalOrder}</b></span>
-              <span>Member: <b style="color:var(--text-main);">${ev.members.size} orang</b></span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:11px; color:var(--text-muted);">
+              <span>Order: <b style="color:var(--text-main);">${ev.totalOrder} (${ev.totalQty} pcs)</b></span>
+              <span>Member: <b style="color:var(--text-main);">${ev.members.size}</b></span>
               <span>Job: <b style="color:var(--text-main);">${sortedJobs.length > 0 ? sortedJobs.map(j => '#' + j).join(', ') : '-'}</b></span>
             </div>
           </div>
           <div style="margin-top:10px; display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-small" onclick="bukaPesananEvent('${ev.eventName.replace(/'/g, "\\'")}')">Lihat Pesanan Event Ini →</button>
+            <button type="button" class="btn-pill-view" onclick="bukaPesananEvent('${ev.eventName.replace(/'/g, "\\'")}')">Lihat Pesanan →</button>
           </div>
         </div>
       `;
@@ -3136,39 +3566,38 @@ RAM/ROM: 8/128GB"></textarea>
     });
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada kelompok job yang sesuai.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada kelompok job yang sesuai.</div>';
       return;
     }
 
     listEl.innerHTML = filtered.map(g => {
       const memberEntries = Object.entries(g.members).sort((a, b) => b[1] - a[1]);
-      const prodList = Array.from(g.produks).slice(0, 3).join(', ') + (g.produks.size > 3 ? ' +' + (g.produks.size - 3) + ' lainnya' : '');
-      const eventList = Array.from(g.events).join(', ');
+      const prodList = Array.from(g.produks).slice(0, 2).join(', ') + (g.produks.size > 2 ? ' +' + (g.produks.size - 2) : '');
       const semuaVerif = g.totalOrder > 0 && g.terverifikasi === g.totalOrder;
 
       return `
         <div class="order-row ${semuaVerif ? 'order-verified' : ''}">
           <div>
             <div class="order-top">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="pill pill-job" style="font-size:11px; padding:4px 10px;">${g.jobLabel}</span>
-                <span>${g.totalOrder} Pesanan (${g.totalQty} pcs)</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="pill pill-job">${g.jobLabel}</span>
+                <span>${g.totalOrder} Order (${g.totalQty} pcs)</span>
               </div>
               <span class="pill ${semuaVerif ? 'pill-ok' : 'pill-wait'}">${g.terverifikasi}/${g.totalOrder} Verif</span>
             </div>
-            <div style="margin-bottom:4px;">Event: <b>${eventList}</b> • Produk: <b>${prodList || '-'}</b></div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--text-muted);">
-              <span>Member: <b style="color:var(--text-main);">${memberEntries.length} orang</b></span>
+            <div style="margin-bottom:4px; font-size:12px;">Produk: <b>${prodList || '-'}</b></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:11px; color:var(--text-muted);">
               <span>Diterima: <b style="color:#15803d;">${g.orderDiterima}/${g.totalOrder}</b></span>
-              <span>Total CO: <b style="color:var(--text-main);">${formatRp(g.totalCo)}</b></span>
+              <span>CO: <b style="color:var(--text-main);">${formatRp(g.totalCo)}</b></span>
               <span>Komisi: <b style="color:var(--primary);">${formatRp(g.totalKomisi)}</b></span>
             </div>
             <div class="job-member-chips">
-              ${memberEntries.map(([nama, jml]) => `<span class="job-chip">${nama}: <b>${jml}x</b></span>`).join('')}
+              ${memberEntries.slice(0, 6).map(([nama, jml]) => `<span class="job-chip">${nama}: <b>${jml}x</b></span>`).join('')}
+              ${memberEntries.length > 6 ? `<span class="job-chip">+${memberEntries.length - 6} lainnya</span>` : ''}
             </div>
           </div>
           <div style="margin-top:10px; display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-small" onclick="bukaPesananJob('${g.jobKey}')">Lihat Pesanan ${g.jobLabel} →</button>
+            <button type="button" class="btn-pill-view" onclick="bukaPesananJob('${g.jobKey}')">Lihat Pesanan →</button>
           </div>
         </div>
       `;
@@ -3183,30 +3612,32 @@ RAM/ROM: 8/128GB"></textarea>
 
   function renderAdminKlaim() {
     const listEl = document.getElementById('listAdminKlaim');
-    const badgeEl = document.getElementById('badgeAdminKlaim');
     const pendingCount = (cachedData.klaimList || []).filter(k => k.status === 'PENDING').length;
 
-    if (badgeEl) {
-      badgeEl.innerText = pendingCount;
-      badgeEl.style.display = pendingCount > 0 ? 'inline-block' : 'none';
-    }
+    ['badgeAdminKlaim', 'pcBadgeAdminKlaim'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.innerText = pendingCount; el.style.display = pendingCount > 0 ? 'inline-block' : 'none'; }
+    });
     if (!listEl) return;
 
     if ((cachedData.klaimList || []).length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; padding:20px;">Belum ada pengajuan klaim.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada pengajuan klaim.</div>';
       return;
     }
 
     listEl.innerHTML = cachedData.klaimList.map(k => `
-      <div class="order-row">
-        <div class="order-top">
-          <span>${k.namaMember} • ${formatRp(k.nominal)}</span>
-          <span class="pill ${k.status === 'DONE' ? 'pill-ok' : 'pill-wait'}">${k.status}</span>
+      <div class="order-row ${k.status === 'DONE' ? 'order-verified' : 'order-unverified'}">
+        <div>
+          <div class="order-top">
+            <span style="font-size:13.5px;">${k.namaMember}</span>
+            <span class="pill ${k.status === 'DONE' ? 'pill-ok' : 'pill-wait'}">${k.status}</span>
+          </div>
+          <div style="font-size:16px; font-weight:800; color:var(--primary); margin:4px 0;">${formatRp(k.nominal)}</div>
+          <div style="font-size:12px;">Transfer DANA ke: <b>${k.noDana}</b></div>
         </div>
-        <div>Transfer DANA ke: <b>${k.noDana}</b></div>
-        <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
-          <span style="color:#786868;">${k.timestamp}</span>
-          ${k.status === 'PENDING' ? `<button type="button" class="btn-small" onclick="approveKlaimAdmin(${k.rowNumber})">Tandai Sudah Cair (DONE)</button>` : ''}
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--text-muted); font-size:11px;">${k.timestamp}</span>
+          ${k.status === 'PENDING' ? `<button type="button" class="btn-small" onclick="approveKlaimAdmin(${k.rowNumber})">Tandai Cair (DONE)</button>` : ''}
         </div>
       </div>
     `).join('');
@@ -3253,34 +3684,34 @@ RAM/ROM: 8/128GB"></textarea>
     sumLineEl.innerHTML = `Menampilkan <b>${filtered.length}</b> akun | Sisa Belum Diklaim: <b>${formatRp(subBelumKlaim)}</b> | Sudah Cair: <b>${formatRp(subSudahCair)}</b>`;
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Tidak ada akun member yang sesuai filter.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada akun member yang sesuai filter.</div>';
       return;
     }
 
     listEl.innerHTML = filtered.map(m => {
       const safeName = m.namaAsli.replace(/'/g, "\\'");
       return `
-        <div class="order-row member-clickable-card" onclick="bukaRiwayatCoMember('${safeName}')" title="Ketuk untuk melihat semua riwayat CO ${m.namaAsli}">
+        <div class="order-row" style="cursor:pointer;" onclick="bukaRiwayatCoMember('${safeName}')" title="Ketuk untuk melihat riwayat CO ${m.namaAsli}">
           <div>
             <div class="order-top">
               <div>
-                <div style="font-size:13px;">${m.namaAsli}</div>
-                <div style="font-size:11px; font-weight:400; color:var(--text-muted);">User: <b>${m.username}</b> • DANA: <b>${m.noDana}</b></div>
+                <div style="font-size:13.5px; font-weight:700;">${m.namaAsli}</div>
+                <div style="font-size:11px; font-weight:400; color:var(--text-muted);">@${m.username} • DANA: <b>${m.noDana}</b></div>
               </div>
               <div style="text-align:right;">
                 <div style="font-size:10px; font-weight:600; color:var(--text-muted);">BELUM DIKLAIM</div>
-                <div style="font-size:14px; font-weight:800; color:${m.sisaSaldo > 0 ? '#15803d' : '#786868'};">${formatRp(m.sisaSaldo)}</div>
+                <div style="font-size:14.5px; font-weight:800; color:${m.sisaSaldo > 0 ? '#15803d' : 'var(--text-muted)'};">${formatRp(m.sisaSaldo)}</div>
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--text-muted); margin-bottom:6px;">
-              <span>Order Diterima: <b>${m.orderDiterima}</b> dari ${m.totalOrder} total pesanan</span>
-              <span style="color:var(--primary); font-weight:700;">Lihat Riwayat CO →</span>
+              <span>Diterima: <b>${m.orderDiterima}/${m.totalOrder}</b> pesanan</span>
+              <span class="btn-pill-view" style="padding:3px 9px; font-size:10.5px;">Riwayat →</span>
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px dashed var(--primary-border); font-size:11px;">
-            <span>Total Komisi: <b>${formatRp(m.komisiDiterima)}</b></span>
+          <div style="display:flex; justify-content:space-between; padding-top:7px; border-top:1px solid var(--hairline); font-size:11px;">
+            <span>Komisi: <b>${formatRp(m.komisiDiterima)}</b></span>
             <span>Pending: <b style="color:#b45309;">${formatRp(m.pending)}</b></span>
-            <span>Sudah Cair: <b style="color:#0369a1;">${formatRp(m.sudahCair)}</b></span>
+            <span>Cair: <b style="color:#005BB5;">${formatRp(m.sudahCair)}</b></span>
           </div>
         </div>
       `;
@@ -3296,125 +3727,150 @@ RAM/ROM: 8/128GB"></textarea>
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'adminUpdateOrder', username: currentUser.username, password: currentUser.password, rowNumber, ketPengiriman: ket, komisi: kom })
     }).then(r => r.json());
-    alert(res.pesan);
+    tampilkanToast(res.pesan, res.status === 'sukses' ? '' : 'warn');
     muatDataPortal({ silent: true });
   };
 
   window.approveKlaimAdmin = async function(rowNumber) {
-    if (!confirm('Tandai klaim ini sudah ditransfer ke DANA member?')) return;
+    const ok = await showAppConfirm('Tandai pengajuan klaim ini sudah ditransfer ke DANA member?', 'Konfirmasi Pencairan', 'Sudah Cair (DONE)', false);
+    if (!ok) return;
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'adminApproveKlaim', username: currentUser.username, password: currentUser.password, rowNumber })
     }).then(r => r.json());
-    alert(res.pesan);
+    await showAppAlert(res.pesan, 'Status Pencairan', 'success');
     muatDataPortal({ silent: true });
   };
 
+  // KLAIM FEE DENGAN MODAL KUSTOM (TANPA ALERT HITAM BAWAAN HP/BROWSER)
   document.getElementById('btnAjukanKlaim').addEventListener('click', async () => {
     const nom = Number(document.getElementById('inputNominalKlaim').value);
     const msg = document.getElementById('klaimStatusMsg');
     const btn = document.getElementById('btnAjukanKlaim');
-    btn.disabled = true; msg.innerText = 'Mengirim pengajuan...';
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'klaimFee', username: currentUser.username, password: currentUser.password, nominal: nom })
-    }).then(r => r.json());
+    if (!nom || nom <= 0) {
+      await showAppAlert('Masukkan nominal klaim yang valid terlebih dahulu.', 'Nominal Tidak Valid', 'error');
+      return;
+    }
 
-    msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
-    msg.innerText = res.pesan;
-    btn.disabled = false;
-    if (res.status === 'sukses') muatDataPortal({ silent: true });
+    const ok = await showAppConfirm(
+      'Ajukan pencairan fee sebesar ' + formatRp(nom) + ' ke nomor DANA ' + currentUser.noDana + '?',
+      'Konfirmasi Klaim Fee',
+      'Ajukan Sekarang',
+      false
+    );
+    if (!ok) return;
+
+    btn.disabled = true;
+    msg.style.color = '#6E6E73';
+    msg.innerText = 'Mengirim pengajuan...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'klaimFee', username: currentUser.username, password: currentUser.password, nominal: nom })
+      }).then(r => r.json());
+
+      msg.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
+      msg.innerText = res.pesan;
+      await showAppAlert(res.pesan, res.status === 'sukses' ? 'Pengajuan Terkirim' : 'Gagal Mengajukan', res.status === 'sukses' ? 'success' : 'error');
+      if (res.status === 'sukses') muatDataPortal({ silent: true });
+    } catch (e) {
+      msg.style.color = '#dc2626';
+      msg.innerText = 'Gagal terhubung ke server.';
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   document.getElementById('btnSimpanProfil').addEventListener('click', async () => {
     const danaBaru = document.getElementById('profDana').value.trim();
     const passBaru = document.getElementById('profPassBaru').value.trim();
     const msg = document.getElementById('profilStatusMsg');
+    const btn = document.getElementById('btnSimpanProfil');
+
+    btn.disabled = true;
+    msg.style.color = '#6E6E73';
+    msg.innerText = 'Menyimpan...';
 
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'updateProfil', username: currentUser.username, password: currentUser.password, noDanaBaru: danaBaru, passBaru })
+      body: JSON.stringify({ action: 'updateProfil', username: currentUser.username, password: currentUser.password, noDanaBaru: danaBaru, passBaru: passBaru })
     }).then(r => r.json());
 
-    msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
-    msg.innerText = res.pesan;
     if (res.status === 'sukses') {
       currentUser.noDana = res.noDana;
       if (res.password) currentUser.password = res.password;
       localStorage.setItem('cbkh_auth', JSON.stringify(currentUser));
-      document.getElementById('noDana').value = res.noDana;
-      document.getElementById('klaimTujuanDana').value = 'DANA - ' + res.noDana;
+      document.getElementById('noDana').value = currentUser.noDana;
+      document.getElementById('klaimTujuanDana').value = 'DANA - ' + currentUser.noDana;
       document.getElementById('profPassBaru').value = '';
+      msg.style.color = '#15803d';
+    } else {
+      msg.style.color = '#dc2626';
     }
+    msg.innerText = res.pesan;
+    btn.disabled = false;
   });
 
-  function terapkanProdukKeKartu(card, namaProdukLengkap) {
-    const pVal = card.querySelector('.produkVal');
-    const pTrig = card.querySelector('.produkTrigger');
-    const pMan = card.querySelector('.produkManual');
-    const matchItem = masterData.produk.find(item => item.toLowerCase() === namaProdukLengkap.toLowerCase());
-    if (matchItem) {
-      pVal.value = matchItem;
-      setTriggerLabel(pTrig, matchItem, false);
-      pMan.style.display = 'none';
+  function muatMasterData() {
+    fetch(API_URL).then(r => r.json()).then(data => { masterData = data; }).catch(() => {});
+  }
+
+  function terapkanProdukKeKartu(card, namaProdukBaru) {
+    if (!namaProdukBaru) return;
+    const prodHidden = card.querySelector('.produkVal');
+    const prodTrigger = card.querySelector('.produkTrigger');
+    const prodManual = card.querySelector('.produkManual');
+    const cocokMaster = (masterData.produk || []).find(p => p.toLowerCase() === namaProdukBaru.toLowerCase());
+    if (cocokMaster) {
+      prodHidden.value = cocokMaster;
+      setTriggerLabel(prodTrigger, cocokMaster, false);
+      prodManual.style.display = 'none';
     } else {
-      pVal.value = '__MANUAL__';
-      setTriggerLabel(pTrig, namaProdukLengkap, false);
-      pMan.style.display = 'block';
-      pMan.value = namaProdukLengkap;
+      prodHidden.value = '__MANUAL__';
+      setTriggerLabel(prodTrigger, '+ Ketik Manual', false);
+      prodManual.style.display = 'block';
+      prodManual.value = namaProdukBaru;
     }
   }
 
-  function terapkanPreviewFotoKeKartu(card, lockedImgObj) {
-    card._lockedScreenshot = lockedImgObj;
-    const btn = card.querySelector('.ssUploadBtn');
-    const textEl = card.querySelector('.ssUploadText');
-    const badgeEl = card.querySelector('.ssUploadBadge');
-    const previewWrap = card.querySelector('.ssPreviewWrap');
-    const thumbEl = card.querySelector('.ssThumb');
-    const nameEl = card.querySelector('.ssFileNameText');
-
-    btn.classList.add('has-file');
-    textEl.style.color = '#166534';
-    textEl.innerText = '✔ Screenshot Terpilih';
-    badgeEl.innerText = 'Siap Kirim';
-    thumbEl.src = lockedImgObj.previewUrl;
-    nameEl.innerText = lockedImgObj.fileName;
-    previewWrap.style.display = 'flex';
+  function updateNomorKartu() {
+    const cards = document.querySelectorAll('.item-card');
+    cards.forEach((card, idx) => {
+      card.querySelector('.card-title').innerText = `Pesanan #${idx + 1}`;
+      card.querySelector('.btn-hapus').style.display = cards.length > 1 ? 'inline-block' : 'none';
+    });
   }
 
-  function tambahBaris(dataSalinan) {
-    const container = document.getElementById('items-container');
-    const clone = document.getElementById('card-template').content.cloneNode(true);
+  function tambahBaris(sourceCard = null) {
+    const template = document.getElementById('card-template');
+    const clone = template.content.cloneNode(true);
     const card = clone.querySelector('.item-card');
+    card._lockedScreenshot = null;
 
-    const apkHidden = card.querySelector('.apk');
-    const apkTrig = card.querySelector('.apkTrigger');
-    const jVal = card.querySelector('.jobVal');
-    const jTrig = card.querySelector('.jobTrigger');
-    const jMan = card.querySelector('.jobManual');
-    const pVal = card.querySelector('.produkVal');
-    const pTrig = card.querySelector('.produkTrigger');
-    const pMan = card.querySelector('.produkManual');
-    const aVal = card.querySelector('.alamatVal');
-    const aTrig = card.querySelector('.alamatTrigger');
-    const aMan = card.querySelector('.alamatManual');
-    const statusHidden = card.querySelector('.ketPengiriman');
-    const statusTrig = card.querySelector('.statusTrigger');
-    const tglOrderHidden = card.querySelector('.tglOrder');
-    const tglOrderTrig = card.querySelector('.tglOrderTrigger');
-    const tglDiterimaHidden = card.querySelector('.tglDiterima');
-    const tglDiterimaTrig = card.querySelector('.tglDiterimaTrigger');
+    card.querySelector('.apkTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'APK'));
+    card.querySelector('.jobTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'JOB'));
+    card.querySelector('.produkTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'PRODUK'));
+    card.querySelector('.alamatTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'ALAMAT'));
+    card.querySelector('.statusTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'STATUS'));
+    card.querySelector('.tglOrderTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglOrder', 'tglOrderTrigger', 'Pilih Tanggal Order'));
+    card.querySelector('.tglDiterimaTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglDiterima', 'tglDiterimaTrigger', 'Pilih Tanggal Diterima'));
+
     const ssInput = card.querySelector('.ssFile');
     const ssBtn = card.querySelector('.ssUploadBtn');
     const ssGantiBtn = card.querySelector('.ssGantiBtn');
+    const ssPreviewWrap = card.querySelector('.ssPreviewWrap');
+    const ssThumb = card.querySelector('.ssThumb');
+    const ssFileNameText = card.querySelector('.ssFileNameText');
+    const ssUploadText = card.querySelector('.ssUploadText');
+    const ssUploadBadge = card.querySelector('.ssUploadBadge');
 
     ssBtn.addEventListener('click', () => ssInput.click());
     ssGantiBtn.addEventListener('click', () => ssInput.click());
@@ -3422,219 +3878,209 @@ RAM/ROM: 8/128GB"></textarea>
     ssInput.addEventListener('change', async function() {
       const file = this.files && this.files[0] ? this.files[0] : null;
       if (!file) return;
-      const textEl = card.querySelector('.ssUploadText');
-      const badgeEl = card.querySelector('.ssUploadBadge');
-      textEl.innerText = '⏳ Mengunci gambar ke memori...';
-      badgeEl.innerText = 'Memproses';
+      ssUploadText.innerText = '⏳ Mengunci & memproses foto...';
       try {
-        const processed = await prosesDanKunciGambar(file);
-        terapkanPreviewFotoKeKartu(card, processed);
+        const locked = await prosesDanKunciGambar(file);
+        card._lockedScreenshot = locked;
+        ssBtn.classList.add('has-file');
+        ssUploadText.innerText = '✔ Screenshot Berhasil Dikunci';
+        ssUploadText.style.color = '#166534';
+        ssUploadBadge.className = 'pill pill-ok ssUploadBadge';
+        ssUploadBadge.innerText = 'Siap Kirim';
+        ssThumb.src = locked.previewUrl;
+        ssFileNameText.innerText = locked.fileName;
+        ssPreviewWrap.style.display = 'flex';
       } catch (err) {
-        textEl.style.color = '#dc2626';
-        textEl.innerText = '❌ Gagal membaca foto, coba pilih ulang';
-        badgeEl.innerText = 'Ulangi';
+        ssUploadText.innerText = '❌ Gagal membaca foto, ketuk untuk ulangi';
+        ssUploadText.style.color = '#dc2626';
       }
     });
 
-    apkTrig.addEventListener('click', () => bukaPickerUniversal(card, 'APK'));
-    jTrig.addEventListener('click', () => bukaPickerUniversal(card, 'JOB'));
-    pTrig.addEventListener('click', () => bukaPickerUniversal(card, 'PRODUK'));
-    aTrig.addEventListener('click', () => bukaPickerUniversal(card, 'ALAMAT'));
-    statusTrig.addEventListener('click', () => bukaPickerUniversal(card, 'STATUS'));
-    tglOrderTrig.addEventListener('click', () => bukaKalenderPicker(card, 'tglOrder', 'tglOrderTrigger', 'Tanggal Order'));
-    tglDiterimaTrig.addEventListener('click', () => bukaKalenderPicker(card, 'tglDiterima', 'tglDiterimaTrigger', 'Tanggal Diterima'));
+    if (sourceCard) {
+      const apkVal = sourceCard.querySelector('.apk').value;
+      card.querySelector('.apk').value = apkVal;
+      setTriggerLabel(card.querySelector('.apkTrigger'), apkVal, false);
 
-    if (dataSalinan) {
-      apkHidden.value = dataSalinan.apk;
-      setTriggerLabel(apkTrig, dataSalinan.apk, false);
-      jVal.value = dataSalinan.jVal || '';
-      setTriggerLabel(jTrig, dataSalinan.jLabel || '-- Pilih Job Ke --', !dataSalinan.jVal);
-      if (dataSalinan.jVal === '__MANUAL__') { jMan.style.display = 'block'; jMan.value = dataSalinan.jMan || ''; }
+      const srcJobVal = sourceCard.querySelector('.jobVal').value;
+      card.querySelector('.jobVal').value = srcJobVal;
+      setTriggerLabel(card.querySelector('.jobTrigger'), sourceCard.querySelector('.jobTrigger .picker-trigger-text').innerText, srcJobVal === '');
+      if (srcJobVal === '__MANUAL__') {
+        card.querySelector('.jobManual').style.display = 'block';
+        card.querySelector('.jobManual').value = sourceCard.querySelector('.jobManual').value;
+      }
 
-      card.querySelector('.namaPenerima').value = dataSalinan.namaPenerima;
-      pVal.value = dataSalinan.pVal || '';
-      setTriggerLabel(pTrig, dataSalinan.pLabel || '-- Pilih Produk --', !dataSalinan.pVal);
-      if (dataSalinan.pVal === '__MANUAL__') { pMan.style.display = 'block'; pMan.value = dataSalinan.pMan || ''; }
+      card.querySelector('.namaPenerima').value = sourceCard.querySelector('.namaPenerima').value;
 
-      card.querySelector('.qty').value = dataSalinan.qty;
-      aVal.value = dataSalinan.aVal || '';
-      setTriggerLabel(aTrig, dataSalinan.aLabel || '-- Pilih Alamat --', !dataSalinan.aVal);
-      if (dataSalinan.aVal === '__MANUAL__') { aMan.style.display = 'block'; aMan.value = dataSalinan.aMan || ''; }
+      const srcProdVal = sourceCard.querySelector('.produkVal').value;
+      card.querySelector('.produkVal').value = srcProdVal;
+      setTriggerLabel(card.querySelector('.produkTrigger'), sourceCard.querySelector('.produkTrigger .picker-trigger-text').innerText, srcProdVal === '');
+      if (srcProdVal === '__MANUAL__') {
+        card.querySelector('.produkManual').style.display = 'block';
+        card.querySelector('.produkManual').value = sourceCard.querySelector('.produkManual').value;
+      }
 
-      card.querySelector('.hargaCo').value = dataSalinan.hargaCo;
-      card.querySelector('.hargaMax').value = dataSalinan.hargaMax;
-      statusHidden.value = dataSalinan.ketPengiriman;
-      setTriggerLabel(statusTrig, dataSalinan.ketPengiriman, false);
-      card.querySelector('.namaKurir').value = dataSalinan.namaKurir;
+      card.querySelector('.qty').value = sourceCard.querySelector('.qty').value;
 
-      tglOrderHidden.value = dataSalinan.tglOrder;
-      if (dataSalinan.tglOrder) setTriggerLabel(tglOrderTrig, formatTanggalIndo(dataSalinan.tglOrder), false);
-      tglDiterimaHidden.value = dataSalinan.tglDiterima;
-      if (dataSalinan.tglDiterima) setTriggerLabel(tglDiterimaTrig, formatTanggalIndo(dataSalinan.tglDiterima), false);
+      const srcAlamatVal = sourceCard.querySelector('.alamatVal').value;
+      card.querySelector('.alamatVal').value = srcAlamatVal;
+      setTriggerLabel(card.querySelector('.alamatTrigger'), sourceCard.querySelector('.alamatTrigger .picker-trigger-text').innerText, srcAlamatVal === '');
+      if (srcAlamatVal === '__MANUAL__') {
+        card.querySelector('.alamatManual').style.display = 'block';
+        card.querySelector('.alamatManual').value = sourceCard.querySelector('.alamatManual').value;
+      }
+
+      card.querySelector('.hargaCo').value = sourceCard.querySelector('.hargaCo').value;
+      const ketVal = sourceCard.querySelector('.ketPengiriman').value;
+      card.querySelector('.ketPengiriman').value = ketVal;
+      setTriggerLabel(card.querySelector('.statusTrigger'), ketVal, false);
+
+      card.querySelector('.namaKurir').value = sourceCard.querySelector('.namaKurir').value;
+
+      const tOrder = sourceCard.querySelector('.tglOrder').value;
+      card.querySelector('.tglOrder').value = tOrder;
+      if (tOrder) setTriggerLabel(card.querySelector('.tglOrderTrigger'), formatTanggalIndo(tOrder), false);
+
+      const tDiterima = sourceCard.querySelector('.tglDiterima').value;
+      card.querySelector('.tglDiterima').value = tDiterima;
+      if (tDiterima) setTriggerLabel(card.querySelector('.tglDiterimaTrigger'), formatTanggalIndo(tDiterima), false);
     }
 
-    card.querySelector('.btn-hapus').addEventListener('click', () => {
-      if (document.querySelectorAll('.item-card').length > 1) { card.remove(); perbaruiNomorKartu(); }
-    });
+    card.querySelector('.btn-hapus').addEventListener('click', () => { card.remove(); updateNomorKartu(); });
+    card.querySelector('.btn-duplikat').addEventListener('click', () => tambahBaris(card));
 
-    card.querySelector('.btn-duplikat').addEventListener('click', () => {
-      tambahBaris({
-        apk: apkHidden.value,
-        jVal: jVal.value,
-        jLabel: jTrig.querySelector('.picker-trigger-text').innerText,
-        jMan: jMan.value,
-        namaPenerima: card.querySelector('.namaPenerima').value,
-        pVal: pVal.value,
-        pLabel: pTrig.querySelector('.picker-trigger-text').innerText,
-        pMan: pMan.value,
-        qty: card.querySelector('.qty').value,
-        aVal: aVal.value,
-        aLabel: aTrig.querySelector('.picker-trigger-text').innerText,
-        aMan: aMan.value,
-        hargaCo: card.querySelector('.hargaCo').value,
-        hargaMax: card.querySelector('.hargaMax').value,
-        ketPengiriman: statusHidden.value,
-        namaKurir: card.querySelector('.namaKurir').value,
-        tglOrder: tglOrderHidden.value,
-        tglDiterima: tglDiterimaHidden.value
-      });
-    });
-
-    container.appendChild(card);
-    perbaruiNomorKartu();
+    document.getElementById('items-container').appendChild(card);
+    updateNomorKartu();
   }
 
-  function perbaruiNomorKartu() {
-    document.querySelectorAll('.item-card').forEach((c, idx) => {
-      c.querySelector('.card-title').innerText = 'Pesanan #' + (idx + 1);
-      c.querySelector('.btn-hapus').style.display = document.querySelectorAll('.item-card').length === 1 ? 'none' : 'inline-block';
+  document.getElementById('btnLogin').addEventListener('click', prosesLogin);
+  ['btnRefresh', 'pcBtnRefresh'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => muatDataPortal({ silent: false }));
+  });
+  ['btnLogout', 'pcBtnLogout'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', async () => {
+      const ok = await showAppConfirm('Keluar dari akun Portal CBKH?', 'Konfirmasi Keluar', 'Keluar', true);
+      if (!ok) return;
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      localStorage.removeItem('cbkh_auth');
+      location.reload();
     });
-  }
-
-  async function muatMasterData() {
-    try {
-      const res = await fetch(API_URL + '?action=getOptions').then(r => r.json());
-      if (res.status === 'sukses') masterData = res;
-    } catch (e) {}
-  }
+  });
+  document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
+  document.getElementById('adminCariNama').addEventListener('input', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
+  document.getElementById('adminFilterEvent').addEventListener('change', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
+  document.getElementById('adminFilterJob').addEventListener('change', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
+  document.getElementById('adminFilterStatus').addEventListener('change', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
+  document.getElementById('adminCariJob').addEventListener('input', renderAdminJobs);
+  document.getElementById('adminSortJob').addEventListener('change', renderAdminJobs);
+  document.getElementById('adminCariMember').addEventListener('input', renderAdminMembers);
+  document.getElementById('adminFilterMemberSaldo').addEventListener('change', renderAdminMembers);
+  document.getElementById('adminCariMasterJob').addEventListener('input', renderMasterJobsAdmin);
 
   document.getElementById('btnSubmit').addEventListener('click', async () => {
-    const cards = document.querySelectorAll('.item-card');
     const statusEl = document.getElementById('status');
     const btn = document.getElementById('btnSubmit');
+    const cards = document.querySelectorAll('.item-card');
 
-    for (let i = 0; i < cards.length; i++) {
-      const c = cards[i];
-      const jVal = c.querySelector('.jobVal').value;
-      const jMan = cleanAngka(c.querySelector('.jobManual').value);
-      const pVal = c.querySelector('.produkVal').value;
-      const pMan = c.querySelector('.produkManual').value.trim();
-      const aVal = c.querySelector('.alamatVal').value;
-      const aMan = c.querySelector('.alamatManual').value.trim();
-      const noResi = c.querySelector('.noResi').value.trim();
-      const tglOrder = c.querySelector('.tglOrder').value;
-
-      if (!jVal || (jVal === '__MANUAL__' && (!jMan || Number(jMan) < 1))) { alert('Pesanan #' + (i + 1) + ': Job Ke wajib dipilih atau diisi dengan angka valid!'); return; }
-      if (!pVal || (pVal === '__MANUAL__' && !pMan)) { alert('Pesanan #' + (i + 1) + ': Nama Produk wajib dipilih atau diisi!'); return; }
-      if (!aVal || (aVal === '__MANUAL__' && !aMan)) { alert('Pesanan #' + (i + 1) + ': Alamat Pesanan wajib dipilih atau diisi!'); return; }
-      if (!noResi) { alert('Pesanan #' + (i + 1) + ': Nomer Resi wajib diisi!'); return; }
-      if (!tglOrder) { alert('Pesanan #' + (i + 1) + ': Tanggal Order wajib dipilih!'); return; }
-      if (!c._lockedScreenshot || !c._lockedScreenshot.fileData) { alert('Pesanan #' + (i + 1) + ': Screenshot Pesanan wajib dipilih terlebih dahulu!'); return; }
-    }
-
+    statusEl.style.color = '#6E6E73';
+    statusEl.innerText = 'Memvalidasi data dan screenshot...';
     btn.disabled = true;
-    statusEl.style.color = '#786868';
-    statusEl.innerText = 'Mengunggah screenshot & menyimpan data...';
 
     try {
       const items = [];
       for (let i = 0; i < cards.length; i++) {
         const c = cards[i];
         const jVal = c.querySelector('.jobVal').value;
-        let finalJobNum = '';
-        if (jVal === '__MANUAL__') {
-          finalJobNum = Number(cleanAngka(c.querySelector('.jobManual').value));
-        } else {
-          const foundJob = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === String(jVal));
-          finalJobNum = foundJob ? Number(foundJob.jobNum) : Number(cleanAngka(jVal));
-        }
+        const jobKeAngka = (jVal === '__MANUAL__')
+          ? cleanAngka(c.querySelector('.jobManual').value)
+          : (() => {
+              const found = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === String(jVal));
+              return found ? String(found.jobNum) : '';
+            })();
 
         const pVal = c.querySelector('.produkVal').value;
+        const produk = (pVal === '__MANUAL__') ? c.querySelector('.produkManual').value.trim() : pVal;
         const aVal = c.querySelector('.alamatVal').value;
-        const locked = c._lockedScreenshot;
+        const alamat = (aVal === '__MANUAL__') ? c.querySelector('.alamatManual').value.trim() : aVal;
+
+        const namaPenerima = c.querySelector('.namaPenerima').value.trim();
+        const hargaCo = cleanAngka(c.querySelector('.hargaCo').value);
+        const noPesanan = c.querySelector('.noPesanan').value.trim();
+        const noResi = c.querySelector('.noResi').value.trim();
+        const tglOrder = c.querySelector('.tglOrder').value;
+
+        if (!jobKeAngka || Number(jobKeAngka) < 1) throw new Error(`Job Ke wajib dipilih/diisi angka pada Pesanan #${i + 1}`);
+        if (!namaPenerima || !produk || !alamat || !hargaCo || !noPesanan || !tglOrder) {
+          throw new Error(`Lengkapi semua kolom wajib pada Pesanan #${i + 1}`);
+        }
+        if (!noResi) throw new Error(`Nomer Resi wajib diisi pada Pesanan #${i + 1}`);
+        if (!c._lockedScreenshot || !c._lockedScreenshot.fileData) {
+          throw new Error(`Screenshot wajib dipilih pada Pesanan #${i + 1}`);
+        }
 
         items.push({
           apk: c.querySelector('.apk').value,
-          jobKe: finalJobNum,
-          namaPenerima: c.querySelector('.namaPenerima').value.trim(),
-          namaProduk: pVal === '__MANUAL__' ? c.querySelector('.produkManual').value.trim() : pVal,
+          jobKe: Number(jobKeAngka),
+          namaPenerima,
+          namaProduk: produk,
           qty: c.querySelector('.qty').value,
-          alamat: aVal === '__MANUAL__' ? c.querySelector('.alamatManual').value.trim() : aVal,
-          hargaCo: cleanAngka(c.querySelector('.hargaCo').value),
-          noPesanan: c.querySelector('.noPesanan').value.trim(),
-          noResi: c.querySelector('.noResi').value.trim(),
+          alamat,
+          hargaCo,
+          hargaMax: '',
+          noPesanan,
+          noResi,
           ketPengiriman: c.querySelector('.ketPengiriman').value,
           namaKurir: c.querySelector('.namaKurir').value.trim(),
-          tglOrder: c.querySelector('.tglOrder').value,
+          tglOrder,
           tglDiterima: c.querySelector('.tglDiterima').value,
-          fileData: locked.fileData,
-          fileName: locked.fileName
+          fileData: c._lockedScreenshot.fileData,
+          fileName: c._lockedScreenshot.fileName
         });
       }
 
-      const res = await fetch(API_URL, {
+      statusEl.innerText = 'Mengunggah ke Google Drive & Spreadsheet...';
+      const result = await fetch(API_URL, {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'submitOrder', username: currentUser.username, password: currentUser.password, items })
+        body: JSON.stringify({
+          action: 'submitOrder',
+          username: currentUser.username,
+          password: currentUser.password,
+          namaAsli: currentUser.namaAsli,
+          noDana: currentUser.noDana,
+          items
+        })
       }).then(r => r.json());
 
-      if (res.status === 'sukses') {
-        statusEl.style.color = '#16a34a';
-        statusEl.innerText = res.pesan;
+      if (result.status === 'sukses') {
+        statusEl.style.color = '#15803d';
+        statusEl.innerText = `Berhasil! ${result.jumlah} data pesanan tersimpan.`;
+        await showAppAlert(`Berhasil menyimpan ${result.jumlah} data pesanan CO ke database!`, 'Terkirim', 'success');
         document.getElementById('items-container').innerHTML = '';
         tambahBaris();
         muatDataPortal({ silent: true });
       } else {
-        throw new Error(res.pesan);
+        throw new Error(result.pesan || 'Gagal menyimpan data.');
       }
     } catch (err) {
       statusEl.style.color = '#dc2626';
-      statusEl.innerText = 'Gagal: ' + err.message;
+      statusEl.innerText = err.message;
+      await showAppAlert(err.message, 'Periksa Inputan', 'error');
     } finally {
       btn.disabled = false;
     }
   });
 
-  document.getElementById('btnLogin').addEventListener('click', prosesLogin);
-  document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
-  document.getElementById('btnRefresh').addEventListener('click', () => muatDataPortal({ silent: false }));
-  document.getElementById('adminCariNama').addEventListener('input', renderAdminOrders);
-  document.getElementById('adminFilterEvent').addEventListener('change', renderAdminOrders);
-  document.getElementById('adminFilterJob').addEventListener('change', renderAdminOrders);
-  document.getElementById('adminFilterStatus').addEventListener('change', renderAdminOrders);
-  document.getElementById('adminCariMasterJob').addEventListener('input', renderMasterJobsAdmin);
-  document.getElementById('adminCariJob').addEventListener('input', renderAdminJobs);
-  document.getElementById('adminSortJob').addEventListener('change', renderAdminJobs);
-  document.getElementById('adminCariMember').addEventListener('input', renderAdminMembers);
-  document.getElementById('adminFilterMemberSaldo').addEventListener('change', renderAdminMembers);
-  document.getElementById('btnLogout').addEventListener('click', () => {
-    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-    localStorage.removeItem('cbkh_auth');
-    location.reload();
-  });
-
   window.addEventListener('DOMContentLoaded', () => {
-    try {
-      const saved = localStorage.getItem('cbkh_auth');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.username && parsed.password) {
-          masukAplikasi(parsed);
-        }
+    const saved = localStorage.getItem('cbkh_auth');
+    if (saved) {
+      try {
+        masukAplikasi(JSON.parse(saved));
+      } catch (e) {
+        localStorage.removeItem('cbkh_auth');
       }
-    } catch (e) {
-      localStorage.removeItem('cbkh_auth');
     }
   });
 </script>
