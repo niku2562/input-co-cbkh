@@ -2262,7 +2262,7 @@
 
           <label>PIN / Password</label>
 
-          <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password">
+          <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleLogin()">
 
         </div>
 
@@ -3676,7 +3676,7 @@
 
   <script>
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbwv8b2j9hL3N76L5M84h4a5h4p_63T23oA45G_aC5A/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec";
 
 
 
@@ -4126,6 +4126,8 @@
 
         method: 'POST',
 
+        redirect: 'follow',
+
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
         body: JSON.stringify({ action, ...payload })
@@ -4312,7 +4314,7 @@
 
       } catch (err) {
 
-        msg.innerText = 'Gagal terhubung ke server Google Apps Script.';
+        msg.innerText = 'Gagal terhubung ke server Google Apps Script. Pastikan koneksi internet aktif dan deployment Web App disetel ke Anyone.';
 
       } finally {
 
@@ -5066,8 +5068,6 @@
 
 
 
-        // 1. Cek Bukti Screenshot
-
         if (!d.ss_base64) {
 
           const fileEl = document.getElementById(`in_file_${k}`);
@@ -5091,8 +5091,6 @@
         }
 
 
-
-        // 2. Cek Nama Produk
 
         if (!d.nama_produk || !d.nama_produk.trim()) {
 
@@ -5124,8 +5122,6 @@
 
 
 
-        // 3. Cek Alamat Pengiriman
-
         if (!d.alamat || !d.alamat.trim()) {
 
           const selEl = document.getElementById(`in_alm_sel_${k}`);
@@ -5156,8 +5152,6 @@
 
 
 
-        // 4. Cek Harga Akhir
-
         if (d.harga_akhir === '' || d.harga_akhir === null || Number(d.harga_akhir) <= 0) {
 
           const hAkhirEl = document.getElementById(`in_hakhir_${k}`);
@@ -5181,8 +5175,6 @@
         }
 
 
-
-        // 5. Cek Dinamis: Jika Status = Barang Diterima, Tanggal Diterima WAJIB diisi
 
         if (d.status_barang === 'Barang Diterima' && !d.tgl_diterima) {
 
@@ -5329,8 +5321,6 @@
       const myKlaim = appState.klaim;
 
 
-
-      // Update info jumlah Job Aktif pada kotak pintasan paling atas Dashboard
 
       const activeJobsCount = appState.jobs.filter(j => j.status_job === 'Aktif').length;
 
@@ -6776,8 +6766,6 @@
 
 
 
-      // Cek apakah foto screenshot wajib diganti (jika status awal bukan Barang Diterima lalu diubah ke Barang Diterima)
-
       const lblSs = document.getElementById('lblEdFileSs');
 
       const inpSs = document.getElementById('edFileSs');
@@ -7103,8 +7091,6 @@
       }
 
 
-
-      // Validasi wajib ganti screenshot saat status diubah dari belum diterima menjadi Barang Diterima
 
       if (isEditScreenshotMandatory() && !editNewBase64) {
 
