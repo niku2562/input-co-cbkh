@@ -169,6 +169,8 @@
       vertical-align: middle;
     }
 
+    .nav-badge.ok { background: #16a34a; }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -345,7 +347,8 @@
     #listAdminKlaim,
     #listAdminMembers,
     #listAdminJobs,
-    #listAdminEvents {
+    #listAdminEvents,
+    #listMasterJobsAdmin {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -381,6 +384,12 @@
       border-left: 4px solid #dc2626 !important;
     }
 
+    .job-closed-card {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      opacity: 0.72;
+    }
+
     .dup-note {
       background: #fee2e2;
       color: #991b1b;
@@ -405,6 +414,7 @@
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-wait { background: #fef3c7; color: #92400e; }
     .pill-dup { background: #dc2626; color: #ffffff; }
+    .pill-closed { background: #e2e8f0; color: #475569; }
     .pill-job { background: var(--primary); color: #ffffff; }
     .pill-event { background: #e0e7ff; color: #3730a3; }
 
@@ -430,8 +440,8 @@
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
 
     .edit-drawer {
@@ -465,7 +475,8 @@
       #listAdminKlaim,
       #listAdminMembers,
       #listAdminJobs,
-      #listAdminEvents {
+      #listAdminEvents,
+      #listMasterJobsAdmin {
         grid-template-columns: 1fr;
       }
       .nav-btn { padding: 8px 11px; font-size: 12px; }
@@ -504,7 +515,7 @@
     </div>
   </div>
 
-  <!-- PERINGATAN DATA GANDA (ID PESANAN / NOMOR RESI KEMBAR) -->
+  <!-- PERINGATAN DATA GANDA -->
   <div class="duplicate-alert-banner" id="duplicateAlertBanner" style="display:none;">
     <div style="font-size:12px; line-height:1.45;">
       <strong style="color:#b91c1c;">⚠️ PERINGATAN DATA GANDA TERDETEKSI!</strong><br>
@@ -528,7 +539,7 @@
       <span style="font-size:12px; font-weight:700; color:var(--primary);">📢 Pengumuman ke Semua Portal Member</span>
       <span id="adminAnnouncementTime" style="font-size:11px; color:var(--text-muted);"></span>
     </div>
-    <textarea id="inputPengumumanAdmin" placeholder="Tulis pengumuman penting untuk semua member di sini (misal: info jadwal CO, batas input resi, atau info pencairan)..."></textarea>
+    <textarea id="inputPengumumanAdmin" placeholder="Tulis pengumuman penting untuk semua member di sini..."></textarea>
     <div style="display:flex; gap:8px; margin-top:8px; align-items:center;">
       <button type="button" class="btn-submit" id="btnSimpanPengumuman" style="padding:8px 14px; font-size:12px; width:auto;">Simpan & Tayangkan</button>
       <button type="button" class="btn-hapus" id="btnHapusPengumuman" style="padding:8px 12px; font-size:12px;">Hapus / Sembunyikan</button>
@@ -539,7 +550,7 @@
   <!-- MENU MEMBER -->
   <div class="nav-tabs" id="memberNav">
     <button type="button" class="nav-btn active" data-tab="tab-dashboard">Dashboard</button>
-    <button type="button" class="nav-btn" data-tab="tab-input">Input Barang</button>
+    <button type="button" class="nav-btn" data-tab="tab-input">Input Barang <span class="nav-badge ok" id="badgeMemberJobAktif" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-pantauan">Pantauan Barang <span class="nav-badge" id="badgeMemberDup" style="display:none;">0</span></button>
     <button type="button" class="nav-btn" data-tab="tab-klaim">Klaim Fee</button>
     <button type="button" class="nav-btn" data-tab="tab-profil">Profil & DANA</button>
@@ -548,6 +559,7 @@
   <!-- MENU ADMIN -->
   <div class="nav-tabs" id="adminNav" style="display:none;">
     <button type="button" class="nav-btn active" data-tab="tab-admin-orders">Semua Pesanan Tim <span class="nav-badge" id="badgeAdminDup" style="display:none;">0</span></button>
+    <button type="button" class="nav-btn" data-tab="tab-admin-master-jobs">Atur Pilihan Job</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-events">Riwayat Per Event</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-jobs">Rekap Per Job</button>
     <button type="button" class="nav-btn" data-tab="tab-admin-klaim">Antrean Klaim Fee <span class="nav-badge" id="badgeAdminKlaim" style="display:none;">0</span></button>
@@ -574,6 +586,7 @@
         <div class="stat-val" id="statTotalOrder">0</div>
       </div>
     </div>
+
     <div style="background:#fdfaf7; border:1px solid #e6dede; padding:12px; border-radius:8px; font-size:12px; color:#5c4d4d;">
       <strong>Aturan Pencairan CBKH:</strong><br>
       1. Komisi hanya masuk ke <b>Saldo Siap Klaim</b> apabila status pengiriman sudah <b>BARANG DITERIMA</b> dan komisi telah diverifikasi Admin.<br>
@@ -594,6 +607,7 @@
         <input type="tel" id="noDana" readonly>
       </div>
     </div>
+
     <div class="section-title" style="margin-top:12px;">Daftar Pesanan CO</div>
     <div id="items-container"></div>
     <button type="button" class="btn-tambah" id="btnTambah">+ Tambah Pesanan Baru</button>
@@ -681,7 +695,72 @@
     <div id="listAdminOrders">Memuat semua pesanan...</div>
   </div>
 
-  <!-- ADMIN 1B: RIWAYAT PEMASUKAN PER EVENT (CABANG DALAM 1 SHEET) -->
+  <!-- ADMIN 1A: ATUR PILIHAN DROPDOWN JOB KE MEMBER -->
+  <div class="tab-content" id="tab-admin-master-jobs" style="display:none;">
+    <div class="row-2" style="margin-bottom:14px;">
+      <!-- KOTAK 1: IMPOR MASSAL SEKALI TEMPEL DARI GRUP WA -->
+      <div class="new-event-box" style="margin-bottom:0;">
+        <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:4px;">📋 Impor Cepat dari Teks Grup WA</div>
+        <div style="font-size:11px; color:#475569; margin-bottom:8px;">
+          Tempel daftar job dari grup WA (format lengkap maupun singkat seperti <code>JOB 40 — POCO C71</code>). Sistem otomatis mengambil <b>Job Ke</b>, <b>Nama Produk</b>, dan <b>RAM/ROM</b>.
+        </div>
+        <textarea id="inputBulkJobText" style="min-height:115px;" placeholder="Tempel teks daftar job di sini...
+Contoh:
+*JOB 40 — POCO C71*
+RAM/ROM: 4GB/64GB
+
+*JOB 41 — POCO C95 Pro*
+RAM/ROM: 6GB/128GB"></textarea>
+        <div style="margin-top:8px; display:flex; align-items:center; gap:6px; font-size:11px; color:#475569;">
+          <input type="checkbox" id="chkReplaceJobs" style="width:auto;">
+          <label for="chkReplaceJobs" style="margin:0; font-weight:500;">Ganti seluruh daftar job lama dengan daftar baru ini</label>
+        </div>
+        <button type="button" class="btn-submit" id="btnProsesBulkJob" style="margin-top:8px; padding:9px; font-size:12px;">Proses & Masukkan ke Pilihan Job</button>
+        <div id="statusBulkJobMsg" class="msg-box" style="margin-top:6px;"></div>
+      </div>
+
+      <!-- KOTAK 2: TAMBAH / EDIT SATUAN (3 POIN POKOK) -->
+      <div class="new-event-box" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:13px; font-weight:700; color:var(--primary);" id="formMasterJobTitle">➕ Tambah / Edit Job Satuan</span>
+          <button type="button" class="btn-logout" id="btnBatalEditJob" style="display:none;">Batal Edit</button>
+        </div>
+        <input type="hidden" id="mjRowNumber" value="">
+        <div class="form-group">
+          <label>Job Ke (Contoh: JOB 40 atau JOB 48 HP) <span class="req">*</span></label>
+          <input type="text" id="mjJobLabel" placeholder="Contoh: JOB 41">
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">*Otomatis disimpan sebagai angka saja (misal 41) ke Kolom S sheet utama.</div>
+        </div>
+        <div class="form-group">
+          <label>Nama Produk <span class="req">*</span></label>
+          <input type="text" id="mjProduk" placeholder="Contoh: POCO C95 Pro">
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>RAM/ROM / Varian (Opsional)</label>
+            <input type="text" id="mjRamRom" placeholder="Contoh: 6GB/128GB">
+          </div>
+          <div class="form-group">
+            <label>Status di Dropdown Member</label>
+            <select id="mjStatus">
+              <option value="AKTIF">AKTIF (Tampil)</option>
+              <option value="TUTUP">TUTUP (Sembunyikan)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn-submit" id="btnSimpanMasterJob" style="padding:9px; font-size:12px;">Simpan Pilihan Job</button>
+        <div id="statusMasterJobMsg" class="msg-box" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <div class="section-title" style="margin:0;">Daftar Pilihan Job (Tampil di Kolom "Job Ke" Member)</div>
+      <input type="text" id="adminCariMasterJob" placeholder="Cari nomor job / produk..." style="max-width:260px;">
+    </div>
+    <div id="listMasterJobsAdmin">Memuat daftar job...</div>
+  </div>
+
+  <!-- ADMIN 1B: RIWAYAT PEMASUKAN PER EVENT -->
   <div class="tab-content" id="tab-admin-events" style="display:none;">
     <div class="new-event-box">
       <div style="font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">➕ Buka Pemisah Event Baru di Sheet Utama</div>
@@ -727,12 +806,12 @@
       <div class="fin-card warn">
         <div class="fin-label" style="color:#92400e;">Total Belanja CO (Semua Job)</div>
         <div class="fin-val" id="admJobTotalCo" style="color:#b45309;">Rp0</div>
-        <div class="fin-sub" id="admJobDiterimaCount" style="color:#78350f;">Akumulasi harga CO tim</div>
+        <div class="fin-sub" id="admJobDiterimaCount" style="color:#78350f;">0 barang diterima</div>
       </div>
       <div class="fin-card ok">
         <div class="fin-label" style="color:#166534;">Total Komisi (Semua Job)</div>
         <div class="fin-val" id="admJobTotalKomisi" style="color:#15803d;">Rp0</div>
-        <div class="fin-sub" id="admJobDiterimaCount" style="color:#14532d;">0 barang diterima</div>
+        <div class="fin-sub" id="admJobDiterimaSub2" style="color:#14532d;">Akumulasi komisi tim</div>
       </div>
     </div>
 
@@ -762,12 +841,12 @@
       <div class="fin-card warn">
         <div class="fin-label" style="color:#92400e;">Antrean Pending</div>
         <div class="fin-val" id="admTotalPendingKlaim" style="color:#b45309;">Rp0</div>
-        <div class="fin-sub" style="color:#78350f;">Menunggu transfer Admin</div>
+        <div class="fin-sub" id="admTotalPendingSub" style="color:#78350f;">Menunggu transfer Admin</div>
       </div>
       <div class="fin-card ok">
         <div class="fin-label" style="color:#166534;">Sudah Dibayar (DONE)</div>
         <div class="fin-val" id="admTotalSudahDibayar" style="color:#15803d;">Rp0</div>
-        <div class="fin-sub" id="admTotalSudahDibayarSub" style="color:#14532d;">Total cair ke member</div>
+        <div class="fin-sub" id="admTotalCairSub" style="color:#14532d;">Total cair ke member</div>
       </div>
     </div>
 
@@ -807,7 +886,8 @@
       </div>
       <div class="form-group">
         <label>Job Ke <span class="req">*</span></label>
-        <input type="number" inputmode="numeric" class="jobKe" min="1" step="1" placeholder="Contoh: 1" required>
+        <select class="jobSelect"></select>
+        <input type="number" inputmode="numeric" class="jobManual manual-input" min="1" step="1" placeholder="Ketik angka Job Ke (misal: 40)">
       </div>
     </div>
     <div class="form-group">
@@ -837,7 +917,7 @@
       </div>
       <div class="form-group">
         <label>Harga Max (Admin)</label>
-        <input type="text" inputmode="numeric" class="hargaMax" placeholder="Angka saja">
+        <input type="text" inputmode="numeric" class="hargaMax" placeholder="Khusus Admin" readonly>
       </div>
     </div>
     <div class="row-2">
@@ -884,7 +964,7 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec';
   let currentUser = null;
-  let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [], pengumuman: { teks: '', updatedAt: '' } };
+  let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [], masterJobs: [], pengumuman: { teks: '', updatedAt: '' } };
   let masterData = { produk: [], alamat: [] };
 
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
@@ -895,6 +975,15 @@
     if (o.dupPesanan) return '⚠️ ID Pesanan (' + o.noPesanan + ') ganda / kembar di database!';
     if (o.dupResi) return '⚠️ Nomor Resi (' + o.noResi + ') ganda / kembar di database!';
     return '';
+  }
+
+  function formatLabelDropdownJob(j) {
+    const varian = j.ramRom ? ' (' + j.ramRom + ')' : '';
+    return j.jobLabel + ' — ' + j.namaProduk + varian;
+  }
+
+  function formatNamaProdukDenganVarian(j) {
+    return j.ramRom ? (j.namaProduk + ' (' + j.ramRom + ')') : j.namaProduk;
   }
 
   function switchTab(tabId) {
@@ -1079,8 +1168,7 @@
   }
 
   document.getElementById('btnSimpanPengumuman').addEventListener('click', () => {
-    const teks = document.getElementById('inputPengumumanAdmin').value;
-    simpanPengumumanAdmin(teks);
+    simpanPengumumanAdmin(document.getElementById('inputPengumumanAdmin').value);
   });
 
   document.getElementById('btnHapusPengumuman').addEventListener('click', () => {
@@ -1088,6 +1176,308 @@
     document.getElementById('inputPengumumanAdmin').value = '';
     simpanPengumumanAdmin('');
   });
+
+  // ==========================================
+  // PARSER TEKS WA & KELOLA PILIHAN JOB (ADMIN)
+  // ==========================================
+  function parseTeksDaftarJobWA(rawText) {
+    const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l !== '');
+    const results = [];
+    let current = null;
+
+    const pushCurrent = () => {
+      if (current && current.jobLabel && current.namaProduk) {
+        results.push(current);
+      }
+      current = null;
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+      const lineClean = lines[i].replace(/^\*+|\*+$/g, '').trim();
+      const jobHeaderMatch = lineClean.match(/^(JOB\s*\d+(?:\s+[A-Za-z0-9]+)?)(?:\s*[—–\-:]\s*(.+))?$/i);
+
+      if (jobHeaderMatch && !/^DAFTAR\s+LENGKAP/i.test(lineClean)) {
+        pushCurrent();
+        const label = jobHeaderMatch[1].replace(/\s+/g, ' ').toUpperCase();
+        let prod = (jobHeaderMatch[2] || '').replace(/^\*+|\*+$/g, '').trim();
+        current = { jobLabel: label, namaProduk: prod, ramRom: '' };
+        continue;
+      }
+
+      if (!current) continue;
+
+      const ramMatch = lineClean.match(/^RAM\s*\/\s*ROM\s*:\s*(.+)$/i);
+      if (ramMatch) {
+        let valRam = ramMatch[1].trim();
+        const slashExtract = valRam.match(/(\d+\s*(?:GB)?\s*\/\s*\d+\s*(?:GB)?)/i);
+        if (slashExtract) {
+          valRam = slashExtract[1].replace(/\s+/g, '');
+        }
+        current.ramRom = valRam;
+        continue;
+      }
+
+      if (/^(Komisi|Harga|Link|http|Catatan|Note|Syarat)/i.test(lineClean)) {
+        continue;
+      }
+
+      if (!current.namaProduk) {
+        current.namaProduk = lineClean;
+      }
+    }
+
+    pushCurrent();
+    return results;
+  }
+
+  document.getElementById('btnProsesBulkJob').addEventListener('click', async () => {
+    const raw = document.getElementById('inputBulkJobText').value;
+    const replaceAll = document.getElementById('chkReplaceJobs').checked;
+    const msgEl = document.getElementById('statusBulkJobMsg');
+    const btn = document.getElementById('btnProsesBulkJob');
+
+    const parsed = parseTeksDaftarJobWA(raw);
+    if (parsed.length === 0) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Tidak ditemukan baris berawalan "JOB [angka]" (contoh: JOB 40 — POCO C71).';
+      return;
+    }
+
+    if (replaceAll && !confirm('Yakin ganti seluruh daftar pilihan job lama dengan ' + parsed.length + ' job baru ini?')) {
+      return;
+    }
+
+    btn.disabled = true;
+    msgEl.style.color = '#786868';
+    msgEl.innerText = 'Mengimpor ' + parsed.length + ' job...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminBulkSaveMasterJobs',
+          username: currentUser.username,
+          password: currentUser.password,
+          jobsList: parsed,
+          replaceAll: replaceAll
+        })
+      }).then(r => r.json());
+
+      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.innerText = res.pesan;
+      if (res.status === 'sukses') {
+        document.getElementById('inputBulkJobText').value = '';
+        document.getElementById('chkReplaceJobs').checked = false;
+        muatDataPortal();
+        setTimeout(() => { msgEl.innerText = ''; }, 4000);
+      }
+    } catch (e) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Gagal mengimpor daftar job.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function resetFormMasterJob() {
+    document.getElementById('mjRowNumber').value = '';
+    document.getElementById('mjJobLabel').value = '';
+    document.getElementById('mjProduk').value = '';
+    document.getElementById('mjRamRom').value = '';
+    document.getElementById('mjStatus').value = 'AKTIF';
+    document.getElementById('formMasterJobTitle').innerText = '➕ Tambah / Edit Job Satuan';
+    document.getElementById('btnBatalEditJob').style.display = 'none';
+  }
+
+  document.getElementById('btnBatalEditJob').addEventListener('click', resetFormMasterJob);
+
+  document.getElementById('btnSimpanMasterJob').addEventListener('click', async () => {
+    const msgEl = document.getElementById('statusMasterJobMsg');
+    const btn = document.getElementById('btnSimpanMasterJob');
+
+    let labelRaw = document.getElementById('mjJobLabel').value.trim();
+    if (/^\d+$/.test(labelRaw)) labelRaw = 'JOB ' + labelRaw;
+
+    const jobData = {
+      rowNumber: document.getElementById('mjRowNumber').value,
+      jobLabel: labelRaw.toUpperCase(),
+      namaProduk: document.getElementById('mjProduk').value.trim(),
+      ramRom: document.getElementById('mjRamRom').value.trim(),
+      status: document.getElementById('mjStatus').value
+    };
+
+    if (!jobData.jobLabel || !cleanAngka(jobData.jobLabel) || !jobData.namaProduk) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Job Ke (wajib mengandung angka) dan Nama Produk wajib diisi.';
+      return;
+    }
+
+    btn.disabled = true;
+    msgEl.style.color = '#786868';
+    msgEl.innerText = 'Menyimpan...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminSaveMasterJob',
+          username: currentUser.username,
+          password: currentUser.password,
+          jobData: jobData
+        })
+      }).then(r => r.json());
+
+      msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msgEl.innerText = res.pesan;
+      if (res.status === 'sukses') {
+        resetFormMasterJob();
+        muatDataPortal();
+        setTimeout(() => { msgEl.innerText = ''; }, 3500);
+      }
+    } catch (e) {
+      msgEl.style.color = '#dc2626';
+      msgEl.innerText = 'Gagal menyimpan job.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function renderMasterJobsAdmin() {
+    const listEl = document.getElementById('listMasterJobsAdmin');
+    if (!listEl) return;
+    const q = (document.getElementById('adminCariMasterJob').value || '').toLowerCase().trim();
+    const jobs = (cachedData.masterJobs || []).filter(j => {
+      if (!q) return true;
+      return j.jobLabel.toLowerCase().includes(q) ||
+        j.namaProduk.toLowerCase().includes(q) ||
+        (j.ramRom && j.ramRom.toLowerCase().includes(q));
+    });
+
+    if (jobs.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada daftar job yang diatur. Silakan tempel teks WA atau tambah satuan di atas.</div>';
+      return;
+    }
+
+    listEl.innerHTML = jobs.map(j => {
+      const isAktif = j.status === 'AKTIF';
+      const nextStatus = isAktif ? 'TUTUP' : 'AKTIF';
+      return `
+        <div class="order-row ${isAktif ? 'order-verified' : 'job-closed-card'}">
+          <div>
+            <div class="order-top">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="pill pill-job">${j.jobLabel}</span>
+                <span style="font-size:11px; color:var(--text-muted);">Angka Sheet: <b>${j.jobNum}</b></span>
+              </div>
+              <span class="pill ${isAktif ? 'pill-ok' : 'pill-closed'}">${j.status}</span>
+            </div>
+            <div style="font-size:13px; font-weight:700; margin-bottom:2px;">${j.namaProduk}</div>
+            <div style="color:var(--text-muted);">RAM/ROM / Varian: <b>${j.ramRom || '-'}</b></div>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--primary-border);">
+            <button type="button" class="btn-small" onclick="toggleStatusMasterJob(${j.rowNumber}, '${nextStatus}')">
+              ${isAktif ? 'Sembunyikan (Tutup)' : 'Tampilkan (Aktif)'}
+            </button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-small" onclick="editMasterJob(${j.rowNumber})">Edit</button>
+              <button type="button" class="btn-hapus" onclick="hapusMasterJob(${j.rowNumber})">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.editMasterJob = function(rowNumber) {
+    const j = (cachedData.masterJobs || []).find(item => item.rowNumber === rowNumber);
+    if (!j) return;
+    document.getElementById('mjRowNumber').value = j.rowNumber;
+    document.getElementById('mjJobLabel').value = j.jobLabel;
+    document.getElementById('mjProduk').value = j.namaProduk;
+    document.getElementById('mjRamRom').value = j.ramRom || '';
+    document.getElementById('mjStatus').value = j.status || 'AKTIF';
+    document.getElementById('formMasterJobTitle').innerText = '✏️ Edit ' + j.jobLabel;
+    document.getElementById('btnBatalEditJob').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.toggleStatusMasterJob = async function(rowNumber, statusBaru) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'adminToggleMasterJobStatus',
+        username: currentUser.username,
+        password: currentUser.password,
+        rowNumber: rowNumber,
+        statusBaru: statusBaru
+      })
+    }).then(r => r.json());
+    if (res.status === 'sukses') muatDataPortal();
+    else alert(res.pesan);
+  };
+
+  window.hapusMasterJob = async function(rowNumber) {
+    if (!confirm('Hapus job ini dari daftar pilihan?')) return;
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'adminDeleteMasterJob',
+        username: currentUser.username,
+        password: currentUser.password,
+        rowNumber: rowNumber
+      })
+    }).then(r => r.json());
+    if (res.status === 'sukses') muatDataPortal();
+    else alert(res.pesan);
+  };
+
+  // ==========================================
+  // DROPDOWN JOB KE UNTUK MEMBER
+  // ==========================================
+  function isiDropdownJobMember(selectEl) {
+    if (!selectEl) return;
+    const valLama = selectEl.value;
+    const jobs = cachedData.masterJobs || [];
+
+    selectEl.innerHTML = '<option value="">-- Pilih Job Ke --</option>';
+    jobs.forEach(j => {
+      const opt = document.createElement('option');
+      opt.value = String(j.rowNumber);
+      opt.text = formatLabelDropdownJob(j);
+      selectEl.appendChild(opt);
+    });
+
+    const optM = document.createElement('option');
+    optM.value = '__MANUAL__';
+    optM.text = '+ Ketik Angka Job Manual';
+    selectEl.appendChild(optM);
+
+    if (valLama && Array.from(selectEl.options).some(o => o.value === valLama)) {
+      selectEl.value = valLama;
+    }
+  }
+
+  function perbaruiSemuaDropdownJobMember() {
+    const jobs = cachedData.masterJobs || [];
+    const badgeEl = document.getElementById('badgeMemberJobAktif');
+    if (badgeEl) {
+      if (jobs.length > 0) {
+        badgeEl.innerText = jobs.length;
+        badgeEl.style.display = 'inline-block';
+      } else {
+        badgeEl.style.display = 'none';
+      }
+    }
+    document.querySelectorAll('.jobSelect').forEach(sel => isiDropdownJobMember(sel));
+  }
 
   document.getElementById('btnTambahEventBaru').addEventListener('click', async () => {
     const inputEl = document.getElementById('inputNamaEventBaru');
@@ -1155,12 +1545,14 @@
           isiDropdownFilterEvent();
           isiDropdownFilterJob();
           renderAdminOrders();
+          renderMasterJobsAdmin();
           renderAdminEvents();
           renderAdminJobs();
           renderAdminKlaim();
           renderAdminMembers();
         } else {
           renderMemberDashboard();
+          perbaruiSemuaDropdownJobMember();
           renderMemberPantauan();
           renderMemberKlaim();
         }
@@ -1234,7 +1626,7 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Job Ke <span class="req">*</span></label>
+                <label>Job Ke (Angka) <span class="req">*</span></label>
                 <input type="number" inputmode="numeric" id="edJobKe_${r}" min="1" step="1" value="${o.jobKe || ''}">
               </div>
             </div>
@@ -1262,8 +1654,8 @@
                 <input type="number" id="edHargaCo_${r}" value="${o.hargaCo}">
               </div>
               <div class="form-group">
-                <label>Harga Max</label>
-                <input type="number" id="edHargaMax_${r}" value="${o.hargaMax || ''}">
+                <label>Harga Max (Admin)</label>
+                <input type="number" id="edHargaMax_${r}" value="${o.hargaMax || ''}" readonly>
               </div>
             </div>
             <div class="row-2">
@@ -2011,25 +2403,58 @@
     if (valLama) selectEl.value = valLama;
   }
 
+  function terapkanProdukKeKartu(card, namaProdukLengkap) {
+    const pSel = card.querySelector('.produkSelect');
+    const pMan = card.querySelector('.produkManual');
+    const matchOpt = Array.from(pSel.options).find(opt => opt.value.toLowerCase() === namaProdukLengkap.toLowerCase());
+    if (matchOpt) {
+      pSel.value = matchOpt.value;
+      pMan.style.display = 'none';
+    } else {
+      pSel.value = '__MANUAL__';
+      pMan.style.display = 'block';
+      pMan.value = namaProdukLengkap;
+    }
+  }
+
   function tambahBaris(dataSalinan) {
     const container = document.getElementById('items-container');
     const clone = document.getElementById('card-template').content.cloneNode(true);
     const card = clone.querySelector('.item-card');
 
+    const jSel = card.querySelector('.jobSelect');
+    const jMan = card.querySelector('.jobManual');
     const pSel = card.querySelector('.produkSelect');
     const pMan = card.querySelector('.produkManual');
     const aSel = card.querySelector('.alamatSelect');
     const aMan = card.querySelector('.alamatManual');
 
+    isiDropdownJobMember(jSel);
     isiOpsiDropdown(pSel, masterData.produk, 'Produk');
     isiOpsiDropdown(aSel, masterData.alamat, 'Alamat');
+
+    jSel.addEventListener('change', () => {
+      if (jSel.value === '__MANUAL__') {
+        jMan.style.display = 'block';
+      } else {
+        jMan.style.display = 'none';
+        const selectedJob = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === jSel.value);
+        if (selectedJob) {
+          terapkanProdukKeKartu(card, formatNamaProdukDenganVarian(selectedJob));
+        }
+      }
+    });
 
     pSel.addEventListener('change', () => pMan.style.display = pSel.value === '__MANUAL__' ? 'block' : 'none');
     aSel.addEventListener('change', () => aMan.style.display = aSel.value === '__MANUAL__' ? 'block' : 'none');
 
     if (dataSalinan) {
       card.querySelector('.apk').value = dataSalinan.apk;
-      card.querySelector('.jobKe').value = dataSalinan.jobKe || '';
+      jSel.value = dataSalinan.jSel || '';
+      if (dataSalinan.jSel === '__MANUAL__') {
+        jMan.style.display = 'block';
+        jMan.value = dataSalinan.jMan || '';
+      }
       card.querySelector('.namaPenerima').value = dataSalinan.namaPenerima;
       pSel.value = dataSalinan.pSel;
       if (dataSalinan.pSel === '__MANUAL__') { pMan.style.display = 'block'; pMan.value = dataSalinan.pMan; }
@@ -2047,7 +2472,8 @@
     card.querySelector('.btn-duplikat').addEventListener('click', () => {
       tambahBaris({
         apk: card.querySelector('.apk').value,
-        jobKe: card.querySelector('.jobKe').value,
+        jSel: jSel.value,
+        jMan: jMan.value,
         namaPenerima: card.querySelector('.namaPenerima').value,
         pSel: pSel.value, pMan: pMan.value,
         qty: card.querySelector('.qty').value,
@@ -2134,11 +2560,20 @@
       const items = [];
       for (let i = 0; i < cards.length; i++) {
         const c = cards[i];
+        const jSel = c.querySelector('.jobSelect').value;
         const pSel = c.querySelector('.produkSelect').value;
         const aSel = c.querySelector('.alamatSelect').value;
+
+        let angkaJobKe = 0;
+        if (jSel === '__MANUAL__') {
+          angkaJobKe = Number(cleanAngka(c.querySelector('.jobManual').value));
+        } else if (jSel) {
+          const foundJob = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === jSel);
+          angkaJobKe = foundJob ? Number(foundJob.jobNum) : 0;
+        }
+
         const namaProduk = pSel === '__MANUAL__' ? c.querySelector('.produkManual').value.trim() : pSel;
         const alamat = aSel === '__MANUAL__' ? c.querySelector('.alamatManual').value.trim() : aSel;
-        const jobKe = cleanAngka(c.querySelector('.jobKe').value);
         const namaPenerima = c.querySelector('.namaPenerima').value.trim();
         const qty = c.querySelector('.qty').value;
         const hargaCo = cleanAngka(c.querySelector('.hargaCo').value);
@@ -2149,8 +2584,8 @@
         const file = c.querySelector('.ssFile').files[0];
         const hasReady = c.dataset.readyFileData && c.dataset.readyFileName;
 
-        if (!jobKe || Number(jobKe) < 1 || !namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !noResi || !tglOrder || (!file && !hasReady)) {
-          alert('Lengkapi semua kolom wajib (*), termasuk Job Ke (angka minimal 1), Nomer Resi & Screenshot di Pesanan #' + (i + 1));
+        if (!angkaJobKe || angkaJobKe < 1 || !namaPenerima || !namaProduk || !alamat || !hargaCo || !noPesanan || !noResi || !tglOrder || (!file && !hasReady)) {
+          alert('Lengkapi semua kolom wajib (*), termasuk pilihan Job Ke, Nomer Resi & Screenshot di Pesanan #' + (i + 1));
           btn.disabled = false;
           btn.innerText = 'Kirim Semua Data CO';
           return;
@@ -2160,7 +2595,7 @@
           : await bacaFile(file);
         items.push({
           apk: c.querySelector('.apk').value,
-          jobKe: Number(jobKe),
+          jobKe: angkaJobKe,
           namaPenerima, namaProduk, qty, alamat,
           hargaCo, hargaMax, noPesanan,
           noResi,
@@ -2224,6 +2659,7 @@
   });
   document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
   document.getElementById('filterStatusMember').addEventListener('change', renderMemberPantauan);
+  document.getElementById('adminCariMasterJob').addEventListener('input', renderMasterJobsAdmin);
   document.getElementById('adminCariNama').addEventListener('input', renderAdminOrders);
   document.getElementById('adminFilterEvent').addEventListener('change', renderAdminOrders);
   document.getElementById('adminFilterJob').addEventListener('change', renderAdminOrders);
