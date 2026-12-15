@@ -72,18 +72,6 @@
 
 
 
-    html, body {
-
-      width: 100%;
-
-      max-width: 100%;
-
-      overflow-x: hidden;
-
-    }
-
-
-
     body {
 
       margin: 0;
@@ -97,6 +85,8 @@
       padding-bottom: 40px;
 
       position: relative;
+
+      overflow-x: hidden;
 
     }
 
@@ -164,8 +154,6 @@
 
       width: 100%;
 
-      max-width: 100%;
-
       position: relative;
 
       z-index: 1;
@@ -184,8 +172,6 @@
 
       min-width: 0;
 
-      max-width: 100%;
-
       display: flex;
 
       flex-direction: column;
@@ -194,7 +180,7 @@
 
 
 
-    /* HEADER MOBILE */
+    /* HEADER MOBILE GRADASI DEEP SLATE TEAL */
 
     .header-mobile {
 
@@ -229,8 +215,6 @@
       align-items: center;
 
       gap: 10px;
-
-      min-width: 0;
 
     }
 
@@ -478,7 +462,7 @@
 
 
 
-    /* SIDEBAR PC */
+    /* SIDEBAR PC GRADASI DEEP SLATE TEAL */
 
     @media (min-width: 1024px) {
 
@@ -908,10 +892,6 @@
 
       border: 1px solid var(--hairline);
 
-      width: 100%;
-
-      max-width: 100%;
-
     }
 
 
@@ -929,10 +909,6 @@
       box-shadow: var(--shadow-sm);
 
       border: 1px solid var(--hairline);
-
-      width: 100%;
-
-      max-width: 100%;
 
     }
 
@@ -972,17 +948,13 @@
 
 
 
-    /* GRID MULTI-KOLOM STANDAR */
-
     .cards-grid-pc {
 
       display: grid;
 
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 1fr;
 
       gap: 12px;
-
-      width: 100%;
 
     }
 
@@ -1008,45 +980,13 @@
 
 
 
-    /* GRID LEBIH BESAR & LEGA KHUSUS REKAP JOB & AKUN MEMBER */
-
-    .cards-grid-spacious {
-
-      display: grid;
-
-      grid-template-columns: minmax(0, 1fr);
-
-      gap: 16px;
-
-      width: 100%;
-
-    }
-
-    @media (min-width: 820px) {
-
-      .cards-grid-spacious {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        gap: 18px;
-
-      }
-
-    }
-
-
-
     .input-cards-grid {
 
       display: grid;
 
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 1fr;
 
       gap: 14px;
-
-      width: 100%;
-
-      max-width: 100%;
 
     }
 
@@ -1062,25 +1002,11 @@
 
 
 
-    .item-card {
-
-      min-width: 0;
-
-      max-width: 100%;
-
-      overflow: hidden;
-
-    }
-
-
-
-    /* KARTU STATISTIK GRADASI */
-
     .stats-grid {
 
       display: grid;
 
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
 
       gap: 12px;
 
@@ -1100,7 +1026,7 @@
 
       display: grid;
 
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr 1fr;
 
       gap: 12px;
 
@@ -1121,8 +1047,6 @@
       border: 1px solid var(--hairline);
 
       box-shadow: var(--shadow-sm);
-
-      min-width: 0;
 
     }
 
@@ -1230,17 +1154,7 @@
 
 
 
-    /* FORM & KAPSUL INPUT (ANTI MELEBAR KELUAR LAYAR) */
-
-    .form-group {
-
-      margin-bottom: 11px;
-
-      min-width: 0;
-
-      max-width: 100%;
-
-    }
+    .form-group { margin-bottom: 11px; }
 
     label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; color: var(--slate-deep); }
 
@@ -1251,10 +1165,6 @@
     input, select, textarea {
 
       width: 100%;
-
-      max-width: 100%;
-
-      min-width: 0;
 
       padding: 9px 13px;
 
@@ -1292,10 +1202,6 @@
 
       width: 100%;
 
-      max-width: 100%;
-
-      min-width: 0;
-
       padding: 9px 13px;
 
       border: 1px solid rgba(44, 64, 61, 0.18);
@@ -1322,17 +1228,13 @@
 
       min-height: 39px;
 
-      overflow: hidden;
-
     }
 
     .picker-trigger:hover { border-color: var(--gold-main); background: #FFFFFF; }
 
     .picker-trigger-text {
 
-      flex: 1 1 auto;
-
-      min-width: 0;
+      flex: 1;
 
       overflow: hidden;
 
@@ -1342,8 +1244,6 @@
 
       font-weight: 600;
 
-      display: block;
-
     }
 
     .picker-placeholder { color: #7A8C89; font-weight: 400; }
@@ -1352,29 +1252,9 @@
 
 
 
-    .ss-top-highlight {
-
-      background: linear-gradient(135deg, #F4F9F8 0%, #FFFDF7 100%);
-
-      border: 1px solid rgba(213, 160, 58, 0.32);
-
-      border-radius: 13px;
-
-      padding: 11px 12px;
-
-      margin-bottom: 13px;
-
-    }
-
-
-
     .ss-upload-box {
 
       width: 100%;
-
-      max-width: 100%;
-
-      min-width: 0;
 
       padding: 11px 13px;
 
@@ -1382,7 +1262,7 @@
 
       border-radius: 11px;
 
-      background: #FFFFFF;
+      background: #F7FAFA;
 
       display: flex;
 
@@ -1422,17 +1302,15 @@
 
       border-radius: 10px;
 
-      padding: 8px 10px;
-
-      min-width: 0;
+      padding: 7px 10px;
 
     }
 
     .ss-thumb {
 
-      width: 52px;
+      width: 44px;
 
-      height: 52px;
+      height: 44px;
 
       border-radius: 8px;
 
@@ -1442,13 +1320,9 @@
 
       flex-shrink: 0;
 
-      cursor: zoom-in;
-
     }
 
 
-
-    /* TOMBOL */
 
     .btn-gold {
 
@@ -1566,17 +1440,15 @@
 
       border: none;
 
-      padding: 6px 13px;
+      padding: 5px 12px;
 
       border-radius: 99px;
 
-      font-size: 11.5px;
+      font-size: 11px;
 
       font-weight: 700;
 
       cursor: pointer;
-
-      white-space: nowrap;
 
     }
 
@@ -1596,7 +1468,7 @@
 
       border-radius: 99px;
 
-      font-size: 11px;
+      font-size: 10.5px;
 
       font-weight: 700;
 
@@ -1706,8 +1578,6 @@
 
 
 
-    /* KAPSUL FILTER STATUS */
-
     .status-chips {
 
       display: flex;
@@ -1774,12 +1644,6 @@
 
 
 
-    /* =====================================================================
-
-       KARTU PESANAN, REKAP JOB & AKUN MEMBER
-
-       ===================================================================== */
-
     .order-row {
 
       border: 1.5px solid var(--hairline);
@@ -1800,10 +1664,6 @@
 
       justify-content: space-between;
 
-      min-width: 0;
-
-      max-width: 100%;
-
       transition: transform 0.1s, box-shadow 0.15s;
 
     }
@@ -1816,61 +1676,11 @@
 
 
 
-    /* KARTU LEBIH BESAR KHUSUS REKAP JOB & AKUN MEMBER */
-
-    .order-row.card-spacious {
-
-      padding: 18px 20px;
-
-      border-radius: 18px;
-
-      font-size: 13.5px;
-
-    }
-
-    .card-spacious .order-top {
-
-      font-size: 15px;
-
-      margin-bottom: 10px;
-
-    }
-
-    .card-spacious .pill {
-
-      font-size: 11.5px;
-
-      padding: 4px 11px;
-
-    }
-
-    .card-spacious .stat-strip {
-
-      padding: 11px 14px;
-
-      font-size: 13px;
-
-      border-radius: 12px;
-
-    }
-
-    .card-spacious .stat-strip-val {
-
-      font-size: 14.5px;
-
-      margin-top: 2px;
-
-    }
-
-
-
-    /* BELUM DIVERIFIKASI / MASIH ADA SALDO / BELUM VERIF JOB = KUNING MENCOLOK */
-
     .order-row.order-unverified {
 
       background: linear-gradient(145deg, #FEF9C3 0%, #FEF08A 100%) !important;
 
-      border: 2px solid #EAB308 !important;
+      border: 1.5px solid #EAB308 !important;
 
     }
 
@@ -1886,8 +1696,6 @@
 
 
 
-    /* SUDAH DIVERIFIKASI / PERNAH CAIR & SALDO 0 / JOB 100% VERIF = BINGKAI HIJAU */
-
     .order-row.order-verified {
 
       background: #FFFFFF !important;
@@ -1897,20 +1705,6 @@
     }
 
 
-
-    /* NETRAL / BELUM PERNAH PUNYA SALDO SAMA SEKALI */
-
-    .order-row.order-neutral {
-
-      background: #F8FAFC !important;
-
-      border: 1.5px solid rgba(44, 64, 61, 0.14) !important;
-
-    }
-
-
-
-    /* DATA GANDA = MERAH TEGAS */
 
     .order-row.order-duplicate {
 
@@ -1972,11 +1766,9 @@
 
     }
 
-    .pill-ok { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .pill-ok { background: rgba(22, 163, 74, 0.15); color: #15803d; }
 
-    .pill-wait { background: rgba(180, 83, 9, 0.18); color: #92400E; }
-
-    .pill-neutral { background: #E2E8F0; color: #475569; }
+    .pill-wait { background: rgba(180, 83, 9, 0.16); color: #92400E; }
 
     .pill-job { background: rgba(44, 64, 61, 0.12); color: var(--slate-deep); }
 
@@ -2040,29 +1832,27 @@
 
       flex-wrap: wrap;
 
-      gap: 6px;
+      gap: 5px;
 
-      margin-top: 10px;
+      margin-top: 8px;
 
-      padding-top: 10px;
+      padding-top: 8px;
 
-      border-top: 1px solid rgba(44, 64, 61, 0.12);
+      border-top: 1px solid var(--hairline);
 
     }
 
     .job-chip {
 
-      background: rgba(255, 255, 255, 0.85);
-
-      border: 1px solid rgba(44, 64, 61, 0.12);
+      background: #EEF3F2;
 
       color: var(--slate-deep);
 
-      padding: 4px 10px;
+      padding: 3px 9px;
 
       border-radius: 99px;
 
-      font-size: 11.5px;
+      font-size: 11px;
 
       font-weight: 600;
 
@@ -2088,6 +1878,40 @@
 
 
 
+    /* LIST MASTER DATA (PRODUK & ALAMAT) DI ADMIN */
+
+    .master-item-row {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 9px 12px;
+
+      background: #F7FAFA;
+
+      border: 1px solid var(--hairline);
+
+      border-radius: 11px;
+
+      font-size: 12.5px;
+
+    }
+
+    .master-item-row:hover {
+
+      background: #FFFFFF;
+
+      border-color: var(--gold-main);
+
+    }
+
+
+
     /* MODALS KUSTOM */
 
     .picker-overlay {
@@ -2096,7 +1920,7 @@
 
       inset: 0;
 
-      background: rgba(28, 42, 40, 0.55);
+      background: rgba(28, 42, 40, 0.52);
 
       backdrop-filter: blur(4px);
 
@@ -2148,19 +1972,19 @@
 
 
 
-    /* FLOATING LIGHTBOX POP-UP SCREENSHOT */
+    /* MODAL LIGHTBOX SCREENSHOT MELAYANG */
 
-    .ss-modal-box {
+    .ss-lightbox-modal {
 
-      background: #FFFFFF;
+      background: #162220;
 
       width: calc(100% - 24px);
 
       max-width: 580px;
 
-      max-height: 88vh;
+      max-height: 90vh;
 
-      border-radius: 20px;
+      border-radius: 18px;
 
       display: flex;
 
@@ -2168,7 +1992,9 @@
 
       overflow: hidden;
 
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+
+      border: 1px solid rgba(255, 255, 255, 0.16);
 
       margin: auto;
 
@@ -2176,13 +2002,31 @@
 
     }
 
-    .ss-viewport {
+    .ss-lightbox-header {
+
+      padding: 12px 15px;
+
+      background: linear-gradient(135deg, var(--slate-mid) 0%, var(--slate-deep) 100%);
+
+      color: #FFFFFF;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+    .ss-lightbox-body {
 
       flex: 1;
 
-      background: #16211F;
-
       overflow: auto;
+
+      background: #0F1716;
 
       display: flex;
 
@@ -2190,21 +2034,21 @@
 
       justify-content: center;
 
-      min-height: 280px;
+      min-height: 300px;
 
-      max-height: 62vh;
-
-      padding: 10px;
+      max-height: 68vh;
 
       position: relative;
 
+      padding: 10px;
+
     }
 
-    .ss-viewport img {
+    .ss-lightbox-img {
 
       max-width: 100%;
 
-      max-height: 58vh;
+      max-height: 64vh;
 
       border-radius: 8px;
 
@@ -2216,39 +2060,23 @@
 
     }
 
-    .ss-viewport img.zoomed {
+    .ss-lightbox-img.zoomed {
 
       max-width: none;
 
       max-height: none;
 
-      width: 175%;
+      width: 165%;
 
       cursor: zoom-out;
 
     }
 
-    .ss-viewport iframe {
-
-      width: 100%;
-
-      height: 56vh;
-
-      border: none;
-
-      border-radius: 8px;
-
-      background: #FFFFFF;
-
-    }
-
-    .ss-footer-bar {
+    .ss-lightbox-footer {
 
       padding: 10px 14px;
 
-      background: #F4F8F7;
-
-      border-top: 1px solid var(--hairline);
+      background: #1C2B29;
 
       display: flex;
 
@@ -2394,11 +2222,9 @@
 
       align-items: center;
 
-      gap: 8px;
-
     }
 
-    .picker-header h3 { margin: 0; font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .picker-header h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
 
     .picker-close {
 
@@ -2417,8 +2243,6 @@
       font-weight: 600;
 
       cursor: pointer;
-
-      flex-shrink: 0;
 
     }
 
@@ -2514,37 +2338,13 @@
 
 
 
-    .row-2 {
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-      display: grid;
-
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      gap: 10px;
-
-      width: 100%;
-
-      max-width: 100%;
-
-    }
-
-    .row-3 {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-
-      gap: 8px;
-
-      width: 100%;
-
-      max-width: 100%;
-
-    }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
 
 
-    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hairline); padding-bottom: 9px; margin-bottom: 12px; gap: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hairline); padding-bottom: 9px; margin-bottom: 12px; }
 
     .card-title { font-weight: 700; color: var(--slate-deep); font-size: 14px; }
 
@@ -2658,45 +2458,51 @@
 
 
 
-<!-- MODAL FLOATING LIGHTBOX SCREENSHOT (TANPA PINDAH TAB) -->
+<!-- MODAL LIGHTBOX SCREENSHOT MELAYANG (TANPA PINDAH TAB) -->
 
 <div id="ssLightboxOverlay" class="picker-overlay" style="z-index:2100; align-items:center;">
 
-  <div class="ss-modal-box">
+  <div class="ss-lightbox-modal">
 
-    <div class="picker-header">
+    <div class="ss-lightbox-header">
 
-      <h3 id="ssModalTitle">Pratinjau Screenshot Pesanan</h3>
+      <div style="min-width:0; flex:1;">
 
-      <button type="button" class="picker-close" id="ssModalCloseBtn">Tutup ✕</button>
+        <div id="ssLightboxTitle" style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bukti Screenshot Pesanan</div>
+
+        <div id="ssLightboxSub" style="font-size:11px; color:rgba(255,255,255,0.75); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ketuk gambar untuk memperbesar (Zoom)</div>
+
+      </div>
+
+      <button type="button" class="picker-close" id="ssLightboxCloseBtn">Tutup ✕</button>
 
     </div>
 
-    <div class="ss-viewport" id="ssViewportArea">
+    <div class="ss-lightbox-body" id="ssLightboxBody">
 
-      <div id="ssLoadingIndicator" style="color:#E2ECEA; font-size:13px; font-weight:600; text-align:center; padding:20px;">
+      <div id="ssLightboxLoader" style="color:#E2ECEA; font-size:13px; font-weight:600; text-align:center; padding:20px;">
 
         Memuat pratinjau screenshot...
 
       </div>
 
-      <img id="ssPreviewImage" src="" alt="Screenshot Pesanan" style="display:none;">
+      <img id="ssLightboxImg" class="ss-lightbox-img" src="" alt="Screenshot Pesanan" style="display:none;">
 
-      <iframe id="ssPreviewIframe" src="" style="display:none;" allow="autoplay"></iframe>
+      <iframe id="ssLightboxFrame" src="" style="display:none; width:100%; height:62vh; border:none; border-radius:8px; background:#fff;"></iframe>
 
     </div>
 
-    <div class="ss-footer-bar">
+    <div class="ss-lightbox-footer">
 
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <div style="display:flex; gap:6px;">
 
-        <button type="button" class="btn-pill-view" id="ssToggleZoomBtn">Perbesar / Zoom</button>
+        <button type="button" class="btn-slate" id="ssLightboxZoomBtn">Perbesar / Zoom</button>
 
-        <button type="button" class="btn-pill-view" id="ssSwitchModeBtn">Mode Alternatif</button>
+        <button type="button" class="btn-slate" id="ssLightboxFallbackBtn">Mode Alternatif</button>
 
       </div>
 
-      <a id="ssExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-small" style="text-decoration:none;">Buka di Drive ↗</a>
+      <a id="ssLightboxExtLink" href="#" target="_blank" style="color:#FDE68A; font-size:11.5px; font-weight:700; text-decoration:none;">Buka di Google Drive ↗</a>
 
     </div>
 
@@ -3288,7 +3094,7 @@
 
           <div style="display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap;">
 
-            <textarea id="inputPengumumanAdmin" rows="2" style="flex:1; min-width:240px;" placeholder="Tulis pengumuman penting untuk semua member..."></textarea>
+            <textarea id="inputPengumumanAdmin" rows="2" style="flex:1; min-width:260px;" placeholder="Tulis pengumuman penting untuk semua member..."></textarea>
 
             <div style="display:flex; flex-direction:column; gap:6px;">
 
@@ -3872,17 +3678,35 @@ RAM/ROM: 8/128GB"></textarea>
 
         <div id="tab-admin-masterdata" class="tab-content" style="display:none;">
 
+          <div class="capsule-panel" style="border-left: 4px solid var(--gold-main);">
+
+            <div class="section-title" style="margin-bottom:4px;">
+
+              <span>Kelola Master Produk & Alamat Pesanan</span>
+
+              <span style="font-size:11px; color:var(--text-muted);">Terhubung langsung ke tab Master_Data</span>
+
+            </div>
+
+            <p style="font-size:12.5px; color:var(--text-muted); margin:0; line-height:1.5;">
+
+              Daftar di bawah ini otomatis muncul sebagai pilihan cepat saat member mengisi formulir <b>Input Barang CO</b>. Perubahan langsung tersimpan ke Google Sheets.
+
+            </p>
+
+          </div>
+
+
+
           <div class="input-cards-grid">
 
-            <!-- KOLOM A: MASTER NAMA PRODUK -->
+            <!-- KOLOM 1: MASTER NAMA PRODUK -->
 
-            <div class="card" style="border-left: 4px solid var(--slate-mid);">
+            <div class="card">
 
               <div class="section-title">
 
-                <span>Master Nama Produk (<span id="countMasterProduk">0</span>)</span>
-
-                <span style="font-size:11px; color:var(--text-muted);">Tab Master_Data • Kolom A</span>
+                <span>Daftar Nama Produk (<span id="countMasterProduk">0</span>)</span>
 
               </div>
 
@@ -3890,31 +3714,29 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <input type="text" id="inputNewMasterProduk" placeholder="Tambah nama produk baru...">
 
-                <button type="button" class="btn-small" id="btnAddMasterProduk">+ Tambah</button>
+                <button type="button" class="btn-small" id="btnAddMasterProduk" style="padding:9px 16px;">+ Tambah</button>
 
               </div>
 
               <div class="form-group">
 
-                <input type="text" id="searchMasterProduk" placeholder="Cari nama produk di master...">
+                <input type="text" id="searchMasterProduk" placeholder="Cari nama produk di daftar...">
 
               </div>
 
-              <div id="listMasterProdukAdmin" style="display:flex; flex-direction:column; gap:8px; max-height:480px; overflow-y:auto;"></div>
+              <div id="listMasterProdukAdmin" style="display:flex; flex-direction:column; gap:7px; max-height:460px; overflow-y:auto;"></div>
 
             </div>
 
 
 
-            <!-- KOLOM B: MASTER ALAMAT PESANAN -->
+            <!-- KOLOM 2: MASTER ALAMAT PESANAN -->
 
-            <div class="card" style="border-left: 4px solid var(--gold-main);">
+            <div class="card">
 
               <div class="section-title">
 
-                <span>Master Alamat Pesanan (<span id="countMasterAlamat">0</span>)</span>
-
-                <span style="font-size:11px; color:var(--text-muted);">Tab Master_Data • Kolom B</span>
+                <span>Daftar Alamat Pesanan (<span id="countMasterAlamat">0</span>)</span>
 
               </div>
 
@@ -3922,17 +3744,17 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <input type="text" id="inputNewMasterAlamat" placeholder="Tambah alamat pesanan baru...">
 
-                <button type="button" class="btn-small" id="btnAddMasterAlamat">+ Tambah</button>
+                <button type="button" class="btn-small" id="btnAddMasterAlamat" style="padding:9px 16px;">+ Tambah</button>
 
               </div>
 
               <div class="form-group">
 
-                <input type="text" id="searchMasterAlamat" placeholder="Cari alamat di master...">
+                <input type="text" id="searchMasterAlamat" placeholder="Cari alamat pesanan di daftar...">
 
               </div>
 
-              <div id="listMasterAlamatAdmin" style="display:flex; flex-direction:column; gap:8px; max-height:480px; overflow-y:auto;"></div>
+              <div id="listMasterAlamatAdmin" style="display:flex; flex-direction:column; gap:7px; max-height:460px; overflow-y:auto;"></div>
 
             </div>
 
@@ -4052,21 +3874,9 @@ RAM/ROM: 8/128GB"></textarea>
 
           <div class="card">
 
-            <div class="section-title">
+            <div class="section-title">Rekapitulasi Pesanan per Nomor Job</div>
 
-              <span>Rekapitulasi Pesanan per Nomor Job</span>
-
-              <div style="display:flex; gap:10px; align-items:center; font-size:11px; font-weight:600;">
-
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:12px; height:12px; border-radius:3px; background:#FEF08A; border:1px solid #EAB308; display:inline-block;"></span> Belum Semua Verif</span>
-
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:12px; height:12px; border-radius:3px; background:#FFFFFF; border:2px solid #16A34A; display:inline-block;"></span> Semua Verif</span>
-
-              </div>
-
-            </div>
-
-            <div class="row-2" style="margin-bottom:14px;">
+            <div class="row-2" style="margin-bottom:12px;">
 
               <input type="text" id="adminCariJob" placeholder="Cari nomor job, produk, atau nama member...">
 
@@ -4080,7 +3890,7 @@ RAM/ROM: 8/128GB"></textarea>
 
             </div>
 
-            <div id="listAdminJobs" class="cards-grid-spacious"></div>
+            <div id="listAdminJobs" class="cards-grid-pc"></div>
 
           </div>
 
@@ -4220,21 +4030,7 @@ RAM/ROM: 8/128GB"></textarea>
 
           <div class="card">
 
-            <div class="section-title">
-
-              <span>Daftar Akun & Saldo Semua Member</span>
-
-              <div style="display:flex; gap:10px; align-items:center; font-size:11px; font-weight:600; flex-wrap:wrap;">
-
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:12px; height:12px; border-radius:3px; background:#FEF08A; border:1px solid #EAB308; display:inline-block;"></span> Ada Saldo</span>
-
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:12px; height:12px; border-radius:3px; background:#FFFFFF; border:2px solid #16A34A; display:inline-block;"></span> Sudah Cair (Rp0)</span>
-
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:12px; height:12px; border-radius:3px; background:#F8FAFC; border:1px solid #CBD5E1; display:inline-block;"></span> Belum Ada Saldo</span>
-
-              </div>
-
-            </div>
+            <div class="section-title">Daftar Akun & Saldo Semua Member</div>
 
             <div class="row-2" style="margin-bottom:10px;">
 
@@ -4254,9 +4050,9 @@ RAM/ROM: 8/128GB"></textarea>
 
             </div>
 
-            <div id="adminMemberSummaryLine" style="font-size:12px; color:var(--text-muted); margin-bottom:14px;"></div>
+            <div id="adminMemberSummaryLine" style="font-size:12px; color:var(--text-muted); margin-bottom:12px;"></div>
 
-            <div id="listAdminMembers" class="cards-grid-spacious"></div>
+            <div id="listAdminMembers" class="cards-grid-pc"></div>
 
           </div>
 
@@ -4288,7 +4084,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-<!-- TEMPLATE KARTU INPUT BARANG (SCREENSHOT DI POSISI PALING ATAS) -->
+<!-- TEMPLATE KARTU INPUT BARANG -->
 
 <template id="card-template">
 
@@ -4303,48 +4099,6 @@ RAM/ROM: 8/128GB"></textarea>
         <button type="button" class="btn-duplikat">Duplikat</button>
 
         <button type="button" class="btn-hapus">Hapus</button>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- 1. UPLOAD SCREENSHOT PALING ATAS -->
-
-    <div class="form-group ss-top-highlight">
-
-      <label style="color:var(--slate-deep);">1. Upload Screenshot Pesanan Dulu <span class="req">*</span></label>
-
-      <input type="file" class="ssFile" accept="image/*" style="display:none;">
-
-      <button type="button" class="ss-upload-box ssUploadBtn">
-
-        <span class="ssUploadText" style="font-size:12.5px; font-weight:600; color:var(--slate-deep); display:inline-flex; align-items:center; gap:7px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-
-          Pilih / Ambil Foto Screenshot
-
-        </span>
-
-        <span class="pill pill-job ssUploadBadge">Wajib</span>
-
-      </button>
-
-      <div class="ss-preview-wrap ssPreviewWrap">
-
-        <img class="ss-thumb ssThumb" src="" alt="Preview" title="Ketuk untuk perbesar">
-
-        <div style="flex:1; min-width:0;">
-
-          <div class="ssFileNameText" style="font-size:12px; font-weight:700; color:#15803d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
-
-          <div style="font-size:10.5px; color:#166534;">Foto terkunci aman • Ketuk gambar untuk zoom</div>
-
-        </div>
-
-        <button type="button" class="btn-small ssGantiBtn">Ganti</button>
 
       </div>
 
@@ -4530,7 +4284,7 @@ RAM/ROM: 8/128GB"></textarea>
 
     <div class="row-2">
 
-      <div class="form-group" style="margin-bottom:0;">
+      <div class="form-group">
 
         <label>Tanggal Order <span class="req">*</span></label>
 
@@ -4546,7 +4300,7 @@ RAM/ROM: 8/128GB"></textarea>
 
       </div>
 
-      <div class="form-group" style="margin-bottom:0;">
+      <div class="form-group">
 
         <label>Tanggal Diterima</label>
 
@@ -4559,6 +4313,46 @@ RAM/ROM: 8/128GB"></textarea>
           <span class="picker-arrow"><svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
 
         </button>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="form-group" style="margin-bottom:0;">
+
+      <label>Screenshot Pesanan <span class="req">*</span></label>
+
+      <input type="file" class="ssFile" accept="image/*" style="display:none;">
+
+      <button type="button" class="ss-upload-box ssUploadBtn">
+
+        <span class="ssUploadText" style="font-size:12.5px; font-weight:600; color:var(--slate-deep); display:inline-flex; align-items:center; gap:7px;">
+
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+
+          Pilih / Ambil Foto Screenshot
+
+        </span>
+
+        <span class="pill pill-job ssUploadBadge">Wajib</span>
+
+      </button>
+
+      <div class="ss-preview-wrap ssPreviewWrap">
+
+        <img class="ss-thumb ssThumb" src="" alt="Preview">
+
+        <div style="flex:1; min-width:0;">
+
+          <div class="ssFileNameText" style="font-size:12px; font-weight:700; color:#15803d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+
+          <div style="font-size:10.5px; color:#166534;">Foto terkunci aman di memori</div>
+
+        </div>
+
+        <button type="button" class="btn-small ssGantiBtn">Ganti</button>
 
       </div>
 
@@ -4670,37 +4464,29 @@ RAM/ROM: 8/128GB"></textarea>
 
   // =========================================================================
 
-  // FLOATING LIGHTBOX POP-UP UNTUK SCREENSHOT (TANPA PINDAH TAB)
+  // MODAL LIGHTBOX SCREENSHOT MELAYANG (TANPA PINDAH TAB)
 
   // =========================================================================
 
-  const ssOverlay = document.getElementById('ssLightboxOverlay');
+  let currentSsDriveId = '';
 
-  const ssImgEl = document.getElementById('ssPreviewImage');
-
-  const ssIframeEl = document.getElementById('ssPreviewIframe');
-
-  const ssLoadingEl = document.getElementById('ssLoadingIndicator');
-
-  const ssTitleEl = document.getElementById('ssModalTitle');
-
-  const ssExtLinkEl = document.getElementById('ssExternalLink');
-
-  let currentSsState = { fileId: '', url: '', mode: 'IMG', isLocalDataUrl: false };
+  let currentSsRawUrl = '';
 
 
 
-  function extractDriveFileId(url) {
+  function extractGoogleDriveFileId(url) {
 
     if (!url) return '';
 
-    const m1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const s = String(url).trim();
 
-    if (m1 && m1[1]) return m1[1];
+    const m1 = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
 
-    const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (m1) return m1[1];
 
-    if (m2 && m2[1]) return m2[1];
+    const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+
+    if (m2) return m2[1];
 
     return '';
 
@@ -4708,177 +4494,183 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  function tutupScreenshotPopup() {
+  window.bukaModalScreenshot = function(ssUrl, namaMember, noPesanan) {
 
-    ssOverlay.style.display = 'none';
+    if (!ssUrl) return;
 
-    ssImgEl.src = '';
+    currentSsRawUrl = ssUrl;
 
-    ssIframeEl.src = '';
+    currentSsDriveId = extractGoogleDriveFileId(ssUrl);
 
-    ssImgEl.classList.remove('zoomed');
+
+
+    const overlay = document.getElementById('ssLightboxOverlay');
+
+    const titleEl = document.getElementById('ssLightboxTitle');
+
+    const subEl = document.getElementById('ssLightboxSub');
+
+    const imgEl = document.getElementById('ssLightboxImg');
+
+    const frameEl = document.getElementById('ssLightboxFrame');
+
+    const loaderEl = document.getElementById('ssLightboxLoader');
+
+    const extLink = document.getElementById('ssLightboxExtLink');
+
+
+
+    titleEl.innerText = 'Screenshot • ' + (namaMember || 'Pesanan');
+
+    subEl.innerText = noPesanan ? ('ID Pesanan: ' + noPesanan) : 'Pratinjau gambar langsung di dalam portal';
+
+    extLink.href = ssUrl;
+
+
+
+    imgEl.classList.remove('zoomed');
+
+    imgEl.style.display = 'none';
+
+    frameEl.style.display = 'none';
+
+    frameEl.src = '';
+
+    loaderEl.style.display = 'block';
+
+    loaderEl.innerText = 'Memuat pratinjau screenshot...';
+
+
+
+    overlay.style.display = 'flex';
+
+
+
+    if (currentSsDriveId) {
+
+      const thumbUrl = 'https://drive.google.com/thumbnail?id=' + currentSsDriveId + '&sz=w1600';
+
+      imgEl.onload = function() {
+
+        loaderEl.style.display = 'none';
+
+        imgEl.style.display = 'block';
+
+      };
+
+      imgEl.onerror = function() {
+
+        // Fallback otomatis ke Google Drive Preview iframe jika thumbnail diblokir browser
+
+        loaderEl.style.display = 'none';
+
+        imgEl.style.display = 'none';
+
+        frameEl.src = 'https://drive.google.com/file/d/' + currentSsDriveId + '/preview';
+
+        frameEl.style.display = 'block';
+
+      };
+
+      imgEl.src = thumbUrl;
+
+    } else {
+
+      imgEl.onload = function() {
+
+        loaderEl.style.display = 'none';
+
+        imgEl.style.display = 'block';
+
+      };
+
+      imgEl.onerror = function() {
+
+        loaderEl.innerText = 'Gambar tidak dapat dimuat langsung. Gunakan tombol "Buka di Google Drive" di bawah.';
+
+      };
+
+      imgEl.src = ssUrl;
+
+    }
+
+  };
+
+
+
+  function tutupModalScreenshot() {
+
+    const overlay = document.getElementById('ssLightboxOverlay');
+
+    const imgEl = document.getElementById('ssLightboxImg');
+
+    const frameEl = document.getElementById('ssLightboxFrame');
+
+    overlay.style.display = 'none';
+
+    imgEl.src = '';
+
+    frameEl.src = '';
 
   }
 
 
 
-  document.getElementById('ssModalCloseBtn').addEventListener('click', tutupScreenshotPopup);
+  document.getElementById('ssLightboxCloseBtn').addEventListener('click', tutupModalScreenshot);
 
-  ssOverlay.addEventListener('click', (e) => { if (e.target === ssOverlay) tutupScreenshotPopup(); });
+  document.getElementById('ssLightboxOverlay').addEventListener('click', (e) => {
 
-
-
-  function tampilkanModeScreenshot(mode) {
-
-    currentSsState.mode = mode;
-
-    ssImgEl.classList.remove('zoomed');
-
-    if (currentSsState.isLocalDataUrl) {
-
-      ssIframeEl.style.display = 'none';
-
-      ssLoadingEl.style.display = 'none';
-
-      ssImgEl.style.display = 'block';
-
-      ssImgEl.src = currentSsState.url;
-
-      return;
-
-    }
-
-    if (mode === 'IMG' && currentSsState.fileId) {
-
-      ssIframeEl.style.display = 'none';
-
-      ssIframeEl.src = '';
-
-      ssImgEl.style.display = 'none';
-
-      ssLoadingEl.style.display = 'block';
-
-      ssLoadingEl.innerText = 'Memuat pratinjau gambar...';
-
-      ssImgEl.src = 'https://drive.google.com/thumbnail?id=' + currentSsState.fileId + '&sz=w1200';
-
-    } else if (currentSsState.fileId) {
-
-      ssImgEl.style.display = 'none';
-
-      ssLoadingEl.style.display = 'none';
-
-      ssIframeEl.style.display = 'block';
-
-      ssIframeEl.src = 'https://drive.google.com/file/d/' + currentSsState.fileId + '/preview';
-
-    } else {
-
-      ssImgEl.style.display = 'none';
-
-      ssLoadingEl.style.display = 'none';
-
-      ssIframeEl.style.display = 'block';
-
-      ssIframeEl.src = currentSsState.url;
-
-    }
-
-  }
-
-
-
-  ssImgEl.onload = function() {
-
-    ssLoadingEl.style.display = 'none';
-
-    ssImgEl.style.display = 'block';
-
-  };
-
-  ssImgEl.onerror = function() {
-
-    if (!currentSsState.isLocalDataUrl && currentSsState.mode === 'IMG' && currentSsState.fileId) {
-
-      tampilkanModeScreenshot('IFRAME');
-
-    } else {
-
-      ssLoadingEl.style.display = 'block';
-
-      ssLoadingEl.innerText = 'Gagal memuat langsung. Gunakan tombol "Buka di Drive ↗" di bawah.';
-
-    }
-
-  };
-
-
-
-  ssImgEl.addEventListener('click', () => {
-
-    ssImgEl.classList.toggle('zoomed');
+    if (e.target === document.getElementById('ssLightboxOverlay')) tutupModalScreenshot();
 
   });
 
-  document.getElementById('ssToggleZoomBtn').addEventListener('click', () => {
+  document.getElementById('ssLightboxImg').addEventListener('click', function() {
 
-    if (ssImgEl.style.display === 'block') {
+    this.classList.toggle('zoomed');
 
-      ssImgEl.classList.toggle('zoomed');
+  });
+
+  document.getElementById('ssLightboxZoomBtn').addEventListener('click', () => {
+
+    const imgEl = document.getElementById('ssLightboxImg');
+
+    if (imgEl.style.display === 'block') imgEl.classList.toggle('zoomed');
+
+  });
+
+  document.getElementById('ssLightboxFallbackBtn').addEventListener('click', () => {
+
+    if (!currentSsDriveId) return;
+
+    const imgEl = document.getElementById('ssLightboxImg');
+
+    const frameEl = document.getElementById('ssLightboxFrame');
+
+    const loaderEl = document.getElementById('ssLightboxLoader');
+
+    loaderEl.style.display = 'none';
+
+    if (frameEl.style.display === 'block') {
+
+      frameEl.style.display = 'none';
+
+      imgEl.style.display = 'block';
 
     } else {
 
-      tampilkanModeScreenshot('IMG');
+      imgEl.style.display = 'none';
+
+      frameEl.src = 'https://drive.google.com/file/d/' + currentSsDriveId + '/preview';
+
+      frameEl.style.display = 'block';
 
     }
 
   });
 
-  document.getElementById('ssSwitchModeBtn').addEventListener('click', () => {
-
-    if (currentSsState.isLocalDataUrl) return;
-
-    tampilkanModeScreenshot(currentSsState.mode === 'IMG' ? 'IFRAME' : 'IMG');
-
-  });
 
 
-
-  window.bukaScreenshotPopup = function(encodedUrl, encodedLabel) {
-
-    const url = decodeURIComponent(encodedUrl || '');
-
-    const label = decodeURIComponent(encodedLabel || 'Pratinjau Screenshot');
-
-    if (!url) return;
-
-    const isDataUrl = url.startsWith('data:image/');
-
-    const fileId = isDataUrl ? '' : extractDriveFileId(url);
-
-    currentSsState = { fileId: fileId, url: url, mode: 'IMG', isLocalDataUrl: isDataUrl };
-
-    ssTitleEl.innerText = label;
-
-    ssExtLinkEl.style.display = isDataUrl ? 'none' : 'inline-block';
-
-    document.getElementById('ssSwitchModeBtn').style.display = isDataUrl ? 'none' : 'inline-block';
-
-    ssExtLinkEl.href = url;
-
-    ssOverlay.style.display = 'flex';
-
-    tampilkanModeScreenshot(isDataUrl || fileId ? 'IMG' : 'IFRAME');
-
-  };
-
-
-
-  // =========================================================================
-
-  // MODAL DIALOG NOTIFIKASI & KONFIRMASI KUSTOM
-
-  // =========================================================================
+  // MODAL DIALOG KUSTOM
 
   function showAppAlert(pesan, judul, tipe) {
 
@@ -5516,7 +5308,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  async function bukaPickerUniversal(card, type) {
+  function bukaPickerUniversal(card, type) {
 
     activePickerState = { type, card };
 
@@ -5538,16 +5330,6 @@ RAM/ROM: 8/128GB"></textarea>
 
       pickerSearchEl.placeholder = 'Ketik nama produk...';
 
-      if (!masterData.produk || masterData.produk.length === 0) {
-
-        pickerListEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Memuat daftar produk...</div>';
-
-        pickerOverlay.style.display = 'flex';
-
-        await muatMasterData();
-
-      }
-
     } else if (type === 'ALAMAT') {
 
       pickerTitleEl.innerText = 'Pilih Alamat Pesanan';
@@ -5555,16 +5337,6 @@ RAM/ROM: 8/128GB"></textarea>
       pickerSearchWrap.style.display = 'block';
 
       pickerSearchEl.placeholder = 'Ketik alamat pesanan...';
-
-      if (!masterData.alamat || masterData.alamat.length === 0) {
-
-        pickerListEl.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Memuat daftar alamat...</div>';
-
-        pickerOverlay.style.display = 'flex';
-
-        await muatMasterData();
-
-      }
 
     } else if (type === 'APK') {
 
@@ -5716,7 +5488,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    const daftar = type === 'PRODUK' ? (masterData.produk || []) : (masterData.alamat || []);
+    const daftar = type === 'PRODUK' ? masterData.produk : masterData.alamat;
 
     const currentVal = card.querySelector(type === 'PRODUK' ? '.produkVal' : '.alamatVal').value;
 
@@ -5908,7 +5680,7 @@ RAM/ROM: 8/128GB"></textarea>
 
       else if (tabId === 'tab-admin-masterjob') renderMasterJobsAdmin();
 
-      else if (tabId === 'tab-admin-masterdata') renderAdminMasterData();
+      else if (tabId === 'tab-admin-masterdata') renderMasterDataAdmin();
 
       else if (tabId === 'tab-admin-events') renderAdminEvents();
 
@@ -5923,12 +5695,6 @@ RAM/ROM: 8/128GB"></textarea>
     } else if (currentUser) {
 
       if (tabId === 'tab-pantauan') renderMemberPantauan();
-
-      if (tabId === 'tab-input' && (!masterData.produk || masterData.produk.length === 0)) {
-
-        muatMasterData();
-
-      }
 
     }
 
@@ -5968,7 +5734,7 @@ RAM/ROM: 8/128GB"></textarea>
 
     cachedData = res;
 
-    if (res.masterData && ((res.masterData.produk && res.masterData.produk.length > 0) || (res.masterData.alamat && res.masterData.alamat.length > 0))) {
+    if (res.masterData && (res.masterData.produk || res.masterData.alamat)) {
 
       masterData = {
 
@@ -6010,7 +5776,7 @@ RAM/ROM: 8/128GB"></textarea>
 
         else if (activeTabId === 'tab-admin-masterjob') renderMasterJobsAdmin();
 
-        else if (activeTabId === 'tab-admin-masterdata') renderAdminMasterData();
+        else if (activeTabId === 'tab-admin-masterdata') renderMasterDataAdmin();
 
         else if (activeTabId === 'tab-admin-events') renderAdminEvents();
 
@@ -6242,11 +6008,11 @@ RAM/ROM: 8/128GB"></textarea>
 
   // =========================================================================
 
-  // KELOLA MASTER DATA (PRODUK & ALAMAT) DI PORTAL ADMIN
+  // KELOLA MASTER_DATA (NAMA PRODUK & ALAMAT) DI ADMIN
 
   // =========================================================================
 
-  function renderAdminMasterData() {
+  function renderMasterDataAdmin() {
 
     const prodList = (cachedData.masterData && cachedData.masterData.produk) ? cachedData.masterData.produk : [];
 
@@ -6266,17 +6032,21 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
+    const prodEl = document.getElementById('listMasterProdukAdmin');
+
+    const addrEl = document.getElementById('listMasterAlamatAdmin');
+
+
+
     const filteredProd = prodList.filter(p => !qProd || p.toLowerCase().includes(qProd));
 
     const filteredAddr = addrList.filter(a => !qAddr || a.toLowerCase().includes(qAddr));
 
 
 
-    const prodEl = document.getElementById('listMasterProdukAdmin');
-
     if (filteredProd.length === 0) {
 
-      prodEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:16px; font-size:12.5px;">Belum ada data produk yang cocok.</div>';
+      prodEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:18px; font-size:12.5px;">Belum ada data produk yang cocok.</div>';
 
     } else {
 
@@ -6286,15 +6056,15 @@ RAM/ROM: 8/128GB"></textarea>
 
         return `
 
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#F7FAFA; border:1px solid var(--hairline); border-radius:11px; padding:9px 12px;">
+          <div class="master-item-row">
 
-            <span style="font-size:12.5px; font-weight:600; color:var(--text-main); flex:1; min-width:0; word-break:break-word;">${item}</span>
+            <span style="flex:1; font-weight:600; color:var(--text-main); word-break:break-word;">${item}</span>
 
             <div style="display:flex; gap:5px; flex-shrink:0;">
 
-              <button type="button" class="btn-pill-view" onclick="editMasterDataAdmin('PRODUK', '${enc}')">Edit</button>
+              <button type="button" class="btn-pill-view" onclick="editMasterDataItem('PRODUK', '${enc}')">Edit</button>
 
-              <button type="button" class="btn-hapus" onclick="hapusMasterDataAdmin('PRODUK', '${enc}')">Hapus</button>
+              <button type="button" class="btn-hapus" onclick="hapusMasterDataItem('PRODUK', '${enc}')">Hapus</button>
 
             </div>
 
@@ -6308,11 +6078,9 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    const addrEl = document.getElementById('listMasterAlamatAdmin');
-
     if (filteredAddr.length === 0) {
 
-      addrEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:16px; font-size:12.5px;">Belum ada data alamat yang cocok.</div>';
+      addrEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:18px; font-size:12.5px;">Belum ada data alamat yang cocok.</div>';
 
     } else {
 
@@ -6322,15 +6090,15 @@ RAM/ROM: 8/128GB"></textarea>
 
         return `
 
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#F7FAFA; border:1px solid var(--hairline); border-radius:11px; padding:9px 12px;">
+          <div class="master-item-row">
 
-            <span style="font-size:12.5px; font-weight:600; color:var(--text-main); flex:1; min-width:0; word-break:break-word;">${item}</span>
+            <span style="flex:1; font-weight:600; color:var(--text-main); word-break:break-word;">${item}</span>
 
             <div style="display:flex; gap:5px; flex-shrink:0;">
 
-              <button type="button" class="btn-pill-view" onclick="editMasterDataAdmin('ALAMAT', '${enc}')">Edit</button>
+              <button type="button" class="btn-pill-view" onclick="editMasterDataItem('ALAMAT', '${enc}')">Edit</button>
 
-              <button type="button" class="btn-hapus" onclick="hapusMasterDataAdmin('ALAMAT', '${enc}')">Hapus</button>
+              <button type="button" class="btn-hapus" onclick="hapusMasterDataItem('ALAMAT', '${enc}')">Hapus</button>
 
             </div>
 
@@ -6346,17 +6114,17 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  async function tambahMasterDataAdmin(tipe) {
+  async function tambahMasterDataItem(tipe) {
 
     const inputEl = document.getElementById(tipe === 'PRODUK' ? 'inputNewMasterProduk' : 'inputNewMasterAlamat');
 
     const btnEl = document.getElementById(tipe === 'PRODUK' ? 'btnAddMasterProduk' : 'btnAddMasterAlamat');
 
-    const val = inputEl.value.trim();
+    const nilai = inputEl.value.trim();
 
-    if (!val) {
+    if (!nilai) {
 
-      showAppAlert('Isi terlebih dahulu ' + (tipe === 'PRODUK' ? 'nama produk' : 'alamat pesanan') + ' yang ingin ditambahkan.', 'Data Kosong', 'error');
+      showAppAlert('Silakan ketik ' + (tipe === 'PRODUK' ? 'nama produk' : 'alamat pesanan') + ' terlebih dahulu.', 'Input Kosong', 'error');
 
       return;
 
@@ -6384,9 +6152,9 @@ RAM/ROM: 8/128GB"></textarea>
 
           password: currentUser.password,
 
-          tipe: tipe,
+          tipe,
 
-          nilai: val
+          nilai
 
         })
 
@@ -6404,7 +6172,7 @@ RAM/ROM: 8/128GB"></textarea>
 
       } else {
 
-        showAppAlert(res.pesan, 'Gagal Menambah', 'error');
+        showAppAlert(res.pesan, 'Gagal Menambahkan', 'error');
 
       }
 
@@ -6422,63 +6190,67 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.editMasterDataAdmin = async function(tipe, encodedOld) {
+  document.getElementById('btnAddMasterProduk').addEventListener('click', () => tambahMasterDataItem('PRODUK'));
 
-    const nilaiLama = decodeURIComponent(encodedOld);
+  document.getElementById('btnAddMasterAlamat').addEventListener('click', () => tambahMasterDataItem('ALAMAT'));
 
-    const label = tipe === 'PRODUK' ? 'Nama Produk' : 'Alamat Pesanan';
+  document.getElementById('searchMasterProduk').addEventListener('input', renderMasterDataAdmin);
 
-    const nilaiBaru = prompt('Ubah ' + label + ':', nilaiLama);
-
-    if (!nilaiBaru || nilaiBaru.trim() === '' || nilaiBaru.trim() === nilaiLama) return;
+  document.getElementById('searchMasterAlamat').addEventListener('input', renderMasterDataAdmin);
 
 
 
-    try {
+  window.editMasterDataItem = async function(tipe, encodedVal) {
 
-      const res = await fetch(API_URL, {
+    const nilaiLama = decodeURIComponent(encodedVal);
 
-        method: 'POST',
+    const nilaiBaru = prompt('Ubah ' + (tipe === 'PRODUK' ? 'Nama Produk' : 'Alamat Pesanan') + ':', nilaiLama);
 
-        redirect: 'follow',
+    if (nilaiBaru === null) return;
 
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    const cleanBaru = nilaiBaru.trim();
 
-        body: JSON.stringify({
-
-          action: 'adminUpdateMasterItem',
-
-          username: currentUser.username,
-
-          password: currentUser.password,
-
-          tipe: tipe,
-
-          nilaiLama: nilaiLama,
-
-          nilaiBaru: nilaiBaru.trim()
-
-        })
-
-      }).then(r => r.json());
+    if (!cleanBaru || cleanBaru === nilaiLama) return;
 
 
 
-      if (res.status === 'sukses') {
+    const res = await fetch(API_URL, {
 
-        tampilkanToast(res.pesan, '');
+      method: 'POST',
 
-        muatDataPortal({ silent: true });
+      redirect: 'follow',
 
-      } else {
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
-        showAppAlert(res.pesan, 'Gagal Mengubah', 'error');
+      body: JSON.stringify({
 
-      }
+        action: 'adminUpdateMasterItem',
 
-    } catch (e) {
+        username: currentUser.username,
 
-      showAppAlert('Gagal terhubung ke server.', 'Error Koneksi', 'error');
+        password: currentUser.password,
+
+        tipe,
+
+        nilaiLama,
+
+        nilaiBaru: cleanBaru
+
+      })
+
+    }).then(r => r.json());
+
+
+
+    if (res.status === 'sukses') {
+
+      tampilkanToast(res.pesan, '');
+
+      muatDataPortal({ silent: true });
+
+    } else {
+
+      showAppAlert(res.pesan, 'Gagal Mengubah', 'error');
 
     }
 
@@ -6486,7 +6258,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.hapusMasterDataAdmin = async function(tipe, encodedVal) {
+  window.hapusMasterDataItem = async function(tipe, encodedVal) {
 
     const nilai = decodeURIComponent(encodedVal);
 
@@ -6496,63 +6268,45 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    try {
+    const res = await fetch(API_URL, {
 
-      const res = await fetch(API_URL, {
+      method: 'POST',
 
-        method: 'POST',
+      redirect: 'follow',
 
-        redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
 
-        body: JSON.stringify({
+        action: 'adminDeleteMasterItem',
 
-          action: 'adminDeleteMasterItem',
+        username: currentUser.username,
 
-          username: currentUser.username,
+        password: currentUser.password,
 
-          password: currentUser.password,
+        tipe,
 
-          tipe: tipe,
+        nilai
 
-          nilai: nilai
+      })
 
-        })
-
-      }).then(r => r.json());
+    }).then(r => r.json());
 
 
 
-      if (res.status === 'sukses') {
+    if (res.status === 'sukses') {
 
-        tampilkanToast(res.pesan, '');
+      tampilkanToast(res.pesan, '');
 
-        muatDataPortal({ silent: true });
+      muatDataPortal({ silent: true });
 
-      } else {
+    } else {
 
-        showAppAlert(res.pesan, 'Gagal Menghapus', 'error');
-
-      }
-
-    } catch (e) {
-
-      showAppAlert('Gagal terhubung ke server.', 'Error Koneksi', 'error');
+      showAppAlert(res.pesan, 'Gagal Menghapus', 'error');
 
     }
 
   };
-
-
-
-  document.getElementById('btnAddMasterProduk').addEventListener('click', () => tambahMasterDataAdmin('PRODUK'));
-
-  document.getElementById('btnAddMasterAlamat').addEventListener('click', () => tambahMasterDataAdmin('ALAMAT'));
-
-  document.getElementById('searchMasterProduk').addEventListener('input', renderAdminMasterData);
-
-  document.getElementById('searchMasterAlamat').addEventListener('input', renderAdminMasterData);
 
 
 
@@ -7700,15 +7454,19 @@ RAM/ROM: 8/128GB"></textarea>
 
     autoRefreshTimer = setInterval(() => {
 
-      if (!currentUser) return;
+      if (!currentUser || document.hidden || isSyncingNow) return;
 
-      if (document.hidden) { updateLiveIndicator('paused', 'Jeda • Latar'); return; }
+      if (sedangMengetikAtauBukaForm()) {
 
-      if (sedangMengetikAtauBukaForm()) { updateLiveIndicator('paused', 'Jeda • Form'); return; }
+        updateLiveIndicator('paused', 'Dijeda');
+
+        return;
+
+      }
 
       muatDataPortal({ silent: true });
 
-    }, 30000);
+    }, 10000);
 
   }
 
@@ -7716,15 +7474,9 @@ RAM/ROM: 8/128GB"></textarea>
 
   document.addEventListener('visibilitychange', () => {
 
-    if (!currentUser) return;
+    if (!document.hidden && currentUser && !isSyncingNow && !sedangMengetikAtauBukaForm()) {
 
-    if (document.hidden) updateLiveIndicator('paused', 'Jeda • Latar');
-
-    else {
-
-      updateLiveIndicator('live', 'Sinkronisasi...');
-
-      if (!sedangMengetikAtauBukaForm()) muatDataPortal({ silent: true });
+      muatDataPortal({ silent: true });
 
     }
 
@@ -7732,29 +7484,35 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  function deteksiDanTampilkanNotifPerubahan(res) {
+  function deteksiPerubahanRealtime(newData) {
 
-    const annTeks = (res.pengumuman && res.pengumuman.teks) ? res.pengumuman.teks.trim() : '';
+    const annText = (newData.pengumuman && newData.pengumuman.teks) ? newData.pengumuman.teks : '';
 
-    const annTime = (res.pengumuman && res.pengumuman.updatedAt) ? res.pengumuman.updatedAt : '';
+    const annTime = (newData.pengumuman && newData.pengumuman.updatedAt) ? newData.pengumuman.updatedAt : '';
 
-    const pendingKlaim = (res.klaimList || []).filter(k => k.status === 'PENDING').length;
+    const orders = newData.orders || [];
 
-    const doneKlaim = (res.klaimList || []).filter(k => k.status === 'DONE').length;
+    const klaimList = newData.klaimList || [];
 
-    const saranBaru = (res.saranList || []).filter(s => s.status === 'BARU').length;
+    const saranList = newData.saranList || [];
 
-    const orderCount = (res.orders || []).length;
+    const ring = newData.ringkasan || {};
 
-    const saldoSiap = Number((res.ringkasan && res.ringkasan.saldoSiapKlaim) || 0);
 
-    const verifiedCount = (res.orders || []).filter(o => Number(o.komisi || 0) > 0).length;
+
+    const pendingKlaim = klaimList.filter(k => k.status === 'PENDING').length;
+
+    const doneKlaim = klaimList.filter(k => k.status === 'DONE').length;
+
+    const saranBaru = saranList.filter(s => s.status === 'BARU').length;
+
+    const verifiedCount = orders.filter(o => Number(o.komisi) > 0).length;
 
 
 
     if (!isInitialLoadDone) {
 
-      prevSignature = { annText: annTeks, annTime, pendingKlaim, doneKlaim, saranBaru, orderCount, saldoSiap, verifiedCount };
+      prevSignature = { annText, annTime, pendingKlaim, doneKlaim, saranBaru, orderCount: orders.length, saldoSiap: Number(ring.saldoSiapKlaim || 0), verifiedCount };
 
       isInitialLoadDone = true;
 
@@ -7764,43 +7522,45 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    if (currentUser.role !== 'ADMIN') {
+    if (currentUser.role === 'ADMIN') {
 
-      if (annTeks && (annTeks !== prevSignature.annText || annTime !== prevSignature.annTime)) {
+      if (orders.length > prevSignature.orderCount) {
 
-        tampilkanToast('<b>Pengumuman Baru dari Admin:</b><br>' + annTeks.substring(0, 120) + (annTeks.length > 120 ? '...' : ''), 'warn');
+        const diff = orders.length - prevSignature.orderCount;
 
-      }
-
-      if (verifiedCount > prevSignature.verifiedCount || saldoSiap > prevSignature.saldoSiap) {
-
-        tampilkanToast('<b>Komisi Diperbarui!</b> Saldo siap klaim Anda sekarang <b>' + formatRp(saldoSiap) + '</b>.', '');
+        tampilkanToast(`Pesanan baru masuk (+${diff} data CO).`, 'info');
 
       }
-
-      if (doneKlaim > prevSignature.doneKlaim) {
-
-        tampilkanToast('<b>Pencairan Fee Selesai (DONE)!</b> Klaim DANA Anda telah diproses Admin.', '');
-
-      }
-
-    } else {
 
       if (pendingKlaim > prevSignature.pendingKlaim) {
 
-        tampilkanToast('<b>Ada Pengajuan Klaim Fee Baru!</b> Total antrean pending: <b>' + pendingKlaim + '</b>.', 'warn');
+        tampilkanToast(`Pengajuan klaim DANA baru menunggu pencairan!`, 'warn');
 
       }
 
       if (saranBaru > prevSignature.saranBaru) {
 
-        tampilkanToast('<b>Ada Saran / Masukan Baru dari Member!</b> Cek tab Saran Member.', 'info');
+        tampilkanToast(`Masukan / saran baru diterima dari member!`, 'info');
 
       }
 
-      if (orderCount > prevSignature.orderCount) {
+    } else {
 
-        tampilkanToast('<b>+' + (orderCount - prevSignature.orderCount) + ' Pesanan CO Baru Masuk</b> ke database tim.', 'info');
+      if (annText && (annText !== prevSignature.annText || annTime !== prevSignature.annTime)) {
+
+        tampilkanToast(`Pengumuman baru dari Admin: "${annText.substring(0, 75)}${annText.length > 75 ? '...' : ''}"`, 'warn');
+
+      }
+
+      if (verifiedCount > prevSignature.verifiedCount) {
+
+        tampilkanToast(`Pesanan Anda telah diverifikasi komisinya oleh Admin!`, '');
+
+      }
+
+      if (doneKlaim > prevSignature.doneKlaim) {
+
+        tampilkanToast(`Klaim DANA Anda berstatus DONE (Sudah Cair)!`, '');
 
       }
 
@@ -7808,7 +7568,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    prevSignature = { annText: annTeks, annTime, pendingKlaim, doneKlaim, saranBaru, orderCount, saldoSiap, verifiedCount };
+    prevSignature = { annText, annTime, pendingKlaim, doneKlaim, saranBaru, orderCount: orders.length, saldoSiap: Number(ring.saldoSiapKlaim || 0), verifiedCount };
 
   }
 
@@ -7818,11 +7578,25 @@ RAM/ROM: 8/128GB"></textarea>
 
     if (!currentUser || isSyncingNow) return;
 
-    const isSilent = !!(opts && opts.silent);
+    const isSilent = opts && opts.silent;
 
     isSyncingNow = true;
 
-    updateLiveIndicator('live', 'Cek Data...');
+
+
+    const btnRef = document.getElementById('btnRefresh');
+
+    const pcBtnRef = document.getElementById('pcBtnRefresh');
+
+    if (!isSilent) {
+
+      if (btnRef) btnRef.innerText = '...';
+
+      if (pcBtnRef) pcBtnRef.innerText = 'Sinkron...';
+
+    }
+
+    updateLiveIndicator('live', 'Sinkron...');
 
 
 
@@ -7836,19 +7610,21 @@ RAM/ROM: 8/128GB"></textarea>
 
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
-        body: JSON.stringify({ action: 'getDashboard', username: currentUser.username, password: currentUser.password })
+        body: JSON.stringify({
+
+          action: 'getDashboard',
+
+          username: currentUser.username,
+
+          password: currentUser.password
+
+        })
 
       }).then(r => r.json());
 
 
 
       if (res.status === 'sukses') {
-
-        deteksiDanTampilkanNotifPerubahan(res);
-
-        terapkanDataKeUI(res, false);
-
-
 
         try {
 
@@ -7858,31 +7634,33 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-        const jamWib = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        deteksiPerubahanRealtime(res);
 
-        updateLiveIndicator('live', 'Live • ' + jamWib);
+        terapkanDataKeUI(res, !isSilent);
 
-      } else if (res.status === 'gagal' && !isSilent) {
-
-        localStorage.removeItem('cbkh_auth');
-
-        location.reload();
+        updateLiveIndicator('live', 'Live');
 
       }
 
     } catch (e) {
 
-      updateLiveIndicator('paused', 'Jeda Koneksi');
+      updateLiveIndicator('paused', 'Offline');
 
     } finally {
 
       isSyncingNow = false;
+
+      if (btnRef) btnRef.innerText = 'Refresh';
+
+      if (pcBtnRef) pcBtnRef.innerText = 'Sinkronkan';
 
     }
 
   }
 
 
+
+  // Render Member Dashboard & Pantauan
 
   function renderMemberDashboard() {
 
@@ -7894,7 +7672,7 @@ RAM/ROM: 8/128GB"></textarea>
 
     document.getElementById('statSudahCair').innerText = formatRp(r.totalCair);
 
-    document.getElementById('statTotalOrder').innerText = (r.totalOrder || 0) + ' Pesanan';
+    document.getElementById('statTotalOrder').innerText = r.totalOrder || 0;
 
   }
 
@@ -7906,29 +7684,31 @@ RAM/ROM: 8/128GB"></textarea>
 
     const dupCount = orders.filter(o => o.isDuplicate).length;
 
-    const okCount = orders.filter(o => o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA').length;
-
-    const shipCount = orders.filter(o => o.ketPengiriman.toUpperCase() === 'DALAM PENGIRIMAN').length;
-
-    const packCount = orders.filter(o => o.ketPengiriman.toUpperCase() === 'DIKEMAS').length;
-
-
-
     document.getElementById('cntAllMem').innerText = orders.length;
 
-    document.getElementById('cntDupMem').innerText = dupCount;
+    document.getElementById('cntOkMem').innerText = orders.filter(o => (o.ketPengiriman || '').toUpperCase() === 'BARANG DITERIMA').length;
 
-    document.getElementById('cntOkMem').innerText = okCount;
+    document.getElementById('cntShipMem').innerText = orders.filter(o => (o.ketPengiriman || '').toUpperCase() === 'DALAM PENGIRIMAN').length;
 
-    document.getElementById('cntShipMem').innerText = shipCount;
-
-    document.getElementById('cntPackMem').innerText = packCount;
+    document.getElementById('cntPackMem').innerText = orders.filter(o => (o.ketPengiriman || '').toUpperCase() === 'DIKEMAS').length;
 
 
 
     const chipDup = document.getElementById('chipDupMem');
 
-    if (chipDup) chipDup.style.display = dupCount > 0 ? 'inline-block' : 'none';
+    if (dupCount > 0) {
+
+      chipDup.style.display = 'inline-block';
+
+      document.getElementById('cntDupMem').innerText = dupCount;
+
+    } else {
+
+      chipDup.style.display = 'none';
+
+      if (document.getElementById('filterStatusMember').value === 'DUPLICATE') pilihFilterChipMember('ALL');
+
+    }
 
   }
 
@@ -7936,19 +7716,17 @@ RAM/ROM: 8/128GB"></textarea>
 
   function pilihFilterChipMember(statusVal) {
 
-    memberOrdersRenderLimit = 50;
-
     document.getElementById('filterStatusMember').value = statusVal;
 
-    document.querySelectorAll('#memberStatusChips .status-chip').forEach(btn => {
+    document.querySelectorAll('#memberStatusChips .status-chip').forEach(btn => btn.classList.toggle('active', btn.dataset.status === statusVal));
 
-      btn.classList.toggle('active', btn.dataset.status === statusVal);
-
-    });
+    memberOrdersRenderLimit = 50;
 
     renderMemberPantauan();
 
   }
+
+
 
   document.querySelectorAll('#memberStatusChips .status-chip').forEach(btn => {
 
@@ -7976,21 +7754,21 @@ RAM/ROM: 8/128GB"></textarea>
 
     const moreWrap = document.getElementById('btnMoreMemberWrap');
 
-    const filtered = (cachedData.orders || []).filter(o => {
+    const allFiltered = (cachedData.orders || []).filter(o => {
 
       if (filter === 'ALL') return true;
 
       if (filter === 'DUPLICATE') return o.isDuplicate;
 
-      return o.ketPengiriman.toUpperCase() === filter;
+      return (o.ketPengiriman || '').toUpperCase() === filter;
 
     });
 
 
 
-    if (filtered.length === 0) {
+    if (allFiltered.length === 0) {
 
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada data pesanan yang sesuai.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Tidak ada data pesanan pada kategori ini.</div>';
 
       moreWrap.style.display = 'none';
 
@@ -8000,85 +7778,113 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    const visibleSlice = filtered.slice(0, memberOrdersRenderLimit);
+    const visibleList = allFiltered.slice(0, memberOrdersRenderLimit);
 
-    moreWrap.style.display = filtered.length > memberOrdersRenderLimit ? 'block' : 'none';
+    moreWrap.style.display = allFiltered.length > memberOrdersRenderLimit ? 'block' : 'none';
 
 
 
-    listEl.innerHTML = visibleSlice.map(o => {
+    listEl.innerHTML = visibleList.map((o) => {
 
-      const isOk = o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA';
+      const isVerified = Number(o.komisi) > 0;
 
-      const terkunci = Number(o.komisi || 0) > 0;
+      let cardStateClass = isVerified ? 'order-verified' : 'order-unverified';
 
-      const r = o.rowNumber;
+      if (o.isDuplicate) cardStateClass = 'order-duplicate';
 
-      const alasanDup = getAlasanDuplikat(o);
 
-      const cardClass = o.isDuplicate ? 'order-duplicate' : (terkunci ? 'order-verified' : 'order-unverified');
 
-      const encSsUrl = encodeURIComponent(o.ssUrl || '');
+      const jobBadge = o.jobKe ? `<span class="pill pill-job">Job ${o.jobKe}</span>` : '';
 
-      const encSsTitle = encodeURIComponent('SS: ' + o.namaProduk + ' (' + o.noPesanan + ')');
+      const dupBadge = o.isDuplicate ? `<span class="pill pill-dup">DATA GANDA</span>` : '';
+
+      const alasanDup = o.isDuplicate ? `<div class="dup-note">${getAlasanDuplikat(o)}</div>` : '';
+
+      const ssButtonHtml = o.ssUrl ? `<button type="button" class="btn-ss-popup" onclick="bukaModalScreenshot('${o.ssUrl}', '${(o.namaAsli || '').replace(/'/g, "\\'")}', '${(o.noPesanan || '').replace(/'/g, "\\'")}')">Lihat SS</button>` : '';
+
+
+
+      const statusBadge = isVerified
+
+        ? `<span class="pill pill-ok">Terverifikasi (${formatRp(o.komisi)})</span>`
+
+        : `<span class="pill pill-wait">Menunggu Verif</span>`;
+
+
+
+      const actionButtons = isVerified
+
+        ? `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+
+             <span style="font-size:11px; color:#15803d; font-weight:600;">Komisi sudah dikunci Admin</span>
+
+             ${ssButtonHtml}
+
+           </div>`
+
+        : `<div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+
+             <div>${ssButtonHtml}</div>
+
+             <div style="display:flex; gap:6px;">
+
+               <button type="button" class="btn-small" onclick="toggleEditMember(${o.rowNumber})">Edit</button>
+
+               <button type="button" class="btn-hapus" onclick="hapusOrderMember(${o.rowNumber}, '${o.noPesanan}')">Hapus</button>
+
+             </div>
+
+           </div>`;
 
 
 
       return `
 
-        <div class="order-row ${cardClass}">
+        <div class="order-row ${cardStateClass}" id="mem-card-${o.rowNumber}">
 
           <div>
 
-            ${o.isDuplicate ? `<div class="dup-note">${alasanDup}</div>` : ''}
+            ${alasanDup}
 
             <div class="order-top">
 
-              <span>${o.namaProduk} (${o.qty}x)${o.jobKe ? ' • Job #' + o.jobKe : ''}</span>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; flex:1; min-width:0;">
 
-              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                ${dupBadge}
 
-                ${o.isDuplicate ? '<span class="pill pill-dup">DOBEL</span>' : ''}
+                ${jobBadge}
 
-                <span class="pill ${isOk ? 'pill-ok' : 'pill-wait'}">${o.ketPengiriman}</span>
-
-                ${o.ssUrl ? `<button type="button" class="btn-ss-popup" onclick="bukaScreenshotPopup('${encSsUrl}', '${encSsTitle}')">Lihat SS</button>` : ''}
+                <span style="word-break:break-word;">${o.namaProduk} (${o.qty}x)</span>
 
               </div>
+
+              ${statusBadge}
 
             </div>
 
-            <div style="margin-bottom:2px;">Penerima: <b>${o.namaPenerima}</b> • APK: ${o.apk} • CO: <b>${formatRp(o.hargaCo)}</b></div>
+            <div style="color:var(--text-muted); margin-bottom:5px; font-size:12px;">
 
-            <div style="color:var(--text-muted); font-size:11.5px;">ID: <b>${o.noPesanan}</b> • Resi: <b>${o.noResi || '-'}</b></div>
+              Penerima: <b>${o.namaPenerima}</b> • ${o.apk} • Harga CO: <b>${formatRp(o.hargaCo)}</b>
 
-          </div>
+            </div>
 
-          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:11.5px;">
 
-            <span style="color:var(--slate-deep); font-weight:700;">Komisi: ${terkunci ? formatRp(o.komisi) + ' (Terverifikasi)' : 'Belum Diverifikasi'}</span>
+              <span>ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b></span>
 
-            ${!terkunci ? `
+              <span style="font-weight:700; color:var(--slate-deep);">${o.ketPengiriman}</span>
 
-              <div style="display:flex; gap:6px;">
-
-                <button type="button" class="btn-pill-view" onclick="toggleEditMember(${r})">Edit</button>
-
-                <button type="button" class="btn-hapus" onclick="hapusOrderMember(${r})">Hapus</button>
-
-              </div>
-
-            ` : ''}
+            </div>
 
           </div>
 
+          ${actionButtons}
 
+          ${!isVerified ? `
 
-          ${!terkunci ? `
+          <div class="edit-drawer" id="drawer-${o.rowNumber}">
 
-          <div class="edit-drawer" id="editBox_${r}">
-
-            <div class="section-title" style="margin-bottom:8px; font-size:13.5px;">Edit Data Pesanan</div>
+            <div style="font-weight:700; color:var(--slate-deep); margin-bottom:8px; font-size:12px;">Edit Data Pesanan</div>
 
             <div class="row-2">
 
@@ -8086,15 +7892,15 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <label>APK CO</label>
 
-                <select id="edApk_${r}">
+                <select id="ed-apk-${o.rowNumber}">
 
-                  <option value="LAZADA" ${o.apk === 'LAZADA' ? 'selected' : ''}>LAZADA</option>
+                  <option value="LAZADA" ${o.apk==='LAZADA'?'selected':''}>LAZADA</option>
 
-                  <option value="TIKTOK" ${o.apk === 'TIKTOK' ? 'selected' : ''}>TIKTOK</option>
+                  <option value="TIKTOK" ${o.apk==='TIKTOK'?'selected':''}>TIKTOK</option>
 
-                  <option value="TOKOPEDIA" ${o.apk === 'TOKOPEDIA' ? 'selected' : ''}>TOKOPEDIA</option>
+                  <option value="TOKOPEDIA" ${o.apk==='TOKOPEDIA'?'selected':''}>TOKOPEDIA</option>
 
-                  <option value="SHOPEE" ${o.apk === 'SHOPEE' ? 'selected' : ''}>SHOPEE</option>
+                  <option value="SHOPEE" ${o.apk==='SHOPEE'?'selected':''}>SHOPEE</option>
 
                 </select>
 
@@ -8102,37 +7908,9 @@ RAM/ROM: 8/128GB"></textarea>
 
               <div class="form-group">
 
-                <label>Job Ke (Angka) <span class="req">*</span></label>
+                <label>Job Ke (Angka) *</label>
 
-                <input type="number" inputmode="numeric" id="edJobKe_${r}" min="1" step="1" value="${o.jobKe || ''}">
-
-              </div>
-
-            </div>
-
-            <div class="form-group">
-
-              <label>Nama Penerima</label>
-
-              <input type="text" id="edPenerima_${r}" value="${o.namaPenerima}">
-
-            </div>
-
-            <div class="row-2">
-
-              <div class="form-group">
-
-                <label>Nama Produk</label>
-
-                <input type="text" id="edProduk_${r}" value="${o.namaProduk}">
-
-              </div>
-
-              <div class="form-group">
-
-                <label>Quantity</label>
-
-                <input type="number" id="edQty_${r}" value="${o.qty}">
+                <input type="number" inputmode="numeric" id="ed-job-${o.rowNumber}" min="1" step="1" value="${cleanAngka(o.jobKe)}">
 
               </div>
 
@@ -8140,29 +7918,9 @@ RAM/ROM: 8/128GB"></textarea>
 
             <div class="form-group">
 
-              <label>Alamat Pesanan</label>
+              <label>Nama Penerima *</label>
 
-              <input type="text" id="edAlamat_${r}" value="${o.alamat}">
-
-            </div>
-
-            <div class="row-2">
-
-              <div class="form-group">
-
-                <label>Harga CO</label>
-
-                <input type="number" id="edHargaCo_${r}" value="${o.hargaCo}">
-
-              </div>
-
-              <div class="form-group">
-
-                <label>Nomor Resi <span class="req">*</span></label>
-
-                <input type="text" id="edNoResi_${r}" value="${o.noResi}">
-
-              </div>
+              <input type="text" id="ed-penerima-${o.rowNumber}" value="${o.namaPenerima}">
 
             </div>
 
@@ -8170,9 +7928,57 @@ RAM/ROM: 8/128GB"></textarea>
 
               <div class="form-group">
 
-                <label>ID Pesanan</label>
+                <label>Nama Produk *</label>
 
-                <input type="text" id="edNoPesanan_${r}" value="${o.noPesanan}">
+                <input type="text" id="ed-produk-${o.rowNumber}" value="${o.namaProduk}">
+
+              </div>
+
+              <div class="form-group">
+
+                <label>Quantity *</label>
+
+                <input type="number" id="ed-qty-${o.rowNumber}" value="${o.qty}">
+
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Alamat Pesanan *</label>
+
+              <input type="text" id="ed-alamat-${o.rowNumber}" value="${o.alamat}">
+
+            </div>
+
+            <div class="row-2">
+
+              <div class="form-group">
+
+                <label>Harga CO *</label>
+
+                <input type="number" id="ed-hargaco-${o.rowNumber}" value="${o.hargaCo}">
+
+              </div>
+
+              <div class="form-group">
+
+                <label>ID Pesanan *</label>
+
+                <input type="text" id="ed-nopesanan-${o.rowNumber}" value="${o.noPesanan}">
+
+              </div>
+
+            </div>
+
+            <div class="row-2">
+
+              <div class="form-group">
+
+                <label>Nomer Resi *</label>
+
+                <input type="text" id="ed-noresi-${o.rowNumber}" value="${o.noResi || ''}" required>
 
               </div>
 
@@ -8180,13 +7986,13 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <label>Status Pengiriman</label>
 
-                <select id="edKet_${r}">
+                <select id="ed-ket-${o.rowNumber}">
 
-                  <option value="BARANG DITERIMA" ${o.ketPengiriman === 'BARANG DITERIMA' ? 'selected' : ''}>BARANG DITERIMA</option>
+                  <option value="BARANG DITERIMA" ${o.ketPengiriman==='BARANG DITERIMA'?'selected':''}>BARANG DITERIMA</option>
 
-                  <option value="DALAM PENGIRIMAN" ${o.ketPengiriman === 'DALAM PENGIRIMAN' ? 'selected' : ''}>DALAM PENGIRIMAN</option>
+                  <option value="DALAM PENGIRIMAN" ${o.ketPengiriman==='DALAM PENGIRIMAN'?'selected':''}>DALAM PENGIRIMAN</option>
 
-                  <option value="DIKEMAS" ${o.ketPengiriman === 'DIKEMAS' ? 'selected' : ''}>DIKEMAS</option>
+                  <option value="DIKEMAS" ${o.ketPengiriman==='DIKEMAS'?'selected':''}>DIKEMAS</option>
 
                 </select>
 
@@ -8200,15 +8006,15 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <label>Nama Kurir</label>
 
-                <input type="text" id="edKurir_${r}" value="${o.namaKurir}">
+                <input type="text" id="ed-kurir-${o.rowNumber}" value="${o.namaKurir || ''}">
 
               </div>
 
               <div class="form-group">
 
-                <label>Tanggal Order (DD/MM/YYYY)</label>
+                <label>Tanggal Order</label>
 
-                <input type="text" id="edTglOrder_${r}" value="${o.tglOrder}">
+                <input type="text" id="ed-tglorder-${o.rowNumber}" value="${o.tglOrder || ''}">
 
               </div>
 
@@ -8218,9 +8024,9 @@ RAM/ROM: 8/128GB"></textarea>
 
               <div class="form-group">
 
-                <label>Tanggal Diterima (DD/MM/YYYY)</label>
+                <label>Tanggal Diterima</label>
 
-                <input type="text" id="edTglDiterima_${r}" value="${o.tglDiterima}">
+                <input type="text" id="ed-tglditerima-${o.rowNumber}" value="${o.tglDiterima || ''}">
 
               </div>
 
@@ -8228,25 +8034,21 @@ RAM/ROM: 8/128GB"></textarea>
 
                 <label>Ganti Screenshot (Opsional)</label>
 
-                <input type="file" id="edSsFile_${r}" accept="image/*" onchange="handleEditFileAndroid(this, ${r})">
-
-                <div id="edSsStatus_${r}" style="font-size:11px; color:#15803d; font-weight:600; margin-top:4px;"></div>
+                <input type="file" id="ed-file-${o.rowNumber}" accept="image/*">
 
               </div>
 
             </div>
 
-            <div style="display:flex; gap:8px; margin-top:6px;">
+            <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
 
-              <button type="button" class="btn-gold" style="padding:8px; font-size:12px;" onclick="simpanEditMember(${r})">SIMPAN PERUBAHAN</button>
+              <button type="button" class="btn-logout" onclick="toggleEditMember(${o.rowNumber})">Batal</button>
 
-              <button type="button" class="btn-logout" onclick="toggleEditMember(${r})">Batal</button>
+              <button type="button" class="btn-small" id="btn-save-edit-${o.rowNumber}" onclick="simpanEditMember(${o.rowNumber})">Simpan Perubahan</button>
 
             </div>
 
-          </div>
-
-          ` : ''}
+          </div>` : ''}
 
         </div>
 
@@ -8258,43 +8060,13 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  const lockedEditFiles = {};
-
-  window.handleEditFileAndroid = async function(inputEl, rowNumber) {
-
-    const file = inputEl && inputEl.files ? inputEl.files[0] : null;
-
-    const statusEl = document.getElementById('edSsStatus_' + rowNumber);
-
-    if (!file) return;
-
-    if (statusEl) statusEl.innerText = 'Memproses gambar...';
-
-    try {
-
-      const processed = await prosesDanKunciGambar(file);
-
-      lockedEditFiles[rowNumber] = processed;
-
-      if (statusEl) statusEl.innerText = 'Foto terkunci: ' + processed.fileName;
-
-    } catch (e) {
-
-      if (statusEl) statusEl.innerText = 'Gagal memuat gambar, coba pilih ulang.';
-
-    }
-
-  };
-
-
-
   window.toggleEditMember = function(rowNumber) {
 
-    const box = document.getElementById('editBox_' + rowNumber);
+    const el = document.getElementById('drawer-' + rowNumber);
 
-    if (!box) return;
+    if (!el) return;
 
-    box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
 
   };
 
@@ -8302,111 +8074,139 @@ RAM/ROM: 8/128GB"></textarea>
 
   window.simpanEditMember = async function(rowNumber) {
 
-    const noResiVal = document.getElementById('edNoResi_' + rowNumber).value.trim();
+    const btn = document.getElementById('btn-save-edit-' + rowNumber);
 
-    const jobKeVal = cleanAngka(document.getElementById('edJobKe_' + rowNumber).value);
+    const noResiVal = document.getElementById('ed-noresi-' + rowNumber).value.trim();
 
-
-
-    if (!noResiVal) { showAppAlert('Nomer Resi wajib diisi!', 'Data Belum Lengkap', 'error'); return; }
-
-    if (!jobKeVal || Number(jobKeVal) < 1) { showAppAlert('Job Ke wajib diisi dengan angka minimal 1!', 'Data Belum Lengkap', 'error'); return; }
+    const jobKeVal = cleanAngka(document.getElementById('ed-job-' + rowNumber).value);
 
 
 
-    let filePayload = { fileData: null, fileName: null };
+    if (!noResiVal) {
 
-    if (lockedEditFiles[rowNumber]) {
+      await showAppAlert('Nomer Resi wajib diisi dan tidak boleh kosong.', 'Input Belum Lengkap', 'error');
 
-      filePayload = { fileData: lockedEditFiles[rowNumber].fileData, fileName: lockedEditFiles[rowNumber].fileName };
+      return;
 
-    } else {
+    }
 
-      const edFileInput = document.getElementById('edSsFile_' + rowNumber);
+    if (!jobKeVal || Number(jobKeVal) < 1) {
 
-      const edFile = edFileInput && edFileInput.files ? edFileInput.files[0] : null;
+      await showAppAlert('Job Ke wajib diisi dengan angka yang valid.', 'Input Belum Lengkap', 'error');
 
-      if (edFile) {
-
-        try {
-
-          const proc = await prosesDanKunciGambar(edFile);
-
-          filePayload = { fileData: proc.fileData, fileName: proc.fileName };
-
-        } catch (err) {
-
-          showAppAlert('Foto pengganti gagal dibaca. Pilih ulang file screenshot.', 'Gagal Membaca Foto', 'error');
-
-          return;
-
-        }
-
-      }
+      return;
 
     }
 
 
 
-    const orderData = {
+    btn.disabled = true;
 
-      rowNumber: rowNumber,
-
-      apk: document.getElementById('edApk_' + rowNumber).value,
-
-      jobKe: Number(jobKeVal),
-
-      namaPenerima: document.getElementById('edPenerima_' + rowNumber).value.trim(),
-
-      namaProduk: document.getElementById('edProduk_' + rowNumber).value.trim(),
-
-      qty: document.getElementById('edQty_' + rowNumber).value,
-
-      alamat: document.getElementById('edAlamat_' + rowNumber).value.trim(),
-
-      hargaCo: cleanAngka(document.getElementById('edHargaCo_' + rowNumber).value),
-
-      noPesanan: document.getElementById('edNoPesanan_' + rowNumber).value.trim(),
-
-      noResi: noResiVal,
-
-      ketPengiriman: document.getElementById('edKet_' + rowNumber).value,
-
-      namaKurir: document.getElementById('edKurir_' + rowNumber).value.trim(),
-
-      tglOrder: document.getElementById('edTglOrder_' + rowNumber).value.trim(),
-
-      tglDiterima: document.getElementById('edTglDiterima_' + rowNumber).value.trim(),
-
-      fileData: filePayload.fileData,
-
-      fileName: filePayload.fileName
-
-    };
+    btn.innerText = 'Menyimpan...';
 
 
 
-    const res = await fetch(API_URL, {
+    try {
 
-      method: 'POST',
+      let fileData = null, fileName = null;
 
-      redirect: 'follow',
+      const fileInput = document.getElementById('ed-file-' + rowNumber);
 
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      if (fileInput && fileInput.files && fileInput.files[0]) {
 
-      body: JSON.stringify({ action: 'memberEditOrder', username: currentUser.username, password: currentUser.password, orderData })
+        const processed = await prosesDanKunciGambar(fileInput.files[0]);
 
-    }).then(r => r.json());
+        fileData = processed.fileData;
+
+        fileName = processed.fileName;
+
+      }
 
 
 
-    await showAppAlert(res.pesan, res.status === 'sukses' ? 'Berhasil' : 'Gagal', res.status === 'sukses' ? 'success' : 'error');
+      const orderData = {
 
-    if (res.status === 'sukses') {
+        rowNumber,
 
-      delete lockedEditFiles[rowNumber];
+        apk: document.getElementById('ed-apk-' + rowNumber).value,
 
-      muatDataPortal({ silent: true });
+        jobKe: Number(jobKeVal),
+
+        namaPenerima: document.getElementById('ed-penerima-' + rowNumber).value.trim(),
+
+        namaProduk: document.getElementById('ed-produk-' + rowNumber).value.trim(),
+
+        qty: document.getElementById('ed-qty-' + rowNumber).value,
+
+        alamat: document.getElementById('ed-alamat-' + rowNumber).value.trim(),
+
+        hargaCo: document.getElementById('ed-hargaco-' + rowNumber).value,
+
+        noPesanan: document.getElementById('ed-nopesanan-' + rowNumber).value.trim(),
+
+        noResi: noResiVal,
+
+        ketPengiriman: document.getElementById('ed-ket-' + rowNumber).value,
+
+        namaKurir: document.getElementById('ed-kurir-' + rowNumber).value.trim(),
+
+        tglOrder: document.getElementById('ed-tglorder-' + rowNumber).value.trim(),
+
+        tglDiterima: document.getElementById('ed-tglditerima-' + rowNumber).value.trim(),
+
+        fileData, fileName
+
+      };
+
+
+
+      const res = await fetch(API_URL, {
+
+        method: 'POST',
+
+        redirect: 'follow',
+
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+        body: JSON.stringify({
+
+          action: 'memberEditOrder',
+
+          username: currentUser.username,
+
+          password: currentUser.password,
+
+          orderData
+
+        })
+
+      }).then(r => r.json());
+
+
+
+      if (res.status === 'sukses') {
+
+        await showAppAlert(res.pesan, 'Perubahan Disimpan', 'success');
+
+        muatDataPortal({ silent: false });
+
+      } else {
+
+        await showAppAlert(res.pesan, 'Gagal Menyimpan', 'error');
+
+        btn.disabled = false;
+
+        btn.innerText = 'Simpan Perubahan';
+
+      }
+
+    } catch (e) {
+
+      await showAppAlert('Gagal menyimpan perubahan: ' + e, 'Error', 'error');
+
+      btn.disabled = false;
+
+      btn.innerText = 'Simpan Perubahan';
 
     }
 
@@ -8414,11 +8214,13 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.hapusOrderMember = async function(rowNumber) {
+  window.hapusOrderMember = async function(rowNumber, noPesanan) {
 
-    const ok = await showAppConfirm('Yakin ingin menghapus pesanan ini secara permanen?', 'Hapus Pesanan', 'Hapus', true);
+    const ok = await showAppConfirm('Yakin ingin menghapus pesanan ID ' + noPesanan + '? Data akan dihapus permanen.', 'Hapus Pesanan', 'Hapus Permanen', true);
 
     if (!ok) return;
+
+
 
     const res = await fetch(API_URL, {
 
@@ -8428,15 +8230,33 @@ RAM/ROM: 8/128GB"></textarea>
 
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
-      body: JSON.stringify({ action: 'memberDeleteOrder', username: currentUser.username, password: currentUser.password, rowNumber })
+      body: JSON.stringify({
+
+        action: 'memberDeleteOrder',
+
+        username: currentUser.username,
+
+        password: currentUser.password,
+
+        rowNumber
+
+      })
 
     }).then(r => r.json());
 
 
 
-    await showAppAlert(res.pesan, res.status === 'sukses' ? 'Terhapus' : 'Gagal', res.status === 'sukses' ? 'success' : 'error');
+    if (res.status === 'sukses') {
 
-    if (res.status === 'sukses') muatDataPortal({ silent: true });
+      await showAppAlert(res.pesan, 'Pesanan Dihapus', 'success');
+
+      muatDataPortal({ silent: false });
+
+    } else {
+
+      await showAppAlert(res.pesan, 'Gagal Menghapus', 'error');
+
+    }
 
   };
 
@@ -8448,41 +8268,59 @@ RAM/ROM: 8/128GB"></textarea>
 
     document.getElementById('klaimSaldoView').innerText = formatRp(r.saldoSiapKlaim);
 
-    document.getElementById('inputNominalKlaim').value = r.saldoSiapKlaim > 0 ? r.saldoSiapKlaim : '';
+    const pendingInfo = document.getElementById('klaimPendingInfo');
 
-    document.getElementById('klaimPendingInfo').innerText = r.totalPending > 0
-
-      ? 'Sedang diproses Admin: ' + formatRp(r.totalPending)
-
-      : 'Tidak ada antrean klaim pending.';
+    const btnKlaim = document.getElementById('btnAjukanKlaim');
 
 
 
-    const listEl = document.getElementById('listRiwayatKlaim');
+    if (r.totalPending > 0) {
 
-    if ((cachedData.klaimList || []).length === 0) {
+      pendingInfo.innerText = 'Ada klaim PENDING sebesar ' + formatRp(r.totalPending);
 
-      listEl.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted);">Belum ada riwayat klaim.</div>';
+      btnKlaim.disabled = true;
 
-      return;
+    } else if ((r.saldoSiapKlaim || 0) <= 0) {
+
+      pendingInfo.innerText = 'Belum ada saldo dari barang diterima yang bisa diklaim';
+
+      btnKlaim.disabled = true;
+
+    } else {
+
+      pendingInfo.innerText = 'Siap ditarik kapan saja';
+
+      btnKlaim.disabled = false;
 
     }
 
 
 
-    listEl.innerHTML = cachedData.klaimList.map(k => `
+    const listEl = document.getElementById('listRiwayatKlaim');
+
+    const list = cachedData.klaimList || [];
+
+    if (list.length === 0) {
+
+      listEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:16px;">Belum ada riwayat klaim.</div>';
+
+      return;
+
+    }
+
+    listEl.innerHTML = list.map(k => `
 
       <div class="order-row ${k.status === 'DONE' ? 'order-verified' : 'order-unverified'}">
 
         <div class="order-top">
 
-          <span>${formatRp(k.nominal)} → DANA ${k.noDana}</span>
+          <span>${formatRp(k.nominal)}</span>
 
           <span class="pill ${k.status === 'DONE' ? 'pill-ok' : 'pill-wait'}">${k.status}</span>
 
         </div>
 
-        <div style="color:var(--text-muted); font-size:11.5px;">Diajukan: ${k.timestamp}</div>
+        <div style="color:var(--text-muted); font-size:12px;">Tujuan DANA: <b>${k.noDana}</b></div>
 
       </div>
 
@@ -8492,33 +8330,33 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
+  // Render Admin Orders, Events, Jobs, Klaim, Members
+
   function isiDropdownFilterEvent() {
 
     const sel = document.getElementById('adminFilterEvent');
 
     if (!sel) return;
 
-    const valLama = sel.value;
+    const prevVal = sel.value;
 
-    const eventMap = new Map();
+    const mapEv = {};
 
     (cachedData.orders || []).forEach(o => {
 
-      if (o.eventName && !eventMap.has(o.eventName)) eventMap.set(o.eventName, o.eventOrder || 1);
+      const ev = o.eventName || 'Event Utama';
+
+      if (!mapEv[ev]) mapEv[ev] = o.eventOrder || 1;
 
     });
 
-    const sortedEvents = Array.from(eventMap.entries()).sort((a, b) => b[1] - a[1]);
+    const listEv = Object.keys(mapEv).sort((a, b) => mapEv[b] - mapEv[a]);
 
-    sel.innerHTML = '<option value="ALL">Semua Event</option>';
+    sel.innerHTML = '<option value="ALL">Semua Event</option>' +
 
-    sortedEvents.forEach(([evName]) => {
+      listEv.map(ev => `<option value="${ev}">Event: ${ev}</option>`).join('');
 
-      const opt = document.createElement('option'); opt.value = evName; opt.text = evName; sel.appendChild(opt);
-
-    });
-
-    if (Array.from(sel.options).some(opt => opt.value === valLama)) sel.value = valLama;
+    if (prevVal && (prevVal === 'ALL' || mapEv[prevVal])) sel.value = prevVal;
 
   }
 
@@ -8530,121 +8368,101 @@ RAM/ROM: 8/128GB"></textarea>
 
     if (!sel) return;
 
-    const valLama = sel.value;
+    const prevVal = sel.value;
 
     const jobSet = new Set();
 
-    let adaTanpaJob = false;
-
     (cachedData.orders || []).forEach(o => {
 
-      const j = (o.jobKe || '').toString().trim();
-
-      if (j) jobSet.add(j);
-
-      else adaTanpaJob = true;
+      if (o.jobKe && o.jobKe.trim() !== '') jobSet.add(o.jobKe.trim());
 
     });
 
-    const sortedJobs = Array.from(jobSet).sort((a, b) => Number(b) - Number(a));
+    const sortedJobs = Array.from(jobSet).sort((a, b) => Number(cleanAngka(b)) - Number(cleanAngka(a)));
 
-    sel.innerHTML = '<option value="ALL">Semua Job Ke</option>';
+    sel.innerHTML = '<option value="ALL">Semua Job Ke</option>' +
 
-    sortedJobs.forEach(j => {
+      sortedJobs.map(j => `<option value="${j}">Job ${j}</option>`).join('');
 
-      const opt = document.createElement('option'); opt.value = j; opt.text = 'Job #' + j; sel.appendChild(opt);
-
-    });
-
-    if (adaTanpaJob) {
-
-      const optEmpty = document.createElement('option'); optEmpty.value = '__NONE__'; optEmpty.text = 'Tanpa Nomor Job'; sel.appendChild(optEmpty);
-
-    }
-
-    if (Array.from(sel.options).some(opt => opt.value === valLama)) sel.value = valLama;
+    if (prevVal && (prevVal === 'ALL' || jobSet.has(prevVal))) sel.value = prevVal;
 
   }
 
 
 
-  document.getElementById('btnMoreAdmin').addEventListener('click', () => {
-
-    adminOrdersRenderLimit += 50;
-
-    renderAdminOrders();
-
-  });
-
-
-
   function renderAdminOrders() {
 
-    const q = document.getElementById('adminCariNama').value.toLowerCase();
+    const q = (document.getElementById('adminCariNama').value || '').toLowerCase();
 
-    const evFilter = document.getElementById('adminFilterEvent').value;
+    const fEvent = document.getElementById('adminFilterEvent').value;
 
-    const jobFilter = document.getElementById('adminFilterJob').value;
+    const fJob = document.getElementById('adminFilterJob').value;
 
-    const st = document.getElementById('adminFilterStatus').value;
+    const fStatus = document.getElementById('adminFilterStatus').value;
 
     const listEl = document.getElementById('listAdminOrders');
 
-    const sumLineEl = document.getElementById('adminOrdersSummaryLine');
+    const summaryEl = document.getElementById('adminOrdersSummaryLine');
 
     const moreWrap = document.getElementById('btnMoreAdminWrap');
 
 
 
-    const filtered = (cachedData.orders || []).filter(o => {
+    const orders = (cachedData.orders || []).filter(o => {
 
-      const jobStr = (o.jobKe || '').toString().trim();
+      const matchText = !q ||
 
-      const sudahVerif = Number(o.komisi || 0) > 0;
+        o.namaAsli.toLowerCase().includes(q) ||
 
-      const matchText = o.namaAsli.toLowerCase().includes(q) || o.namaProduk.toLowerCase().includes(q) || o.noPesanan.toLowerCase().includes(q) || (o.noResi && o.noResi.toLowerCase().includes(q)) || (jobStr && ('job ' + jobStr).includes(q));
+        o.namaProduk.toLowerCase().includes(q) ||
 
-      const matchEvent = (evFilter === 'ALL') || (o.eventName === evFilter);
+        o.noPesanan.toLowerCase().includes(q) ||
 
-      const matchJob = (jobFilter === 'ALL') || (jobFilter === '__NONE__' && jobStr === '') || (jobStr === jobFilter);
+        (o.noResi && o.noResi.toLowerCase().includes(q)) ||
 
-
-
-      let matchSt = true;
-
-      if (st === 'UNVERIFIED') matchSt = !sudahVerif;
-
-      else if (st === 'VERIFIED') matchSt = sudahVerif;
-
-      else if (st === 'DUPLICATE') matchSt = o.isDuplicate;
-
-      else if (st !== 'ALL') matchSt = (o.ketPengiriman.toUpperCase() === st);
+        (o.jobKe && ('job ' + o.jobKe).toLowerCase().includes(q));
 
 
 
-      return matchText && matchEvent && matchJob && matchSt;
+      const matchEvent = fEvent === 'ALL' || (o.eventName || 'Event Utama') === fEvent;
+
+      const matchJob = fJob === 'ALL' || (o.jobKe || '').trim() === fJob;
+
+      const isVerif = Number(o.komisi) > 0;
+
+      let matchStatus = true;
+
+      if (fStatus === 'UNVERIFIED') matchStatus = !isVerif;
+
+      else if (fStatus === 'VERIFIED') matchStatus = isVerif;
+
+      else if (fStatus === 'DUPLICATE') matchStatus = o.isDuplicate;
+
+      else if (fStatus !== 'ALL') matchStatus = (o.ketPengiriman || '').toUpperCase() === fStatus;
+
+
+
+      return matchText && matchEvent && matchJob && matchStatus;
 
     });
 
 
 
-    const totalCoFiltered = filtered.reduce((acc, o) => acc + Number(o.hargaCo || 0), 0);
+    const unverifCount = orders.filter(o => Number(o.komisi) <= 0).length;
 
-    const totalKomFiltered = filtered.reduce((acc, o) => acc + Number(o.komisi || 0), 0);
+    const verifCount = orders.filter(o => Number(o.komisi) > 0).length;
 
-    const unverifFiltered = filtered.filter(o => Number(o.komisi || 0) <= 0).length;
+    const dupCount = orders.filter(o => o.isDuplicate).length;
 
-    if (sumLineEl) {
+    summaryEl.innerHTML = `Menampilkan <b>${orders.length}</b> pesanan • <span style="color:#a16207; font-weight:700;">${unverifCount} Kuning (Belum Verif)</span> • <span style="color:#15803d; font-weight:700;">${verifCount} Garis Hijau (Sudah Verif)</span>` +
 
-      sumLineEl.innerHTML = `Menampilkan <b>${filtered.length}</b> pesanan (<b style="color:#A16207;">${unverifFiltered} belum verif</b>) • Total CO: <b>${formatRp(totalCoFiltered)}</b> • Komisi: <b style="color:var(--verif-green);">${formatRp(totalKomFiltered)}</b>`;
-
-    }
+      (dupCount > 0 ? ` • <span style="color:#dc2626; font-weight:700;">${dupCount} Dobel</span>` : '');
 
 
 
-    if (filtered.length === 0) {
+    if (orders.length === 0) {
 
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada pesanan yang cocok.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Data pesanan tidak ditemukan.</div>';
 
       moreWrap.style.display = 'none';
 
@@ -8654,95 +8472,125 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    const visibleSlice = filtered.slice(0, adminOrdersRenderLimit);
+    const visibleOrders = orders.slice(0, adminOrdersRenderLimit);
 
-    moreWrap.style.display = filtered.length > adminOrdersRenderLimit ? 'block' : 'none';
+    moreWrap.style.display = orders.length > adminOrdersRenderLimit ? 'block' : 'none';
 
 
 
-    listEl.innerHTML = visibleSlice.map(o => {
+    listEl.innerHTML = visibleOrders.map(o => {
 
-      const r = o.rowNumber;
+      const isVerified = Number(o.komisi) > 0;
 
-      const jobBadge = o.jobKe ? `<span class="pill pill-job">Job #${o.jobKe}</span>` : '';
+      let cardStateClass = isVerified ? 'order-verified' : 'order-unverified';
 
-      const evBadge = o.eventName ? `<span class="pill pill-event">${o.eventName}</span>` : '';
+      if (o.isDuplicate) cardStateClass = 'order-duplicate';
 
-      const alasanDup = getAlasanDuplikat(o);
 
-      const sudahVerif = Number(o.komisi || 0) > 0;
 
-      const pricingInfo = evaluasiHargaJobAdmin(o);
+      const jobBadge = o.jobKe ? `<span class="pill pill-job">Job ${o.jobKe}</span>` : '';
 
-      const nilaiKomisiTampil = sudahVerif ? o.komisi : (pricingInfo && pricingInfo.saranKomisi > 0 ? pricingInfo.saranKomisi : '');
+      const eventBadge = o.eventName ? `<span class="pill pill-event">${o.eventName}</span>` : '';
 
-      const cardClass = o.isDuplicate ? 'order-duplicate' : (sudahVerif ? 'order-verified' : 'order-unverified');
+      const dupBadge = o.isDuplicate ? `<span class="pill pill-dup">DATA GANDA</span>` : '';
 
-      const encSsUrl = encodeURIComponent(o.ssUrl || '');
+      const alasanDup = o.isDuplicate ? `<div class="dup-note">${getAlasanDuplikat(o)}</div>` : '';
 
-      const encSsTitle = encodeURIComponent('SS: ' + o.namaAsli + ' • ' + o.noPesanan);
+      const ssButtonHtml = o.ssUrl ? `<button type="button" class="btn-ss-popup" onclick="bukaModalScreenshot('${o.ssUrl}', '${(o.namaAsli || '').replace(/'/g, "\\'")}', '${(o.noPesanan || '').replace(/'/g, "\\'")}')">Lihat SS</button>` : '';
+
+      const evalHarga = evaluasiHargaJobAdmin(o);
 
 
 
       return `
 
-        <div class="order-row ${cardClass}">
+        <div class="order-row ${cardStateClass}" id="adm-card-${o.rowNumber}">
 
           <div>
 
-            ${o.isDuplicate ? `<div class="dup-note">${alasanDup}</div>` : ''}
+            ${alasanDup}
 
             <div class="order-top">
 
               <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
 
-                ${o.isDuplicate ? '<span class="pill pill-dup">DOBEL</span>' : ''}
+                ${dupBadge}
 
                 ${jobBadge}
 
-                <span>${o.namaAsli}</span>
-
-                <span style="color:var(--text-muted); font-weight:400;">(${o.apk})</span>
+                <span>${o.namaAsli} <span style="font-weight:500; color:var(--text-muted);">(${o.apk})</span></span>
 
               </div>
 
               <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
 
-                <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? 'TERVERIFIKASI' : 'BELUM VERIF'}</span>
+                ${eventBadge}
 
-                ${o.ssUrl ? `<button type="button" class="btn-ss-popup" onclick="bukaScreenshotPopup('${encSsUrl}', '${encSsTitle}')">Lihat SS</button>` : ''}
+                ${ssButtonHtml}
 
               </div>
 
             </div>
 
-            <div style="margin-bottom:4px;">${evBadge} <b>${o.namaProduk}</b> (${o.qty}x) • Penerima: ${o.namaPenerima}</div>
+            <div style="margin-bottom:5px; font-weight:600;">${o.namaProduk} (${o.qty}x) • Harga CO: <b>${formatRp(o.hargaCo)}</b></div>
 
-            <div style="color:var(--text-muted); margin-bottom:5px; font-size:11.5px;">ID: <b>${o.noPesanan}</b> • Resi: <b>${o.noResi || '-'}</b> • CO: <b style="color:var(--slate-deep);">${formatRp(o.hargaCo)}</b></div>
+            <div style="color:var(--text-muted); font-size:11.5px;">ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b> | DANA: <b>${o.noDana}</b></div>
 
+            ${evalHarga ? `
 
+              <div class="pricing-hint-box ${evalHarga.kelas}" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
 
-            ${pricingInfo ? `<div class="pricing-hint-box ${pricingInfo.kelas}">${pricingInfo.label}</div>` : ''}
+                <span>${evalHarga.label}</span>
+
+                ${evalHarga.saranKomisi > 0 ? `<button type="button" class="btn-pill-view" style="padding:3px 9px; font-size:10.5px;" onclick="isiOtomatisKomisi(${o.rowNumber}, ${evalHarga.saranKomisi})">Pakai ${formatRp(evalHarga.saranKomisi)}</button>` : ''}
+
+              </div>
+
+            ` : ''}
 
           </div>
 
+          <div style="margin-top:10px;">
 
+            <div class="row-2" style="margin-bottom:8px;">
 
-          <div class="row-3" style="align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid rgba(44, 64, 61, 0.14);">
+              <div>
 
-            <select id="admKet_${r}" style="padding:7px 9px; font-size:11.5px;">
+                <label style="font-size:11px;">Status Pengiriman</label>
 
-              <option value="BARANG DITERIMA" ${o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA' ? 'selected' : ''}>BARANG DITERIMA</option>
+                <select id="adm-ket-${o.rowNumber}" style="padding:7px 10px; font-size:12px;">
 
-              <option value="DALAM PENGIRIMAN" ${o.ketPengiriman.toUpperCase() === 'DALAM PENGIRIMAN' ? 'selected' : ''}>DALAM PENGIRIMAN</option>
+                  <option value="BARANG DITERIMA" ${o.ketPengiriman==='BARANG DITERIMA'?'selected':''}>BARANG DITERIMA</option>
 
-              <option value="DIKEMAS" ${o.ketPengiriman.toUpperCase() === 'DIKEMAS' ? 'selected' : ''}>DIKEMAS</option>
+                  <option value="DALAM PENGIRIMAN" ${o.ketPengiriman==='DALAM PENGIRIMAN'?'selected':''}>DALAM PENGIRIMAN</option>
 
-            </select>
+                  <option value="DIKEMAS" ${o.ketPengiriman==='DIKEMAS'?'selected':''}>DIKEMAS</option>
 
-            <input type="number" id="admKom_${r}" value="${nilaiKomisiTampil}" placeholder="Komisi Rp" style="padding:7px 9px; font-size:12px; font-weight:700;">
+                </select>
 
-            <button type="button" class="btn-small" onclick="simpanVerifikasiAdmin(${r})">Simpan</button>
+              </div>
+
+              <div>
+
+                <label style="font-size:11px;">Nominal Komisi (Rp)</label>
+
+                <input type="number" id="adm-kom-${o.rowNumber}" value="${o.komisi || ''}" placeholder="Isi komisi" style="padding:7px 10px; font-size:12px;">
+
+              </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+
+              <span style="font-size:11px; font-weight:700; color:${isVerified ? '#15803d' : '#a16207'};">
+
+                ${isVerified ? 'Terverifikasi (' + formatRp(o.komisi) + ')' : 'Belum Diverifikasi'}
+
+              </span>
+
+              <button type="button" class="btn-small" onclick="simpanOrderAdmin(${o.rowNumber}, this)">Simpan</button>
+
+            </div>
 
           </div>
 
@@ -8756,45 +8604,295 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  function renderAdminEvents() {
+  window.isiOtomatisKomisi = function(rowNumber, nominal) {
 
-    const orders = cachedData.orders || [];
+    const inp = document.getElementById('adm-kom-' + rowNumber);
+
+    if (inp) {
+
+      inp.value = nominal;
+
+      inp.focus();
+
+    }
+
+  };
+
+
+
+  window.simpanOrderAdmin = async function(rowNumber, btn) {
+
+    const ket = document.getElementById('adm-ket-' + rowNumber).value;
+
+    const kom = document.getElementById('adm-kom-' + rowNumber).value;
+
+    btn.disabled = true;
+
+    btn.innerText = '...';
+
+
+
+    try {
+
+      const res = await fetch(API_URL, {
+
+        method: 'POST',
+
+        redirect: 'follow',
+
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+        body: JSON.stringify({
+
+          action: 'adminUpdateOrder',
+
+          username: currentUser.username,
+
+          password: currentUser.password,
+
+          rowNumber,
+
+          ketPengiriman: ket,
+
+          komisi: kom
+
+        })
+
+      }).then(r => r.json());
+
+
+
+      if (res.status === 'sukses') {
+
+        const orderItem = (cachedData.orders || []).find(x => x.rowNumber === rowNumber);
+
+        if (orderItem) {
+
+          orderItem.ketPengiriman = ket;
+
+          orderItem.komisi = Number(kom || 0);
+
+        }
+
+        renderAdminOrders();
+
+        tampilkanToast('Status & komisi pesanan berhasil disimpan.', '');
+
+        muatDataPortal({ silent: true });
+
+      } else {
+
+        await showAppAlert(res.pesan, 'Gagal Menyimpan', 'error');
+
+        btn.disabled = false;
+
+        btn.innerText = 'Simpan';
+
+      }
+
+    } catch (e) {
+
+      await showAppAlert('Gagal menyimpan: ' + e, 'Error', 'error');
+
+      btn.disabled = false;
+
+      btn.innerText = 'Simpan';
+
+    }
+
+  };
+
+
+
+  function renderAdminEvents() {
 
     const listEl = document.getElementById('listAdminEvents');
 
     if (!listEl) return;
 
+    const orders = cachedData.orders || [];
 
-
-    const eventMap = {};
-
-    let totalCoAll = 0, totalKomisiAll = 0, totalDiterimaAll = 0;
+    const evMap = {};
 
 
 
     orders.forEach(o => {
 
-      const evName = (o.eventName || 'Event Utama').trim();
+      const ev = o.eventName || 'Event Utama';
 
-      const evOrder = o.eventOrder || 1;
+      if (!evMap[ev]) {
 
-      if (!eventMap[evName]) {
-
-        eventMap[evName] = { eventName: evName, eventOrder: evOrder, totalOrder: 0, orderDiterima: 0, totalCo: 0, totalKomisi: 0, memberSet: new Set() };
+        evMap[ev] = { eventName: ev, eventOrder: o.eventOrder || 1, totalOrder: 0, orderDiterima: 0, totalHargaCo: 0, totalKomisi: 0, memberSet: new Set() };
 
       }
 
-      const item = eventMap[evName];
+      evMap[ev].totalOrder += 1;
 
-      item.totalOrder += 1;
+      evMap[ev].totalHargaCo += Number(o.hargaCo || 0);
 
-      item.totalCo += Number(o.hargaCo || 0);
+      evMap[ev].totalKomisi += Number(o.komisi || 0);
 
-      item.totalKomisi += Number(o.komisi || 0);
+      if (o.namaAsli) evMap[ev].memberSet.add(o.namaAsli);
 
-      if (o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA') { item.orderDiterima += 1; totalDiterimaAll += 1; }
+      if ((o.ketPengiriman || '').toUpperCase() === 'BARANG DITERIMA') evMap[ev].orderDiterima += 1;
 
-      if (o.namaAsli) item.memberSet.add(o.namaAsli);
+    });
+
+
+
+    const evList = Object.values(evMap).sort((a, b) => b.eventOrder - a.eventOrder);
+
+    let sumOrder = 0, sumDiterima = 0, sumCo = 0, sumKomisi = 0;
+
+    evList.forEach(item => {
+
+      sumOrder += item.totalOrder;
+
+      sumDiterima += item.orderDiterima;
+
+      sumCo += item.totalHargaCo;
+
+      sumKomisi += item.totalKomisi;
+
+    });
+
+
+
+    document.getElementById('admEventCount').innerText = evList.length;
+
+    document.getElementById('admEventTotalOrderSub').innerText = sumOrder + ' pesanan';
+
+    document.getElementById('admEventTotalCo').innerText = formatRp(sumCo);
+
+    document.getElementById('admEventTotalDiterimaSub').innerText = sumDiterima + ' diterima';
+
+    document.getElementById('admEventTotalKomisi').innerText = formatRp(sumKomisi);
+
+    document.getElementById('admEventSelisihSub').innerText = 'Selisih: ' + formatRp(sumCo - sumKomisi);
+
+
+
+    if (evList.length === 0) {
+
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Belum ada data event tercatat.</div>';
+
+      return;
+
+    }
+
+
+
+    listEl.innerHTML = evList.map((ev, idx) => {
+
+      const safeEv = ev.eventName.replace(/'/g, "\\'");
+
+      return `
+
+        <div class="order-row ${idx === 0 ? 'order-verified' : ''}">
+
+          <div>
+
+            <div class="order-top">
+
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+
+                <span class="pill pill-event">${ev.eventName}</span>
+
+                ${idx === 0 ? '<span class="pill pill-ok">EVENT TERBARU</span>' : ''}
+
+              </div>
+
+              <button type="button" class="btn-pill-view" onclick="lihatPesananEvent('${safeEv}')">Lihat Pesanan</button>
+
+            </div>
+
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">
+
+              Total Pesanan: <b>${ev.totalOrder}</b> • Diterima: <b style="color:#15803d;">${ev.orderDiterima}</b> • Member Aktif: <b>${ev.memberSet.size} orang</b>
+
+            </div>
+
+          </div>
+
+          <div style="display:flex; justify-content:space-between; background:#F4F8F7; border-radius:9px; padding:8px 10px; font-size:12px;">
+
+            <span>Pemasukan CO: <b style="color:var(--gold-dark);">${formatRp(ev.totalHargaCo)}</b></span>
+
+            <span>Komisi Member: <b style="color:var(--slate-deep);">${formatRp(ev.totalKomisi)}</b></span>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join('');
+
+  }
+
+
+
+  window.lihatPesananEvent = function(eventName) {
+
+    document.getElementById('adminFilterEvent').value = eventName;
+
+    document.getElementById('adminFilterJob').value = 'ALL';
+
+    document.getElementById('adminFilterStatus').value = 'ALL';
+
+    document.getElementById('adminCariNama').value = '';
+
+    switchTab('tab-admin-orders');
+
+  };
+
+
+
+  function renderAdminJobs() {
+
+    const listEl = document.getElementById('listAdminJobs');
+
+    if (!listEl) return;
+
+    const q = (document.getElementById('adminCariJob').value || '').toLowerCase();
+
+    const sortDir = document.getElementById('adminSortJob').value;
+
+
+
+    const jobMap = {};
+
+    let totalOrdersAll = 0, totalCoAll = 0, totalKomisiAll = 0, totalDiterimaAll = 0;
+
+
+
+    (cachedData.orders || []).forEach(o => {
+
+      const key = (o.jobKe && o.jobKe.trim() !== '') ? o.jobKe.trim() : 'TANPA_JOB';
+
+      if (!jobMap[key]) {
+
+        jobMap[key] = { jobKey: key, jobNum: key === 'TANPA_JOB' ? -1 : Number(cleanAngka(key)), totalOrder: 0, orderDiterima: 0, totalHargaCo: 0, totalKomisi: 0, produkSet: new Set(), members: {} };
+
+      }
+
+      const g = jobMap[key];
+
+      g.totalOrder += 1;
+
+      g.totalHargaCo += Number(o.hargaCo || 0);
+
+      g.totalKomisi += Number(o.komisi || 0);
+
+      if (o.namaProduk) g.produkSet.add(o.namaProduk);
+
+      if ((o.ketPengiriman || '').toUpperCase() === 'BARANG DITERIMA') { g.orderDiterima += 1; totalDiterimaAll += 1; }
+
+      const mem = o.namaAsli || 'Tanpa Nama';
+
+      g.members[mem] = (g.members[mem] || 0) + 1;
+
+      totalOrdersAll += 1;
 
       totalCoAll += Number(o.hargaCo || 0);
 
@@ -8804,241 +8902,41 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    const eventList = Object.values(eventMap).sort((a, b) => b.eventOrder - a.eventOrder);
-
-
-
-    document.getElementById('admEventCount').innerText = eventList.length;
-
-    document.getElementById('admEventTotalOrderSub').innerText = orders.length + ' total pesanan';
-
-    document.getElementById('admEventTotalCo').innerText = formatRp(totalCoAll);
-
-    document.getElementById('admEventTotalDiterimaSub').innerText = totalDiterimaAll + ' barang diterima';
-
-    document.getElementById('admEventTotalKomisi').innerText = formatRp(totalKomisiAll);
-
-    document.getElementById('admEventSelisihSub').innerText = 'Selisih: ' + formatRp(Math.max(0, totalCoAll - totalKomisiAll));
-
-
-
-    if (eventList.length === 0) {
-
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada data event yang tercatat.</div>';
-
-      return;
-
-    }
-
-
-
-    listEl.innerHTML = eventList.map(ev => {
-
-      const selisih = Math.max(0, ev.totalCo - ev.totalKomisi);
-
-      const safeEv = ev.eventName.replace(/'/g, "\\'");
-
-      return `
-
-        <div class="order-row order-verified">
-
-          <div>
-
-            <div class="order-top">
-
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-
-                <span class="pill pill-event">Sesi #${ev.eventOrder}</span>
-
-                <span>${ev.eventName}</span>
-
-              </div>
-
-              <button type="button" class="btn-pill-view" onclick="bukaPesananEvent('${safeEv}')">Lihat Pesanan →</button>
-
-            </div>
-
-            <div style="color:var(--text-muted); font-size:11.5px; margin-bottom:8px;">
-
-              Partisipasi: <b>${ev.memberSet.size} member</b> • Diterima: <b style="color:var(--verif-green);">${ev.orderDiterima}/${ev.totalOrder} paket</b>
-
-            </div>
-
-            <div class="row-3" style="background:#F4F8F7; border-radius:9px; padding:8px 10px; font-size:11.5px; border:1px solid var(--hairline);">
-
-              <div>
-
-                <div style="color:var(--text-muted);">Pemasukan CO</div>
-
-                <div style="font-weight:700; color:var(--gold-dark);">${formatRp(ev.totalCo)}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted);">Komisi Member</div>
-
-                <div style="font-weight:700; color:var(--slate-deep);">${formatRp(ev.totalKomisi)}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted);">Selisih</div>
-
-                <div style="font-weight:700; color:var(--verif-green);">${formatRp(selisih)}</div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      `;
-
-    }).join('');
-
-  }
-
-
-
-  window.bukaPesananEvent = function(evName) {
-
-    document.getElementById('adminFilterEvent').value = evName;
-
-    document.getElementById('adminFilterJob').value = 'ALL';
-
-    document.getElementById('adminFilterStatus').value = 'ALL';
-
-    switchTab('tab-admin-orders');
-
-  };
-
-
-
-  // =========================================================================
-
-  // REKAP PER JOB (KOTAK LEBIH BESAR + KUNING JIKA ADA BELUM VERIF, HIJAU JIKA SEMUA VERIF)
-
-  // =========================================================================
-
-  function renderAdminJobs() {
-
-    const q = (document.getElementById('adminCariJob').value || '').toLowerCase();
-
-    const sortDir = document.getElementById('adminSortJob').value;
-
-    const listEl = document.getElementById('listAdminJobs');
-
-    const orders = cachedData.orders || [];
-
-
-
-    const jobMap = {};
-
-    let totalOrderSemua = 0, totalCoSemua = 0, totalKomisiSemua = 0, totalDiterimaSemua = 0;
-
-
-
-    orders.forEach(o => {
-
-      const rawJob = (o.jobKe || '').toString().trim();
-
-      const key = rawJob || '__TANPA_JOB__';
-
-      if (!jobMap[key]) {
-
-        jobMap[key] = {
-
-          jobKe: rawJob,
-
-          sortNum: rawJob ? Number(rawJob) : -1,
-
-          totalOrder: 0, orderDiterima: 0, orderVerified: 0, orderUnverified: 0,
-
-          totalQty: 0, totalCo: 0, totalKomisi: 0,
-
-          produkSet: new Set(), memberCounts: {}
-
-        };
-
-      }
-
-      const item = jobMap[key];
-
-      const sudahVerif = Number(o.komisi || 0) > 0;
-
-      item.totalOrder += 1;
-
-      if (sudahVerif) item.orderVerified += 1;
-
-      else item.orderUnverified += 1;
-
-
-
-      item.totalQty += Number(o.qty || 1);
-
-      item.totalCo += Number(o.hargaCo || 0);
-
-      item.totalKomisi += Number(o.komisi || 0);
-
-      if (o.ketPengiriman.toUpperCase() === 'BARANG DITERIMA') { item.orderDiterima += 1; totalDiterimaSemua += 1; }
-
-      if (o.namaProduk) item.produkSet.add(o.namaProduk);
-
-      const mName = o.namaAsli || 'Tanpa Nama';
-
-      item.memberCounts[mName] = (item.memberCounts[mName] || 0) + 1;
-
-
-
-      totalOrderSemua += 1;
-
-      totalCoSemua += Number(o.hargaCo || 0);
-
-      totalKomisiSemua += Number(o.komisi || 0);
-
-    });
-
-
-
-    let jobList = Object.values(jobMap).filter(j => {
+    let jobGroups = Object.values(jobMap).filter(g => {
 
       if (!q) return true;
 
-      const label = j.jobKe ? ('job ' + j.jobKe + ' #' + j.jobKe) : 'tanpa nomor job';
+      const label = g.jobKey === 'TANPA_JOB' ? 'tanpa job' : ('job ' + g.jobKey);
 
-      const prods = Array.from(j.produkSet).join(' ').toLowerCase();
+      const prodStr = Array.from(g.produkSet).join(' ').toLowerCase();
 
-      const mems = Object.keys(j.memberCounts).join(' ').toLowerCase();
+      const memStr = Object.keys(g.members).join(' ').toLowerCase();
 
-      return label.includes(q) || prods.includes(q) || mems.includes(q);
+      return label.includes(q) || prodStr.includes(q) || memStr.includes(q);
 
     });
 
 
 
-    jobList.sort((a, b) => sortDir === 'ASC' ? (a.sortNum - b.sortNum) : (b.sortNum - a.sortNum));
+    jobGroups.sort((a, b) => sortDir === 'ASC' ? (a.jobNum - b.jobNum) : (b.jobNum - a.jobNum));
 
 
 
-    document.getElementById('admTotalJobCount').innerText = Object.keys(jobMap).filter(k => k !== '__TANPA_JOB__').length + ' Job';
+    document.getElementById('admTotalJobCount').innerText = Object.keys(jobMap).filter(k => k !== 'TANPA_JOB').length;
 
-    document.getElementById('admJobOrderCount').innerText = totalOrderSemua + ' pesanan';
+    document.getElementById('admJobOrderCount').innerText = totalOrdersAll + ' pesanan';
 
-    document.getElementById('admJobTotalCo').innerText = formatRp(totalCoSemua);
+    document.getElementById('admJobTotalCo').innerText = formatRp(totalCoAll);
 
-    document.getElementById('admJobTotalKomisi').innerText = formatRp(totalKomisiSemua);
+    document.getElementById('admJobTotalKomisi').innerText = formatRp(totalKomisiAll);
 
-    document.getElementById('admJobDiterimaCount').innerText = totalDiterimaSemua + ' diterima';
+    document.getElementById('admJobDiterimaCount').innerText = totalDiterimaAll + ' diterima';
 
 
 
-    if (jobList.length === 0) {
+    if (jobGroups.length === 0) {
 
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada data job yang cocok.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Data rekap job tidak ditemukan.</div>';
 
       return;
 
@@ -9046,89 +8944,55 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    listEl.innerHTML = jobList.map(j => {
+    listEl.innerHTML = jobGroups.map(g => {
 
-      const judulJob = j.jobKe ? 'Job #' + j.jobKe : 'Tanpa Nomor Job';
+      const judulJob = g.jobKey === 'TANPA_JOB' ? 'Belum Diisi Job Ke' : ('Job ' + g.jobKey);
 
-      const filterVal = j.jobKe || '__NONE__';
+      const produkList = Array.from(g.produkSet).slice(0, 2).join(', ') || '-';
 
-      const produkText = Array.from(j.produkSet).slice(0, 2).join(', ') || '-';
+      const memberEntries = Object.entries(g.members).sort((a, b) => b[1] - a[1]);
 
-      const memberEntries = Object.entries(j.memberCounts).sort((a, b) => b[1] - a[1]);
+      const chipsHtml = memberEntries.map(([nama, jml]) => `<span class="job-chip">${nama} (${jml}x)</span>`).join('');
 
-      const adaBelumVerif = j.orderUnverified > 0;
-
-      const cardClass = adaBelumVerif ? 'order-unverified' : 'order-verified';
+      const btnLihat = g.jobKey !== 'TANPA_JOB' ? `<button type="button" class="btn-pill-view" onclick="lihatPesananJob('${g.jobKey}')">Lihat Pesanan</button>` : '';
 
 
 
       return `
 
-        <div class="order-row card-spacious ${cardClass}">
+        <div class="order-row">
 
           <div>
 
             <div class="order-top">
 
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-
-                <span class="pill pill-job" style="font-size:12px;">${judulJob}</span>
-
-                <span>${j.totalOrder} Pesanan (${j.totalQty} Unit)</span>
-
-              </div>
-
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
 
-                <span class="pill ${adaBelumVerif ? 'pill-wait' : 'pill-ok'}">
+                <span class="pill pill-job">${judulJob}</span>
 
-                  ${adaBelumVerif ? (j.orderVerified + '/' + j.totalOrder + ' Verif • ' + j.orderUnverified + ' Belum') : 'Semua Terverif'}
-
-                </span>
-
-                <button type="button" class="btn-pill-view" onclick="bukaPesananJob('${filterVal}')">Lihat Pesanan →</button>
+                <span>${g.totalOrder} Pesanan</span>
 
               </div>
+
+              ${btnLihat}
 
             </div>
 
-            <div style="color:var(--text-muted); margin-bottom:10px; font-size:13px;">Produk: <b style="color:var(--text-main);">${produkText}</b></div>
+            <div style="color:var(--text-muted); margin-bottom:6px; font-size:12px;">Produk: <b>${produkList}</b></div>
 
-            <div class="row-3 stat-strip" style="background:rgba(255,255,255,0.88); border:1px solid rgba(44,64,61,0.14);">
+            <div style="display:flex; justify-content:space-between; font-size:12px; background:#F4F8F7; padding:7px 9px; border-radius:9px;">
 
-              <div>
+              <span>Diterima: <b style="color:#15803d;">${g.orderDiterima}/${g.totalOrder}</b></span>
 
-                <div style="color:var(--text-muted); font-size:11.5px;">Total CO</div>
+              <span>CO: <b>${formatRp(g.totalHargaCo)}</b></span>
 
-                <div class="stat-strip-val" style="font-weight:800; color:var(--gold-dark);">${formatRp(j.totalCo)}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted); font-size:11.5px;">Terverifikasi</div>
-
-                <div class="stat-strip-val" style="font-weight:800; color:${adaBelumVerif ? '#92400E' : 'var(--verif-green)'};">${j.orderVerified} / ${j.totalOrder}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted); font-size:11.5px;">Total Komisi</div>
-
-                <div class="stat-strip-val" style="font-weight:800; color:var(--slate-deep);">${formatRp(j.totalKomisi)}</div>
-
-              </div>
+              <span>Komisi: <b style="color:var(--gold-dark);">${formatRp(g.totalKomisi)}</b></span>
 
             </div>
 
           </div>
 
-          <div class="job-member-chips">
-
-            ${memberEntries.map(([mName, cnt]) => `<span class="job-chip">${mName}: <b>${cnt}</b></span>`).join('')}
-
-          </div>
+          <div class="job-member-chips">${chipsHtml}</div>
 
         </div>
 
@@ -9140,47 +9004,17 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.bukaPesananJob = function(jobFilterVal) {
-
-    document.getElementById('adminFilterJob').value = jobFilterVal;
+  window.lihatPesananJob = function(jobVal) {
 
     document.getElementById('adminFilterEvent').value = 'ALL';
 
+    document.getElementById('adminFilterJob').value = jobVal;
+
     document.getElementById('adminFilterStatus').value = 'ALL';
 
+    document.getElementById('adminCariNama').value = '';
+
     switchTab('tab-admin-orders');
-
-  };
-
-
-
-  window.simpanVerifikasiAdmin = async function(rowNumber) {
-
-    const ket = document.getElementById('admKet_' + rowNumber).value;
-
-    const kom = document.getElementById('admKom_' + rowNumber).value;
-
-    const res = await fetch(API_URL, {
-
-      method: 'POST',
-
-      redirect: 'follow',
-
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-      body: JSON.stringify({ action: 'adminUpdateOrder', username: currentUser.username, password: currentUser.password, rowNumber, ketPengiriman: ket, komisi: kom })
-
-    }).then(r => r.json());
-
-
-
-    if (res.status === 'sukses') {
-
-      tampilkanToast('Verifikasi pesanan baris #' + rowNumber + ' tersimpan!', '');
-
-      muatDataPortal({ silent: true });
-
-    } else showAppAlert(res.pesan, 'Gagal Menyimpan', 'error');
 
   };
 
@@ -9190,21 +9024,27 @@ RAM/ROM: 8/128GB"></textarea>
 
     const listEl = document.getElementById('listAdminKlaim');
 
-    const pendingList = (cachedData.klaimList || []).filter(k => k.status === 'PENDING');
+    const klaimList = cachedData.klaimList || [];
+
+    const pendingCount = klaimList.filter(k => k.status === 'PENDING').length;
+
+
 
     ['badgeAdminKlaim', 'pcBadgeAdminKlaim'].forEach(id => {
 
       const el = document.getElementById(id);
 
-      if (el) { el.innerText = pendingList.length; el.style.display = pendingList.length > 0 ? 'inline-block' : 'none'; }
+      if (el) { el.innerText = pendingCount; el.style.display = pendingCount > 0 ? 'inline-block' : 'none'; }
 
     });
 
 
 
-    if ((cachedData.klaimList || []).length === 0) {
+    if (!listEl) return;
 
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Belum ada pengajuan klaim.</div>';
+    if (klaimList.length === 0) {
+
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Belum ada pengajuan klaim fee.</div>';
 
       return;
 
@@ -9212,7 +9052,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    listEl.innerHTML = cachedData.klaimList.map(k => `
+    listEl.innerHTML = klaimList.map(k => `
 
       <div class="order-row ${k.status === 'DONE' ? 'order-verified' : 'order-unverified'}">
 
@@ -9220,27 +9060,17 @@ RAM/ROM: 8/128GB"></textarea>
 
           <div class="order-top">
 
-            <span>${k.namaMember} — ${formatRp(k.nominal)}</span>
+            <span>${k.namaMember}</span>
 
             <span class="pill ${k.status === 'DONE' ? 'pill-ok' : 'pill-wait'}">${k.status}</span>
 
           </div>
 
-          <div style="margin-bottom:4px;">Transfer ke DANA: <b>${k.noDana}</b></div>
-
-          <div style="color:var(--text-muted); font-size:11.5px;">Diajukan: ${k.timestamp}</div>
+          <div style="margin-bottom:6px; font-size:12.5px;">Nominal: <b style="color:var(--slate-deep);">${formatRp(k.nominal)}</b> • DANA: <b>${k.noDana}</b></div>
 
         </div>
 
-        ${k.status === 'PENDING' ? `
-
-          <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(44,64,61,0.14);">
-
-            <button type="button" class="btn-small" style="width:100%;" onclick="approveKlaimAdmin(${k.rowNumber}, '${k.namaMember}', ${k.nominal})">Tandai Sudah Cair (DONE)</button>
-
-          </div>
-
-        ` : ''}
+        ${k.status === 'PENDING' ? `<div style="margin-top:8px; text-align:right;"><button type="button" class="btn-small" onclick="approveKlaimAdmin(${k.rowNumber}, '${k.namaMember}', ${k.nominal}, this)">Tandai Sudah Cair (DONE)</button></div>` : ''}
 
       </div>
 
@@ -9250,59 +9080,85 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.approveKlaimAdmin = async function(rowNumber, nama, nominal) {
+  window.approveKlaimAdmin = async function(rowNumber, nama, nominal, btn) {
 
-    const ok = await showAppConfirm('Konfirmasi bahwa ' + formatRp(nominal) + ' sudah ditransfer ke DANA ' + nama + '?', 'Konfirmasi Pencairan Fee', 'Ya, Sudah Cair', false);
+    const ok = await showAppConfirm('Konfirmasi sudah transfer ' + formatRp(nominal) + ' ke DANA milik ' + nama + '?', 'Konfirmasi Pencairan', 'Ya, Sudah Cair', false);
 
     if (!ok) return;
 
-    const res = await fetch(API_URL, {
+    btn.disabled = true;
 
-      method: 'POST',
-
-      redirect: 'follow',
-
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-      body: JSON.stringify({ action: 'adminApproveKlaim', username: currentUser.username, password: currentUser.password, rowNumber })
-
-    }).then(r => r.json());
+    btn.innerText = '...';
 
 
 
-    if (res.status === 'sukses') {
+    try {
 
-      await showAppAlert(res.pesan, 'Pencairan Selesai', 'success');
+      const res = await fetch(API_URL, {
 
-      muatDataPortal({ silent: true });
+        method: 'POST',
 
-    } else showAppAlert(res.pesan, 'Gagal', 'error');
+        redirect: 'follow',
+
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+        body: JSON.stringify({
+
+          action: 'adminApproveKlaim',
+
+          username: currentUser.username,
+
+          password: currentUser.password,
+
+          rowNumber
+
+        })
+
+      }).then(r => r.json());
+
+
+
+      if (res.status === 'sukses') {
+
+        await showAppAlert(res.pesan, 'Pencairan Selesai', 'success');
+
+        muatDataPortal({ silent: false });
+
+      } else {
+
+        await showAppAlert(res.pesan, 'Gagal', 'error');
+
+        btn.disabled = false;
+
+      }
+
+    } catch (e) {
+
+      await showAppAlert('Gagal memproses klaim: ' + e, 'Error', 'error');
+
+      btn.disabled = false;
+
+    }
 
   };
 
 
 
-  // =========================================================================
-
-  // AKUN MEMBER (KOTAK LEBIH BESAR + 3 STATUS WARNA: KUNING, HIJAU, POLOS)
-
-  // =========================================================================
-
   function renderAdminMembers() {
 
     const q = (document.getElementById('adminCariMember').value || '').toLowerCase();
 
-    const modeFilter = document.getElementById('adminFilterMemberSaldo').value;
+    const filterMode = document.getElementById('adminFilterMemberSaldo').value;
 
     const listEl = document.getElementById('listAdminMembers');
 
-    const sumLineEl = document.getElementById('adminMemberSummaryLine');
+    const summaryLine = document.getElementById('adminMemberSummaryLine');
 
     const allStats = cachedData.memberStats || [];
 
 
 
-    let totalBelumKlaim = 0, totalPending = 0, totalSudahDibayar = 0, countPunyaSaldo = 0;
+    let totalBelumKlaim = 0, totalPending = 0, totalSudahCair = 0, countPunyaSaldo = 0;
 
     allStats.forEach(m => {
 
@@ -9310,9 +9166,9 @@ RAM/ROM: 8/128GB"></textarea>
 
       totalPending += Number(m.pending || 0);
 
-      totalSudahDibayar += Number(m.sudahCair || 0);
+      totalSudahCair += Number(m.sudahCair || 0);
 
-      if (Number(m.sisaSaldo || 0) > 0) countPunyaSaldo++;
+      if (Number(m.sisaSaldo || 0) > 0) countPunyaSaldo += 1;
 
     });
 
@@ -9324,35 +9180,33 @@ RAM/ROM: 8/128GB"></textarea>
 
     document.getElementById('admTotalPendingKlaim').innerText = formatRp(totalPending);
 
-    document.getElementById('admTotalSudahDibayar').innerText = formatRp(totalSudahDibayar);
+    document.getElementById('admTotalSudahDibayar').innerText = formatRp(totalSudahCair);
 
 
 
     const filtered = allStats.filter(m => {
 
-      const matchText = m.namaAsli.toLowerCase().includes(q) || (m.username && m.username.toLowerCase().includes(q)) || (m.noDana && m.noDana.toLowerCase().includes(q));
+      const matchText = !q || m.namaAsli.toLowerCase().includes(q) || (m.username && m.username.toLowerCase().includes(q)) || (m.noDana && m.noDana.toLowerCase().includes(q));
 
-      if (!matchText) return false;
+      let matchMode = true;
 
-      if (modeFilter === 'ADA_SALDO') return m.sisaSaldo > 0;
+      if (filterMode === 'ADA_SALDO') matchMode = m.sisaSaldo > 0;
 
-      if (modeFilter === 'SUDAH_CAIR') return m.sudahCair > 0;
+      else if (filterMode === 'SUDAH_CAIR') matchMode = m.sudahCair > 0;
 
-      if (modeFilter === 'BELUM_ORDER') return m.totalOrder === 0;
+      else if (filterMode === 'BELUM_ORDER') matchMode = m.totalOrder === 0;
 
-      return true;
+      return matchText && matchMode;
 
     });
 
 
 
-    sumLineEl.innerText = `Menampilkan ${filtered.length} dari ${allStats.length} member terdaftar.`;
-
-
+    summaryLine.innerText = 'Menampilkan ' + filtered.length + ' dari ' + allStats.length + ' akun member terdaftar.';
 
     if (filtered.length === 0) {
 
-      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Tidak ada data member yang sesuai filter.</div>';
+      listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px;">Data member tidak ditemukan.</div>';
 
       return;
 
@@ -9362,97 +9216,37 @@ RAM/ROM: 8/128GB"></textarea>
 
     listEl.innerHTML = filtered.map(m => {
 
-      const sisa = Number(m.sisaSaldo || 0);
-
-      const cair = Number(m.sudahCair || 0);
-
-      const pending = Number(m.pending || 0);
-
-
-
-      let cardClass = 'order-neutral';
-
-      let badgeHtml = '<span class="pill pill-neutral">Belum Ada Saldo</span>';
-
-      if (sisa > 0) {
-
-        cardClass = 'order-unverified';
-
-        badgeHtml = '<span class="pill pill-wait">Belum Klaim</span>';
-
-      } else if (cair > 0 || pending > 0) {
-
-        cardClass = 'order-verified';
-
-        badgeHtml = '<span class="pill pill-ok">Sudah Cair</span>';
-
-      }
-
-
+      const safeNama = m.namaAsli.replace(/'/g, "\\'");
 
       return `
 
-        <div class="order-row card-spacious ${cardClass}">
+        <div class="order-row ${m.sisaSaldo > 0 ? 'order-verified' : ''}">
 
           <div>
 
             <div class="order-top">
 
-              <div>
+              <span>${m.namaAsli} <span style="font-weight:500; color:var(--text-muted);">(@${m.username})</span></span>
 
-                <span>${m.namaAsli}</span>
-
-                <span style="color:var(--text-muted); font-weight:400; font-size:12.5px;"> (@${m.username})</span>
-
-              </div>
-
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-
-                ${badgeHtml}
-
-                <span class="pill pill-job">${m.totalOrder} Order</span>
-
-              </div>
+              <button type="button" class="btn-pill-view" onclick="lihatPesananMember('${safeNama}')">Lihat Order</button>
 
             </div>
 
-            <div style="margin-bottom:10px; color:var(--text-muted); font-size:13px;">No DANA: <b style="color:var(--text-main);">${m.noDana || '-'}</b></div>
+            <div style="color:var(--text-muted); margin-bottom:8px; font-size:12px;">
 
-            <div class="row-3 stat-strip" style="background:rgba(255,255,255,0.88); border:1px solid rgba(44,64,61,0.14);">
-
-              <div>
-
-                <div style="color:var(--text-muted); font-size:11.5px;">Total Komisi</div>
-
-                <div class="stat-strip-val" style="font-weight:800;">${formatRp(m.totalKomisi)}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted); font-size:11.5px;">Sudah Cair</div>
-
-                <div class="stat-strip-val" style="font-weight:800; color:var(--slate-deep);">${formatRp(m.sudahCair)}</div>
-
-              </div>
-
-              <div>
-
-                <div style="color:var(--text-muted); font-size:11.5px;">Belum Klaim</div>
-
-                <div class="stat-strip-val" style="font-weight:800; color:${sisa > 0 ? '#92400E' : 'var(--text-muted)'};">${formatRp(sisa)}</div>
-
-              </div>
+              DANA: <b>${m.noDana || '-'}</b> • Order Diterima: <b>${m.orderDiterima}/${m.totalOrder}</b>
 
             </div>
-
-            ${m.pending > 0 ? `<div style="margin-top:8px; font-size:12px; color:#92400E; font-weight:700;">Sedang antre pencairan: ${formatRp(m.pending)}</div>` : ''}
 
           </div>
 
-          <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(44,64,61,0.14); text-align:right;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; background:#F4F8F7; border-radius:9px; padding:8px; font-size:11.5px;">
 
-            <button type="button" class="btn-hapus" onclick="resetPasswordMember('${m.username}', '${m.namaAsli}')">Reset Password</button>
+            <div><span style="color:var(--text-muted); display:block;">Total Hak</span><b>${formatRp(m.komisiDiterima)}</b></div>
+
+            <div><span style="color:var(--text-muted); display:block;">Sudah Cair</span><b style="color:#15803d;">${formatRp(m.sudahCair)}</b></div>
+
+            <div><span style="color:var(--text-muted); display:block;">Belum Diklaim</span><b style="color:${m.sisaSaldo > 0 ? 'var(--gold-dark)' : 'var(--text-muted)'};">${formatRp(m.sisaSaldo)}</b></div>
 
           </div>
 
@@ -9466,85 +9260,251 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.resetPasswordMember = async function(targetUsername, namaMember) {
+  window.lihatPesananMember = function(namaAsli) {
 
-    const passBaru = prompt('Masukkan password baru untuk ' + namaMember + ' (' + targetUsername + '):');
+    document.getElementById('adminCariNama').value = namaAsli;
 
-    if (!passBaru || passBaru.trim() === '') return;
+    document.getElementById('adminFilterEvent').value = 'ALL';
 
+    document.getElementById('adminFilterJob').value = 'ALL';
 
+    document.getElementById('adminFilterStatus').value = 'ALL';
 
-    const res = await fetch(API_URL, {
-
-      method: 'POST',
-
-      redirect: 'follow',
-
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-      body: JSON.stringify({ action: 'adminResetPassword', username: currentUser.username, password: currentUser.password, targetUsername, passwordBaru: passBaru.trim() })
-
-    }).then(r => r.json());
-
-
-
-    await showAppAlert(res.pesan, res.status === 'sukses' ? 'Password Direset' : 'Gagal', res.status === 'sukses' ? 'success' : 'error');
+    switchTab('tab-admin-orders');
 
   };
 
 
 
-  // =========================================================================
+  async function ajukanKlaimSekarang() {
 
-  // FORM INPUT MEMBER (SCREENSHOT DI POSISI PALING ATAS + STATE TERKUNCI)
+    const nom = Number(document.getElementById('inputNominalKlaim').value);
 
-  // =========================================================================
+    const msgEl = document.getElementById('klaimStatusMsg');
 
-  async function muatMasterData() {
+    const btn = document.getElementById('btnAjukanKlaim');
+
+
+
+    if (!nom || nom <= 0) {
+
+      msgEl.style.color = '#dc2626';
+
+      msgEl.innerText = 'Masukkan nominal klaim yang valid.';
+
+      return;
+
+    }
+
+
+
+    btn.disabled = true;
+
+    btn.innerText = 'MENGIRIM PENGAJUAN...';
+
+    msgEl.innerText = '';
+
+
 
     try {
 
-      const res = await fetch(API_URL + '?action=getMasterData').then(r => r.json());
+      const res = await fetch(API_URL, {
 
-      if (res && (Array.isArray(res.produk) || Array.isArray(res.alamat))) {
+        method: 'POST',
 
-        masterData = {
+        redirect: 'follow',
 
-          produk: res.produk || [],
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 
-          alamat: res.alamat || []
+        body: JSON.stringify({
 
-        };
+          action: 'klaimFee',
+
+          username: currentUser.username,
+
+          password: currentUser.password,
+
+          nominal: nom
+
+        })
+
+      }).then(r => r.json());
+
+
+
+      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
+
+      msgEl.innerText = res.pesan;
+
+      if (res.status === 'sukses') {
+
+        document.getElementById('inputNominalKlaim').value = '';
+
+        muatDataPortal({ silent: false });
 
       }
 
-    } catch (e) {}
+    } catch (e) {
+
+      msgEl.style.color = '#dc2626';
+
+      msgEl.innerText = 'Gagal mengajukan klaim: ' + e;
+
+    } finally {
+
+      btn.disabled = false;
+
+      btn.innerText = 'AJUKAN KLAIM SEKARANG';
+
+    }
 
   }
 
 
 
-  function terapkanProdukKeKartu(card, namaProduk) {
+  async function simpanProfilBaru() {
 
-    if (!namaProduk) return;
+    const danaBaru = document.getElementById('profDana').value.trim();
+
+    const passBaru = document.getElementById('profPassBaru').value.trim();
+
+    const msgEl = document.getElementById('profilStatusMsg');
+
+    const btn = document.getElementById('btnSimpanProfil');
+
+
+
+    btn.disabled = true;
+
+    btn.innerText = 'MENYIMPAN...';
+
+    msgEl.innerText = '';
+
+
+
+    try {
+
+      const res = await fetch(API_URL, {
+
+        method: 'POST',
+
+        redirect: 'follow',
+
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
+        body: JSON.stringify({
+
+          action: 'updateProfil',
+
+          username: currentUser.username,
+
+          password: currentUser.password,
+
+          noDanaBaru: danaBaru,
+
+          passBaru: passBaru
+
+        })
+
+      }).then(r => r.json());
+
+
+
+      if (res.status === 'sukses') {
+
+        currentUser.noDana = res.noDana;
+
+        if (res.password) currentUser.password = res.password;
+
+        localStorage.setItem('cbkh_auth', JSON.stringify(currentUser));
+
+        document.getElementById('noDana').value = currentUser.noDana;
+
+        document.getElementById('klaimTujuanDana').value = 'DANA - ' + currentUser.noDana;
+
+        document.getElementById('profPassBaru').value = '';
+
+        msgEl.style.color = '#15803d';
+
+        msgEl.innerText = res.pesan;
+
+      } else {
+
+        msgEl.style.color = '#dc2626';
+
+        msgEl.innerText = res.pesan;
+
+      }
+
+    } catch (e) {
+
+      msgEl.style.color = '#dc2626';
+
+      msgEl.innerText = 'Gagal menyimpan profil: ' + e;
+
+    } finally {
+
+      btn.disabled = false;
+
+      btn.innerText = 'SIMPAN PERUBAHAN PROFIL';
+
+    }
+
+  }
+
+
+
+  // Form Input Barang CO
+
+  const container = document.getElementById('items-container');
+
+  const template = document.getElementById('card-template');
+
+
+
+  function muatMasterData() {
+
+    fetch(API_URL)
+
+      .then(res => res.json())
+
+      .then(data => {
+
+        if (data.status === 'sukses') {
+
+          masterData = { produk: data.produk || [], alamat: data.alamat || [] };
+
+        }
+
+      })
+
+      .catch(() => {});
+
+  }
+
+
+
+  function terapkanProdukKeKartu(card, namaProdukBaru) {
+
+    if (!namaProdukBaru) return;
 
     const pVal = card.querySelector('.produkVal');
 
-    const pMan = card.querySelector('.produkManual');
-
     const pTrig = card.querySelector('.produkTrigger');
 
+    const pMan = card.querySelector('.produkManual');
+
+    const cleanTarget = namaProdukBaru.trim();
+
+    const cocokMaster = masterData.produk.find(p => p.toLowerCase() === cleanTarget.toLowerCase());
 
 
-    const adaDiMaster = (masterData.produk || []).some(p => p.toLowerCase() === namaProduk.toLowerCase());
 
-    if (adaDiMaster) {
+    if (cocokMaster) {
 
-      const exact = masterData.produk.find(p => p.toLowerCase() === namaProduk.toLowerCase());
+      pVal.value = cocokMaster;
 
-      pVal.value = exact;
-
-      setTriggerLabel(pTrig, exact, false);
+      setTriggerLabel(pTrig, cocokMaster, false);
 
       pMan.style.display = 'none';
 
@@ -9558,7 +9518,7 @@ RAM/ROM: 8/128GB"></textarea>
 
       pMan.style.display = 'block';
 
-      pMan.value = namaProduk;
+      pMan.value = cleanTarget;
 
     }
 
@@ -9566,65 +9526,7 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  function terapkanDataScreenshotKeKartu(card, processed) {
-
-    card._lockedFile = processed;
-
-    const btnBox = card.querySelector('.ssUploadBtn');
-
-    const btnText = card.querySelector('.ssUploadText');
-
-    const badge = card.querySelector('.ssUploadBadge');
-
-    const prevWrap = card.querySelector('.ssPreviewWrap');
-
-    const thumbImg = card.querySelector('.ssThumb');
-
-    const fileNameEl = card.querySelector('.ssFileNameText');
-
-
-
-    btnBox.classList.add('has-file');
-
-    btnText.innerHTML = `<svg class="icon-svg" style="color:#16a34a;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Screenshot Terkunci`;
-
-    badge.className = 'pill pill-ok ssUploadBadge';
-
-    badge.innerText = 'Siap Kirim';
-
-    thumbImg.src = processed.previewUrl;
-
-    fileNameEl.innerText = processed.fileName;
-
-    prevWrap.style.display = 'flex';
-
-  }
-
-
-
-  function updateNomorKartu() {
-
-    document.querySelectorAll('.item-card').forEach((card, index) => {
-
-      card.querySelector('.card-title').innerText = `Pesanan #${index + 1}`;
-
-      card.querySelector('.btn-hapus').style.display = index === 0 ? 'none' : 'inline-block';
-
-    });
-
-  }
-
-
-
-  function tambahBaris(dataSalinan = null) {
-
-    const container = document.getElementById('items-container');
-
-    const clone = document.getElementById('card-template').content.cloneNode(true);
-
-    const card = clone.querySelector('.item-card');
-
-
+  function muatSemuaSelectKeKartu(card) {
 
     card.querySelector('.apkTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'APK'));
 
@@ -9636,67 +9538,37 @@ RAM/ROM: 8/128GB"></textarea>
 
     card.querySelector('.statusTrigger').addEventListener('click', () => bukaPickerUniversal(card, 'STATUS'));
 
-    card.querySelector('.tglOrderTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglOrder', 'tglOrderTrigger', 'Tanggal Order'));
+    card.querySelector('.tglOrderTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglOrder', 'tglOrderTrigger', 'Pilih Tanggal Order'));
 
-    card.querySelector('.tglDiterimaTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglDiterima', 'tglDiterimaTrigger', 'Tanggal Diterima'));
+    card.querySelector('.tglDiterimaTrigger').addEventListener('click', () => bukaKalenderPicker(card, 'tglDiterima', 'tglDiterimaTrigger', 'Pilih Tanggal Diterima'));
 
-
-
-    const ssInput = card.querySelector('.ssFile');
-
-    const ssBtn = card.querySelector('.ssUploadBtn');
-
-    const ssGanti = card.querySelector('.ssGantiBtn');
-
-    const ssThumb = card.querySelector('.ssThumb');
+  }
 
 
 
-    ssBtn.addEventListener('click', () => ssInput.click());
+  function perbaruiNomorKartu() {
 
-    ssGanti.addEventListener('click', () => ssInput.click());
+    const cards = container.querySelectorAll('.item-card');
 
-    ssThumb.addEventListener('click', () => {
+    cards.forEach((card, idx) => {
 
-      if (card._lockedFile && card._lockedFile.previewUrl) {
+      card.querySelector('.card-title').innerText = `Pesanan #${idx + 1}`;
 
-        bukaScreenshotPopup(encodeURIComponent(card._lockedFile.previewUrl), encodeURIComponent('Pratinjau: ' + (card._lockedFile.fileName || 'Screenshot')));
-
-      }
+      card.querySelector('.btn-hapus').style.display = cards.length > 1 ? 'inline-block' : 'none';
 
     });
 
+  }
 
 
-    ssInput.addEventListener('change', async function() {
 
-      const file = this.files && this.files[0] ? this.files[0] : null;
+  function tambahBaris(dataSalinan = null) {
 
-      if (!file) return;
+    const clone = template.content.cloneNode(true);
 
-      const badge = card.querySelector('.ssUploadBadge');
+    const card = clone.querySelector('.item-card');
 
-      badge.innerText = 'Memproses...';
-
-      try {
-
-        const processed = await prosesDanKunciGambar(file);
-
-        terapkanDataScreenshotKeKartu(card, processed);
-
-        // Reset nilai input file agar pemilihan ulang file yang sama tetap memicu event 'change' tanpa mereset kolom lain
-
-        this.value = '';
-
-      } catch (err) {
-
-        badge.innerText = 'Gagal';
-
-        showAppAlert('Gagal membaca file gambar. Silakan pilih ulang foto screenshot.', 'Error Gambar', 'error');
-
-      }
-
-    });
+    muatSemuaSelectKeKartu(card);
 
 
 
@@ -9718,7 +9590,7 @@ RAM/ROM: 8/128GB"></textarea>
 
       card.querySelector('.jobVal').value = dataSalinan.jobVal;
 
-      setTriggerLabel(card.querySelector('.jobTrigger'), dataSalinan.jobLabelText, !dataSalinan.jobVal);
+      setTriggerLabel(card.querySelector('.jobTrigger'), dataSalinan.jobTriggerText, dataSalinan.jobVal === '');
 
       if (dataSalinan.jobVal === '__MANUAL__') {
 
@@ -9732,11 +9604,9 @@ RAM/ROM: 8/128GB"></textarea>
 
       card.querySelector('.namaPenerima').value = dataSalinan.namaPenerima;
 
-
-
       card.querySelector('.produkVal').value = dataSalinan.produkVal;
 
-      setTriggerLabel(card.querySelector('.produkTrigger'), dataSalinan.produkLabelText, !dataSalinan.produkVal);
+      setTriggerLabel(card.querySelector('.produkTrigger'), dataSalinan.produkTriggerText, dataSalinan.produkVal === '');
 
       if (dataSalinan.produkVal === '__MANUAL__') {
 
@@ -9750,11 +9620,9 @@ RAM/ROM: 8/128GB"></textarea>
 
       card.querySelector('.qty').value = dataSalinan.qty;
 
-
-
       card.querySelector('.alamatVal').value = dataSalinan.alamatVal;
 
-      setTriggerLabel(card.querySelector('.alamatTrigger'), dataSalinan.alamatLabelText, !dataSalinan.alamatVal);
+      setTriggerLabel(card.querySelector('.alamatTrigger'), dataSalinan.alamatTriggerText, dataSalinan.alamatVal === '');
 
       if (dataSalinan.alamatVal === '__MANUAL__') {
 
@@ -9774,29 +9642,79 @@ RAM/ROM: 8/128GB"></textarea>
 
       card.querySelector('.namaKurir').value = dataSalinan.namaKurir;
 
+      card.querySelector('.tglOrder').value = dataSalinan.tglOrder;
 
+      setTriggerLabel(card.querySelector('.tglOrderTrigger'), dataSalinan.tglOrder ? formatTanggalIndo(dataSalinan.tglOrder) : 'Pilih tanggal...', !dataSalinan.tglOrder);
 
-      if (dataSalinan.tglOrder) {
+      card.querySelector('.tglDiterima').value = dataSalinan.tglDiterima;
 
-        card.querySelector('.tglOrder').value = dataSalinan.tglOrder;
-
-        setTriggerLabel(card.querySelector('.tglOrderTrigger'), formatTanggalIndo(dataSalinan.tglOrder), false);
-
-      }
-
-      if (dataSalinan.tglDiterima) {
-
-        card.querySelector('.tglDiterima').value = dataSalinan.tglDiterima;
-
-        setTriggerLabel(card.querySelector('.tglDiterimaTrigger'), formatTanggalIndo(dataSalinan.tglDiterima), false);
-
-      }
+      setTriggerLabel(card.querySelector('.tglDiterimaTrigger'), dataSalinan.tglDiterima ? formatTanggalIndo(dataSalinan.tglDiterima) : 'Opsional...', !dataSalinan.tglDiterima);
 
     }
 
 
 
-    card.querySelector('.btn-hapus').addEventListener('click', () => { card.remove(); updateNomorKartu(); });
+    const fileInput = card.querySelector('.ssFile');
+
+    const uploadBtn = card.querySelector('.ssUploadBtn');
+
+    const gantiBtn = card.querySelector('.ssGantiBtn');
+
+    const previewWrap = card.querySelector('.ssPreviewWrap');
+
+    const thumbImg = card.querySelector('.ssThumb');
+
+    const fileNameText = card.querySelector('.ssFileNameText');
+
+    const uploadBadge = card.querySelector('.ssUploadBadge');
+
+
+
+    uploadBtn.addEventListener('click', () => fileInput.click());
+
+    gantiBtn.addEventListener('click', () => fileInput.click());
+
+
+
+    fileInput.addEventListener('change', async function() {
+
+      const f = this.files && this.files[0];
+
+      if (!f) return;
+
+      uploadBadge.innerText = 'Memproses...';
+
+      try {
+
+        const locked = await prosesDanKunciGambar(f);
+
+        card._lockedScreenshot = { fileData: locked.fileData, fileName: locked.fileName };
+
+        thumbImg.src = locked.previewUrl;
+
+        fileNameText.innerText = locked.fileName;
+
+        previewWrap.style.display = 'flex';
+
+        uploadBtn.classList.add('has-file');
+
+        uploadBadge.className = 'pill pill-ok ssUploadBadge';
+
+        uploadBadge.innerText = 'Siap';
+
+      } catch (err) {
+
+        uploadBadge.innerText = 'Gagal';
+
+        showAppAlert('Gagal memproses foto screenshot. Silakan pilih ulang.', 'Error Foto', 'error');
+
+      }
+
+    });
+
+
+
+    card.querySelector('.btn-hapus').addEventListener('click', () => { card.remove(); perbaruiNomorKartu(); });
 
     card.querySelector('.btn-duplikat').addEventListener('click', () => {
 
@@ -9806,7 +9724,7 @@ RAM/ROM: 8/128GB"></textarea>
 
         jobVal: card.querySelector('.jobVal').value,
 
-        jobLabelText: card.querySelector('.jobTrigger .picker-trigger-text').innerText,
+        jobTriggerText: card.querySelector('.jobTrigger .picker-trigger-text').innerText,
 
         jobManual: card.querySelector('.jobManual').value,
 
@@ -9814,7 +9732,7 @@ RAM/ROM: 8/128GB"></textarea>
 
         produkVal: card.querySelector('.produkVal').value,
 
-        produkLabelText: card.querySelector('.produkTrigger .picker-trigger-text').innerText,
+        produkTriggerText: card.querySelector('.produkTrigger .picker-trigger-text').innerText,
 
         produkManual: card.querySelector('.produkManual').value,
 
@@ -9822,7 +9740,7 @@ RAM/ROM: 8/128GB"></textarea>
 
         alamatVal: card.querySelector('.alamatVal').value,
 
-        alamatLabelText: card.querySelector('.alamatTrigger .picker-trigger-text').innerText,
+        alamatTriggerText: card.querySelector('.alamatTrigger .picker-trigger-text').innerText,
 
         alamatManual: card.querySelector('.alamatManual').value,
 
@@ -9844,171 +9762,167 @@ RAM/ROM: 8/128GB"></textarea>
 
     container.appendChild(card);
 
-    updateNomorKartu();
+    perbaruiNomorKartu();
 
   }
 
 
 
-  async function kirimSemuaData() {
+  document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
 
-    const cards = document.querySelectorAll('.item-card');
 
-    const btn = document.getElementById('btnSubmit');
+
+  document.getElementById('btnSubmit').addEventListener('click', async () => {
 
     const statusEl = document.getElementById('status');
 
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    const cards = container.querySelectorAll('.item-card');
+
+    const items = [];
+
+    const seenPesanan = new Set();
+
+    const seenResi = new Set();
+
 
 
     for (let i = 0; i < cards.length; i++) {
 
       const c = cards[i];
 
-      const no = i + 1;
+      const noUrut = i + 1;
 
-      const pVal = c.querySelector('.produkVal').value;
 
-      const pMan = c.querySelector('.produkManual').value.trim();
-
-      const namaProduk = (pVal === '__MANUAL__') ? pMan : pVal;
-
-      const aVal = c.querySelector('.alamatVal').value;
-
-      const aMan = c.querySelector('.alamatManual').value.trim();
-
-      const alamat = (aVal === '__MANUAL__') ? aMan : aVal;
 
       const jVal = c.querySelector('.jobVal').value;
 
       let jobKeAngka = '';
 
-      if (jVal === '__MANUAL__') jobKeAngka = cleanAngka(c.querySelector('.jobManual').value);
+      if (jVal === '__MANUAL__') {
 
-      else if (jVal) {
+        jobKeAngka = cleanAngka(c.querySelector('.jobManual').value);
 
-        const foundJob = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === String(jVal));
+      } else if (jVal) {
 
-        jobKeAngka = foundJob ? String(foundJob.jobNum) : '';
+        const jObj = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === String(jVal));
 
-      }
-
-      const noResi = c.querySelector('.noResi').value.trim();
-
-
-
-      if (!c._lockedFile || !c._lockedFile.fileData) {
-
-        await showAppAlert(`Pesanan #${no}: Wajib mengunggah bukti screenshot terlebih dahulu di bagian paling atas!`, 'Screenshot Belum Diunggah', 'error'); return;
+        jobKeAngka = jObj ? String(jObj.jobNum) : cleanAngka(jVal);
 
       }
+
+
 
       if (!jobKeAngka || Number(jobKeAngka) < 1) {
 
-        await showAppAlert(`Pesanan #${no}: Job Ke wajib dipilih atau diisi angka minimal 1!`, 'Data Belum Lengkap', 'error'); return;
+        statusEl.style.color = '#dc2626';
+
+        statusEl.innerText = `Pilih / isi "Job Ke" (angka) pada Pesanan #${noUrut}!`;
+
+        return;
 
       }
 
-      if (!c.querySelector('.namaPenerima').value.trim()) { await showAppAlert(`Pesanan #${no}: Nama Penerima wajib diisi!`, 'Data Belum Lengkap', 'error'); return; }
 
-      if (!namaProduk) { await showAppAlert(`Pesanan #${no}: Nama Produk wajib dipilih/diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-      if (!alamat) { await showAppAlert(`Pesanan #${no}: Alamat Pesanan wajib dipilih/diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-      if (!c.querySelector('.hargaCo').value) { await showAppAlert(`Pesanan #${no}: Harga CO wajib diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-      if (!c.querySelector('.noPesanan').value.trim()) { await showAppAlert(`Pesanan #${no}: ID / Nomer Pesanan wajib diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-      if (!noResi) { await showAppAlert(`Pesanan #${no}: Nomer Resi wajib diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-      if (!c.querySelector('.tglOrder').value) { await showAppAlert(`Pesanan #${no}: Tanggal Order wajib diisi!`, 'Data Belum Lengkap', 'error'); return; }
-
-    }
-
-
-
-    btn.disabled = true;
-
-    statusEl.style.color = '#334155';
-
-    statusEl.innerText = 'Menyiapkan data & mengunggah screenshot...';
-
-
-
-    const itemsPayload = [];
-
-    for (let i = 0; i < cards.length; i++) {
-
-      const c = cards[i];
 
       const pVal = c.querySelector('.produkVal').value;
 
-      const pMan = c.querySelector('.produkManual').value.trim();
+      const produkFinal = (pVal === '__MANUAL__') ? c.querySelector('.produkManual').value.trim() : pVal;
 
       const aVal = c.querySelector('.alamatVal').value;
 
-      const aMan = c.querySelector('.alamatManual').value.trim();
+      const alamatFinal = (aVal === '__MANUAL__') ? c.querySelector('.alamatManual').value.trim() : aVal;
 
-      const jVal = c.querySelector('.jobVal').value;
+      const namaPenerima = c.querySelector('.namaPenerima').value.trim();
 
-      let jobKeAngka = '';
+      const hargaCo = c.querySelector('.hargaCo').value;
 
-      if (jVal === '__MANUAL__') jobKeAngka = cleanAngka(c.querySelector('.jobManual').value);
+      const noPesanan = c.querySelector('.noPesanan').value.trim();
 
-      else if (jVal) {
+      const noResi = c.querySelector('.noResi').value.trim();
 
-        const foundJob = (cachedData.masterJobs || []).find(item => String(item.rowNumber) === String(jVal));
+      const tglOrder = c.querySelector('.tglOrder').value;
 
-        jobKeAngka = foundJob ? String(foundJob.jobNum) : '';
+      const lockedImg = c._lockedScreenshot;
+
+
+
+      if (!namaPenerima || !produkFinal || !alamatFinal || !hargaCo || !noPesanan || !noResi || !tglOrder || !lockedImg) {
+
+        statusEl.style.color = '#dc2626';
+
+        statusEl.innerText = `Lengkapi semua kolom wajib (termasuk Resi & Screenshot) pada Pesanan #${noUrut}!`;
+
+        return;
 
       }
 
 
 
-      const formatTgl = (val) => {
+      const pNorm = noPesanan.toUpperCase();
 
-        if (!val) return '';
+      const rNorm = noResi.toUpperCase();
 
-        const [y, m, d] = val.split('-');
+      if (seenPesanan.has(pNorm)) {
 
-        return `${d}/${m}/${y}`;
+        statusEl.style.color = '#dc2626';
 
-      };
+        statusEl.innerText = `ID Pesanan "${noPesanan}" ganda di formulir (Pesanan #${noUrut}).`;
+
+        return;
+
+      }
+
+      if (seenResi.has(rNorm)) {
+
+        statusEl.style.color = '#dc2626';
+
+        statusEl.innerText = `Nomor Resi "${noResi}" ganda di formulir (Pesanan #${noUrut}).`;
+
+        return;
+
+      }
+
+      seenPesanan.add(pNorm);
+
+      seenResi.add(rNorm);
 
 
 
-      itemsPayload.push({
+      items.push({
 
         apk: c.querySelector('.apk').value,
 
         jobKe: Number(jobKeAngka),
 
-        namaPenerima: c.querySelector('.namaPenerima').value.trim(),
+        namaPenerima,
 
-        namaProduk: (pVal === '__MANUAL__') ? pMan : pVal,
+        namaProduk: produkFinal,
 
         qty: c.querySelector('.qty').value,
 
-        alamat: (aVal === '__MANUAL__') ? aMan : aVal,
+        alamat: alamatFinal,
 
-        hargaCo: cleanAngka(c.querySelector('.hargaCo').value),
+        hargaCo,
 
         hargaMax: '',
 
-        noPesanan: c.querySelector('.noPesanan').value.trim(),
+        noPesanan,
 
-        noResi: c.querySelector('.noResi').value.trim(),
+        noResi,
 
         ketPengiriman: c.querySelector('.ketPengiriman').value,
 
         namaKurir: c.querySelector('.namaKurir').value.trim(),
 
-        tglOrder: formatTgl(c.querySelector('.tglOrder').value),
+        tglOrder,
 
-        tglDiterima: formatTgl(c.querySelector('.tglDiterima').value),
+        tglDiterima: c.querySelector('.tglDiterima').value,
 
-        fileData: c._lockedFile.fileData,
+        fileData: lockedImg.fileData,
 
-        fileName: c._lockedFile.fileName
+        fileName: lockedImg.fileName
 
       });
 
@@ -10016,13 +9930,19 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-    statusEl.innerText = `Mengirim ${itemsPayload.length} pesanan...`;
+    btnSubmit.disabled = true;
+
+    btnSubmit.innerText = 'MENGIRIM DATA...';
+
+    statusEl.style.color = 'var(--slate-deep)';
+
+    statusEl.innerText = 'Mengunggah foto & menyimpan data...';
 
 
 
     try {
 
-      const res = await fetch(API_URL, {
+      const response = await fetch(API_URL, {
 
         method: 'POST',
 
@@ -10032,121 +9952,55 @@ RAM/ROM: 8/128GB"></textarea>
 
         body: JSON.stringify({
 
-          action: 'submitOrders',
+          action: 'submitOrder',
 
           username: currentUser.username,
 
           password: currentUser.password,
 
-          items: itemsPayload
+          items
 
         })
 
-      }).then(r => r.json());
+      });
+
+      const result = await response.json();
 
 
 
-      statusEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
+      if (result.status === 'sukses') {
 
-      statusEl.innerText = res.pesan;
+        statusEl.style.color = '#15803d';
 
+        statusEl.innerText = result.pesan;
 
-
-      if (res.status === 'sukses') {
-
-        await showAppAlert(res.pesan, 'Berhasil Dikirim', 'success');
-
-        document.getElementById('items-container').innerHTML = '';
+        container.innerHTML = '';
 
         tambahBaris();
 
-        muatDataPortal({ silent: true });
+        muatDataPortal({ silent: false });
 
-        muatMasterData();
+        setTimeout(() => { statusEl.innerText = ''; }, 5000);
 
       } else {
 
-        await showAppAlert(res.pesan, 'Gagal Mengirim', 'error');
+        statusEl.style.color = '#dc2626';
+
+        statusEl.innerText = 'Gagal: ' + result.pesan;
 
       }
 
-    } catch (e) {
+    } catch (err) {
 
       statusEl.style.color = '#dc2626';
 
-      statusEl.innerText = 'Gagal mengirim: ' + e;
-
-      await showAppAlert('Gagal mengirim: ' + e, 'Error Koneksi', 'error');
+      statusEl.innerText = 'Terjadi kesalahan koneksi.';
 
     } finally {
 
-      btn.disabled = false;
+      btnSubmit.disabled = false;
 
-    }
-
-  }
-
-
-
-  document.getElementById('btnAjukanKlaim').addEventListener('click', async () => {
-
-    const nom = Number(cleanAngka(document.getElementById('inputNominalKlaim').value));
-
-    const msgEl = document.getElementById('klaimStatusMsg');
-
-    const btn = document.getElementById('btnAjukanKlaim');
-
-
-
-    if (nom <= 0) { msgEl.style.color = '#dc2626'; msgEl.innerText = 'Masukkan nominal klaim yang valid.'; return; }
-
-
-
-    btn.disabled = true;
-
-    msgEl.style.color = 'var(--text-muted)';
-
-    msgEl.innerText = 'Mengirim pengajuan klaim...';
-
-
-
-    try {
-
-      const res = await fetch(API_URL, {
-
-        method: 'POST',
-
-        redirect: 'follow',
-
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-        body: JSON.stringify({ action: 'requestClaim', username: currentUser.username, password: currentUser.password, nominal: nom })
-
-      }).then(r => r.json());
-
-
-
-      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
-
-      msgEl.innerText = res.pesan;
-
-      if (res.status === 'sukses') {
-
-        await showAppAlert(res.pesan, 'Pengajuan Klaim Terkirim', 'success');
-
-        muatDataPortal({ silent: true });
-
-      }
-
-    } catch (e) {
-
-      msgEl.style.color = '#dc2626';
-
-      msgEl.innerText = 'Gagal mengajukan klaim.';
-
-    } finally {
-
-      btn.disabled = false;
+      btnSubmit.innerText = 'KIRIM SEMUA DATA CO';
 
     }
 
@@ -10154,91 +10008,19 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  document.getElementById('btnSimpanProfil').addEventListener('click', async () => {
-
-    const danaBaru = document.getElementById('profDana').value.trim();
-
-    const passBaru = document.getElementById('profPassBaru').value.trim();
-
-    const msgEl = document.getElementById('profilStatusMsg');
-
-    const btn = document.getElementById('btnSimpanProfil');
-
-
-
-    if (!danaBaru) { msgEl.style.color = '#dc2626'; msgEl.innerText = 'Nomor DANA tidak boleh kosong.'; return; }
-
-
-
-    btn.disabled = true;
-
-    msgEl.innerText = 'Menyimpan perubahan...';
-
-
-
-    try {
-
-      const res = await fetch(API_URL, {
-
-        method: 'POST',
-
-        redirect: 'follow',
-
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-        body: JSON.stringify({ action: 'updateProfile', username: currentUser.username, password: currentUser.password, noDanaBaru: danaBaru, passwordBaru: passBaru })
-
-      }).then(r => r.json());
-
-
-
-      msgEl.style.color = res.status === 'sukses' ? '#15803d' : '#dc2626';
-
-      msgEl.innerText = res.pesan;
-
-
-
-      if (res.status === 'sukses') {
-
-        currentUser.noDana = danaBaru;
-
-        if (passBaru) currentUser.password = passBaru;
-
-        localStorage.setItem('cbkh_auth', JSON.stringify(currentUser));
-
-        document.getElementById('noDana').value = danaBaru;
-
-        document.getElementById('klaimTujuanDana').value = 'DANA - ' + danaBaru;
-
-        document.getElementById('profPassBaru').value = '';
-
-        await showAppAlert(res.pesan, 'Profil Diperbarui', 'success');
-
-      }
-
-    } catch (e) {
-
-      msgEl.style.color = '#dc2626';
-
-      msgEl.innerText = 'Gagal menyimpan profil.';
-
-    } finally {
-
-      btn.disabled = false;
-
-    }
-
-  });
-
-
-
-  function prosesLogout() {
+  function lakukanLogout() {
 
     if (autoRefreshTimer) clearInterval(autoRefreshTimer);
 
     localStorage.removeItem('cbkh_auth');
 
-    location.reload();
+    currentUser = null;
+
+    document.getElementById('app-screen').style.display = 'none';
+
+    document.getElementById('login-screen').style.display = 'block';
+
+    document.getElementById('loginPass').value = '';
 
   }
 
@@ -10246,17 +10028,19 @@ RAM/ROM: 8/128GB"></textarea>
 
   document.getElementById('btnLogin').addEventListener('click', prosesLogin);
 
-  document.getElementById('btnLogout').addEventListener('click', prosesLogout);
+  document.getElementById('loginPass').addEventListener('keypress', (e) => { if (e.key === 'Enter') prosesLogin(); });
 
-  document.getElementById('pcBtnLogout').addEventListener('click', prosesLogout);
+  document.getElementById('btnLogout').addEventListener('click', lakukanLogout);
+
+  document.getElementById('pcBtnLogout').addEventListener('click', lakukanLogout);
 
   document.getElementById('btnRefresh').addEventListener('click', () => muatDataPortal({ silent: false }));
 
   document.getElementById('pcBtnRefresh').addEventListener('click', () => muatDataPortal({ silent: false }));
 
-  document.getElementById('btnTambah').addEventListener('click', () => tambahBaris());
+  document.getElementById('btnAjukanKlaim').addEventListener('click', ajukanKlaimSekarang);
 
-  document.getElementById('btnSubmit').addEventListener('click', kirimSemuaData);
+  document.getElementById('btnSimpanProfil').addEventListener('click', simpanProfilBaru);
 
 
 
@@ -10267,6 +10051,8 @@ RAM/ROM: 8/128GB"></textarea>
   document.getElementById('adminFilterJob').addEventListener('change', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
 
   document.getElementById('adminFilterStatus').addEventListener('change', () => { adminOrdersRenderLimit = 60; renderAdminOrders(); });
+
+  document.getElementById('btnMoreAdmin').addEventListener('click', () => { adminOrdersRenderLimit += 50; renderAdminOrders(); });
 
   document.getElementById('adminCariMasterJob').addEventListener('input', renderMasterJobsAdmin);
 
@@ -10280,19 +10066,17 @@ RAM/ROM: 8/128GB"></textarea>
 
 
 
-  window.addEventListener('DOMContentLoaded', () => {
+  const savedAuth = localStorage.getItem('cbkh_auth');
 
-    const saved = localStorage.getItem('cbkh_auth');
+  if (savedAuth) {
 
-    if (saved) {
+    try { masukAplikasi(JSON.parse(savedAuth)); } catch (e) { localStorage.removeItem('cbkh_auth'); }
 
-      try { masukAplikasi(JSON.parse(saved)); } catch (e) { localStorage.removeItem('cbkh_auth'); }
-
-    }
-
-  });
+  }
 
 </script>
+
+
 
 </body>
 
