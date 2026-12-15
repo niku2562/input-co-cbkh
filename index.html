@@ -63,7 +63,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* INDIKATOR LIVE AUTO-SYNC */
     .live-pill {
       display: inline-flex;
       align-items: center;
@@ -102,7 +101,6 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-    /* NOTIFIKASI TOAST REALTIME */
     .toast-stack {
       position: fixed;
       top: 14px;
@@ -385,7 +383,6 @@
       flex-shrink: 0;
     }
 
-    /* CUSTOM UPLOAD SCREENSHOT ANTI-RESET ANDROID */
     .upload-drop-btn {
       width: 100%;
       border: 1.5px dashed var(--primary-border);
@@ -433,7 +430,6 @@
       flex-shrink: 0;
     }
 
-    /* CHIP FILTER ESTETIK DI PANTAUAN BARANG */
     .status-chip-bar {
       display: flex;
       gap: 8px;
@@ -473,7 +469,6 @@
       border-color: #dc2626;
     }
 
-    /* MODAL / BOTTOM-SHEET ESTETIK */
     .picker-overlay {
       position: fixed;
       inset: 0;
@@ -637,7 +632,6 @@
       flex-shrink: 0;
     }
 
-    /* CUSTOM DATE PICKER ESTETIK */
     .cal-body { padding: 14px 16px 18px 16px; }
     .cal-quick-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .cal-quick-btn {
@@ -934,7 +928,6 @@
 </head>
 <body>
 
-<!-- WADAH NOTIFIKASI REALTIME TOAST -->
 <div class="toast-stack" id="toastStack"></div>
 
 <!-- HALAMAN LOGIN -->
@@ -961,7 +954,7 @@
       <div style="font-size:12px; color:var(--text-muted);" id="welcomeText">Halo, Member</div>
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-      <span class="live-pill" id="liveStatusPill" title="Pembaruan otomatis aktif setiap 25 detik">
+      <span class="live-pill" id="liveStatusPill" title="Pembaruan otomatis aktif setiap 28 detik">
         <span class="live-dot"></span>
         <span id="liveStatusText">Live • Sinkron</span>
       </span>
@@ -1137,7 +1130,6 @@
     <button type="button" class="btn-submit" id="btnSimpanProfil">Simpan Perubahan Profil</button>
     <div id="profilStatusMsg" class="msg-box"></div>
 
-    <!-- KOTAK SARAN & MASUKAN KE ADMIN -->
     <div class="saran-box-card" id="boxSaranMember">
       <div class="section-title" style="margin-bottom:4px;">💬 Kotak Saran & Masukan ke Admin</div>
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
@@ -1526,9 +1518,11 @@ RAM/ROM: 4GB/64GB"></textarea>
     </div>
   </div>
 </template>
+
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec';
   let currentUser = null;
+  let activeTabId = '';
   let cachedData = { orders: [], klaimList: [], ringkasan: {}, memberStats: [], masterJobs: [], saranList: [], pengumuman: { teks: '', updatedAt: '' } };
   let masterData = { produk: [], alamat: [] };
   let activePickerState = null;
@@ -1563,6 +1557,18 @@ RAM/ROM: 4GB/64GB"></textarea>
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
   const cleanAngka = (v) => (v || '').toString().replace(/[^0-9]/g, '');
 
+  function apiPost(payload) {
+    return fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
   function tampilkanToast(pesan, tipe) {
     const stack = document.getElementById('toastStack');
     if (!stack) return;
@@ -1593,9 +1599,8 @@ RAM/ROM: 4GB/64GB"></textarea>
     if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) && active.id !== 'loginUser' && active.id !== 'loginPass') {
       return true;
     }
-    const pickerOpen = document.getElementById('universalPickerOverlay').style.display === 'flex';
-    const calOpen = document.getElementById('calendarPickerOverlay').style.display === 'flex';
-    if (pickerOpen || calOpen) return true;
+    if (document.getElementById('universalPickerOverlay').style.display === 'flex') return true;
+    if (document.getElementById('calendarPickerOverlay').style.display === 'flex') return true;
 
     const editDrawers = document.querySelectorAll('.edit-drawer');
     for (let i = 0; i < editDrawers.length; i++) {
@@ -2023,13 +2028,50 @@ RAM/ROM: 4GB/64GB"></textarea>
     span.classList.toggle('picker-placeholder', !!isPlaceholder);
   }
 
+  // ==========================================
+  // LAZY TAB RENDERING (CEPAT & RINGAN)
+  // ==========================================
+  function renderTabAktif(tabId) {
+    if (!currentUser) return;
+    if (currentUser.role === 'ADMIN') {
+      if (tabId === 'tab-admin-orders') {
+        isiDropdownFilterEvent();
+        isiDropdownFilterJob();
+        renderAdminOrders();
+      } else if (tabId === 'tab-admin-master-jobs') {
+        renderMasterJobsAdmin();
+      } else if (tabId === 'tab-admin-events') {
+        renderAdminEvents();
+      } else if (tabId === 'tab-admin-jobs') {
+        renderAdminJobs();
+      } else if (tabId === 'tab-admin-klaim') {
+        renderAdminKlaim();
+      } else if (tabId === 'tab-admin-members') {
+        renderAdminMembers();
+      } else if (tabId === 'tab-admin-saran') {
+        renderAdminSaran();
+      }
+    } else {
+      if (tabId === 'tab-dashboard') {
+        renderMemberDashboard();
+      } else if (tabId === 'tab-pantauan') {
+        perbaruiHitunganChipMember();
+        renderMemberPantauan();
+      } else if (tabId === 'tab-klaim') {
+        renderMemberKlaim();
+      }
+    }
+  }
+
   function switchTab(tabId) {
+    activeTabId = tabId;
     document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabId);
     });
     const target = document.getElementById(tabId);
     if (target) target.style.display = 'block';
+    renderTabAktif(tabId);
   }
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2046,6 +2088,19 @@ RAM/ROM: 4GB/64GB"></textarea>
       document.getElementById('saranPesan').focus();
     }, 100);
   });
+
+  function keluarKeLogin(pesanError) {
+    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    localStorage.removeItem('cbkh_auth');
+    currentUser = null;
+    document.getElementById('app-screen').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'block';
+    const statusEl = document.getElementById('loginStatus');
+    if (pesanError && statusEl) {
+      statusEl.style.color = '#dc2626';
+      statusEl.innerText = pesanError;
+    }
+  }
 
   function masukAplikasi(userObj) {
     currentUser = userObj;
@@ -2097,16 +2152,10 @@ RAM/ROM: 4GB/64GB"></textarea>
     statusEl.innerText = '';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'login', username: user, password: pass })
-      }).then(r => r.json());
-
+      const res = await apiPost({ action: 'login', username: user, password: pass });
       if (res.status === 'sukses') {
         const authObj = {
-          username: user,
+          username: res.username || user,
           password: pass,
           namaAsli: res.namaAsli,
           noDana: res.noDana,
@@ -2116,16 +2165,23 @@ RAM/ROM: 4GB/64GB"></textarea>
         masukAplikasi(authObj);
       } else {
         statusEl.style.color = '#dc2626';
-        statusEl.innerText = res.pesan;
+        statusEl.innerText = res.pesan || 'Gagal masuk.';
       }
     } catch (e) {
       statusEl.style.color = '#dc2626';
-      statusEl.innerText = 'Koneksi gagal: ' + e;
+      statusEl.innerText = 'Koneksi gagal: ' + e.message;
     } finally {
       btn.disabled = false;
       btn.innerText = 'Masuk';
     }
   }
+
+  document.getElementById('loginPass').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') prosesLogin();
+  });
+  document.getElementById('loginUser').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('loginPass').focus();
+  });
 
   // ==========================================
   // SARAN & MASUKAN (MEMBER & ADMIN)
@@ -2162,19 +2218,14 @@ RAM/ROM: 4GB/64GB"></textarea>
     msgEl.innerText = 'Mengirim masukan ke Admin...';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'memberKirimSaran',
-          username: currentUser.username,
-          password: currentUser.password,
-          kategori,
-          pesan,
-          isAnonim
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'memberKirimSaran',
+        username: currentUser.username,
+        password: currentUser.password,
+        kategori,
+        pesan,
+        isAnonim
+      });
 
       msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
       msgEl.innerText = res.pesan;
@@ -2191,22 +2242,26 @@ RAM/ROM: 4GB/64GB"></textarea>
     }
   });
 
+  function perbaruiBadgeAdminNav() {
+    const pendingKlaim = (cachedData.klaimList || []).filter(k => k.status === 'PENDING').length;
+    const badgeKlaim = document.getElementById('badgeAdminKlaim');
+    if (badgeKlaim) {
+      badgeKlaim.innerText = pendingKlaim;
+      badgeKlaim.style.display = pendingKlaim > 0 ? 'inline-block' : 'none';
+    }
+
+    const baruSaran = (cachedData.saranList || []).filter(s => s.status === 'BARU').length;
+    const badgeSaran = document.getElementById('badgeAdminSaran');
+    if (badgeSaran) {
+      badgeSaran.innerText = baruSaran;
+      badgeSaran.style.display = baruSaran > 0 ? 'inline-block' : 'none';
+    }
+  }
+
   function renderAdminSaran() {
     const listEl = document.getElementById('listAdminSaran');
-    const badgeEl = document.getElementById('badgeAdminSaran');
     if (!listEl) return;
-
     const saranList = cachedData.saranList || [];
-    const baruCount = saranList.filter(s => s.status === 'BARU').length;
-
-    if (badgeEl) {
-      if (baruCount > 0) {
-        badgeEl.innerText = baruCount;
-        badgeEl.style.display = 'inline-block';
-      } else {
-        badgeEl.style.display = 'none';
-      }
-    }
 
     if (saranList.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; color:#786868; padding:20px;">Belum ada saran atau masukan dari member.</div>';
@@ -2241,34 +2296,24 @@ RAM/ROM: 4GB/64GB"></textarea>
   }
 
   window.tandaiSaranAdmin = async function(rowNumber, statusBaru) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminTandaiSaranDibaca',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber,
-        statusBaru
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminTandaiSaranDibaca',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber,
+      statusBaru
+    });
     if (res.status === 'sukses') muatDataPortal({ silent: true });
   };
 
   window.hapusSaranAdmin = async function(rowNumber) {
     if (!confirm('Hapus masukan ini secara permanen?')) return;
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminHapusSaran',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminHapusSaran',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber
+    });
     if (res.status === 'sukses') muatDataPortal({ silent: true });
   };
 
@@ -2300,7 +2345,6 @@ RAM/ROM: 4GB/64GB"></textarea>
       document.getElementById('adminFilterEvent').value = 'ALL';
       document.getElementById('adminFilterJob').value = 'ALL';
       document.getElementById('adminFilterStatus').value = 'DUPLICATE';
-      renderAdminOrders();
       switchTab('tab-admin-orders');
     } else {
       pilihFilterChipMember('DUPLICATE');
@@ -2336,17 +2380,12 @@ RAM/ROM: 4GB/64GB"></textarea>
     msgEl.innerText = 'Menyimpan...';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'adminSavePengumuman',
-          username: currentUser.username,
-          password: currentUser.password,
-          teks: teksBaru
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'adminSavePengumuman',
+        username: currentUser.username,
+        password: currentUser.password,
+        teks: teksBaru
+      });
 
       msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
       msgEl.innerText = res.pesan;
@@ -2440,18 +2479,13 @@ RAM/ROM: 4GB/64GB"></textarea>
     msgEl.innerText = 'Mengimpor ' + parsed.length + ' job...';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'adminBulkSaveMasterJobs',
-          username: currentUser.username,
-          password: currentUser.password,
-          jobsList: parsed,
-          replaceAll: replaceAll
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'adminBulkSaveMasterJobs',
+        username: currentUser.username,
+        password: currentUser.password,
+        jobsList: parsed,
+        replaceAll: replaceAll
+      });
 
       msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
       msgEl.innerText = res.pesan;
@@ -2507,17 +2541,12 @@ RAM/ROM: 4GB/64GB"></textarea>
     msgEl.innerText = 'Menyimpan...';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'adminSaveMasterJob',
-          username: currentUser.username,
-          password: currentUser.password,
-          jobData: jobData
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'adminSaveMasterJob',
+        username: currentUser.username,
+        password: currentUser.password,
+        jobData: jobData
+      });
 
       msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
       msgEl.innerText = res.pesan;
@@ -2594,35 +2623,25 @@ RAM/ROM: 4GB/64GB"></textarea>
   };
 
   window.toggleStatusMasterJob = async function(rowNumber, statusBaru) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminToggleMasterJobStatus',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber: rowNumber,
-        statusBaru: statusBaru
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminToggleMasterJobStatus',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber: rowNumber,
+      statusBaru: statusBaru
+    });
     if (res.status === 'sukses') muatDataPortal({ silent: true });
     else alert(res.pesan);
   };
 
   window.hapusMasterJob = async function(rowNumber) {
     if (!confirm('Hapus job ini dari daftar pilihan?')) return;
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminDeleteMasterJob',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber: rowNumber
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminDeleteMasterJob',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber: rowNumber
+    });
     if (res.status === 'sukses') muatDataPortal({ silent: true });
     else alert(res.pesan);
   };
@@ -2658,17 +2677,12 @@ RAM/ROM: 4GB/64GB"></textarea>
     msgEl.innerText = 'Menambahkan pembatas event...';
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'adminTambahPembatasEvent',
-          username: currentUser.username,
-          password: currentUser.password,
-          namaEvent: namaEvent
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'adminTambahPembatasEvent',
+        username: currentUser.username,
+        password: currentUser.password,
+        namaEvent: namaEvent
+      });
 
       msgEl.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
       msgEl.innerText = res.pesan;
@@ -2683,8 +2697,10 @@ RAM/ROM: 4GB/64GB"></textarea>
       btn.disabled = false;
     }
   });
-</script>
-<script>
+
+  // ==========================================
+  // SMART AUTO-REFRESH & SYNC ENGINE
+  // ==========================================
   let autoRefreshTimer = null;
   let isSyncingNow = false;
 
@@ -2701,7 +2717,7 @@ RAM/ROM: 4GB/64GB"></textarea>
         return;
       }
       muatDataPortal({ silent: true });
-    }, 25000);
+    }, 28000);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -2763,18 +2779,14 @@ RAM/ROM: 4GB/64GB"></textarea>
     const isSilent = !!(opts && opts.silent);
     isSyncingNow = true;
     if (isSilent) updateLiveIndicator('live', 'Live • Cek Data...');
+    else updateLiveIndicator('live', 'Memuat Data...');
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'getDashboard',
-          username: currentUser.username,
-          password: currentUser.password
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'getDashboard',
+        username: currentUser.username,
+        password: currentUser.password
+      });
 
       if (res.status === 'sukses') {
         deteksiDanTampilkanNotifPerubahan(res);
@@ -2784,32 +2796,24 @@ RAM/ROM: 4GB/64GB"></textarea>
 
         const sedangEdit = sedangMengetikAtauBukaForm();
         if (currentUser.role === 'ADMIN') {
+          perbaruiBadgeAdminNav();
           if (!sedangEdit) {
-            isiDropdownFilterEvent();
-            isiDropdownFilterJob();
-            renderAdminOrders();
-            renderMasterJobsAdmin();
-            renderAdminEvents();
-            renderAdminJobs();
-            renderAdminKlaim();
-            renderAdminMembers();
-            renderAdminSaran();
-          } else {
-            renderAdminKlaim();
-            renderAdminSaran();
+            renderTabAktif(activeTabId || 'tab-admin-orders');
           }
         } else {
           renderMemberDashboard();
           perbaruiBadgeJobMember();
           perbaruiHitunganChipMember();
           if (!sedangEdit) {
-            renderMemberPantauan();
+            renderTabAktif(activeTabId || 'tab-dashboard');
           }
-          renderMemberKlaim();
         }
 
         const jamWib = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         updateLiveIndicator('live', 'Live • ' + jamWib);
+      } else if (res.code === 'AUTH_INVALID') {
+        keluarKeLogin('Sesi berakhir atau password akun Anda telah berubah. Silakan login kembali.');
+        return;
       }
     } catch (e) {
       updateLiveIndicator('paused', 'Live • Jeda Koneksi');
@@ -2819,11 +2823,11 @@ RAM/ROM: 4GB/64GB"></textarea>
   }
 
   function renderMemberDashboard() {
-    const r = cachedData.ringkasan;
+    const r = cachedData.ringkasan || {};
     document.getElementById('statSiapKlaim').innerText = formatRp(r.saldoSiapKlaim);
     document.getElementById('statTotalKomisi').innerText = formatRp(r.totalKomisiSemua);
     document.getElementById('statSudahCair').innerText = formatRp(r.totalCair);
-    document.getElementById('statTotalOrder').innerText = r.totalOrder + ' Pesanan';
+    document.getElementById('statTotalOrder').innerText = (r.totalOrder || 0) + ' Pesanan';
   }
 
   function perbaruiHitunganChipMember() {
@@ -2858,7 +2862,7 @@ RAM/ROM: 4GB/64GB"></textarea>
   function renderMemberPantauan() {
     const filter = document.getElementById('filterStatusMember').value;
     const listEl = document.getElementById('listPantauanMember');
-    const filtered = cachedData.orders.filter(o => {
+    const filtered = (cachedData.orders || []).filter(o => {
       if (filter === 'ALL') return true;
       if (filter === 'DUPLICATE') return o.isDuplicate;
       return o.ketPengiriman.toUpperCase() === filter;
@@ -3069,17 +3073,12 @@ RAM/ROM: 4GB/64GB"></textarea>
       fileName: filePayload.fileName
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'memberEditOrder',
-        username: currentUser.username,
-        password: currentUser.password,
-        orderData: orderData
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'memberEditOrder',
+      username: currentUser.username,
+      password: currentUser.password,
+      orderData: orderData
+    });
 
     alert(res.pesan);
     if (res.status === 'sukses') {
@@ -3090,24 +3089,19 @@ RAM/ROM: 4GB/64GB"></textarea>
 
   window.hapusOrderMember = async function(rowNumber) {
     if (!confirm('Yakin ingin menghapus pesanan ini secara permanen?')) return;
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'memberDeleteOrder',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber: rowNumber
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'memberDeleteOrder',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber: rowNumber
+    });
 
     alert(res.pesan);
     if (res.status === 'sukses') muatDataPortal({ silent: true });
   };
 
   function renderMemberKlaim() {
-    const r = cachedData.ringkasan;
+    const r = cachedData.ringkasan || {};
     document.getElementById('klaimSaldoView').innerText = formatRp(r.saldoSiapKlaim);
     document.getElementById('inputNominalKlaim').value = r.saldoSiapKlaim > 0 ? r.saldoSiapKlaim : '';
     document.getElementById('klaimPendingInfo').innerText = r.totalPending > 0
@@ -3115,7 +3109,7 @@ RAM/ROM: 4GB/64GB"></textarea>
       : 'Tidak ada antrean klaim pending.';
 
     const listEl = document.getElementById('listRiwayatKlaim');
-    if (cachedData.klaimList.length === 0) {
+    if (!cachedData.klaimList || cachedData.klaimList.length === 0) {
       listEl.innerHTML = '<div style="font-size:12px; color:#786868;">Belum ada riwayat klaim.</div>';
       return;
     }
@@ -3193,7 +3187,7 @@ RAM/ROM: 4GB/64GB"></textarea>
     const listEl = document.getElementById('listAdminOrders');
     const sumLineEl = document.getElementById('adminOrdersSummaryLine');
 
-    const filtered = cachedData.orders.filter(o => {
+    const filtered = (cachedData.orders || []).filter(o => {
       const jobStr = (o.jobKe || '').toString().trim();
       const matchText = o.namaAsli.toLowerCase().includes(q) ||
         o.namaProduk.toLowerCase().includes(q) ||
@@ -3235,7 +3229,7 @@ RAM/ROM: 4GB/64GB"></textarea>
               ${o.isDuplicate ? '<span class="pill pill-dup">⚠️ DOBEL</span>' : ''}
               <span class="pill pill-event">${o.eventName}</span>
               <span class="pill ${sudahVerif ? 'pill-ok' : 'pill-wait'}">${sudahVerif ? '✔ TERVERIFIKASI' : '⏳ BELUM VERIFIKASI'}</span>
-              ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" style="color:var(--primary);">Lihat SS</a>` : ''}
+              ${o.ssUrl ? `<a href="${o.ssUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Lihat SS</a>` : ''}
             </div>
           </div>
           <div>Penerima: ${o.namaPenerima} | ID: <b>${o.noPesanan}</b> | Resi: <b>${o.noResi || '-'}</b></div>
@@ -3368,11 +3362,12 @@ RAM/ROM: 4GB/64GB"></textarea>
   }
 
   window.bukaPesananEvent = function(eventName) {
+    isiDropdownFilterEvent();
+    isiDropdownFilterJob();
     const selEv = document.getElementById('adminFilterEvent');
     const selJob = document.getElementById('adminFilterJob');
     if (selEv) selEv.value = eventName;
     if (selJob) selJob.value = 'ALL';
-    renderAdminOrders();
     switchTab('tab-admin-orders');
   };
 
@@ -3499,27 +3494,16 @@ RAM/ROM: 4GB/64GB"></textarea>
   }
 
   window.bukaPesananJob = function(jobKey) {
+    isiDropdownFilterEvent();
+    isiDropdownFilterJob();
     const sel = document.getElementById('adminFilterJob');
     if (sel) sel.value = jobKey;
-    renderAdminOrders();
     switchTab('tab-admin-orders');
   };
 
   function renderAdminKlaim() {
     const listEl = document.getElementById('listAdminKlaim');
-    const badgeEl = document.getElementById('badgeAdminKlaim');
-    const pendingCount = cachedData.klaimList.filter(k => k.status === 'PENDING').length;
-
-    if (badgeEl) {
-      if (pendingCount > 0) {
-        badgeEl.innerText = pendingCount;
-        badgeEl.style.display = 'inline-block';
-      } else {
-        badgeEl.style.display = 'none';
-      }
-    }
-
-    if (cachedData.klaimList.length === 0) {
+    if (!cachedData.klaimList || cachedData.klaimList.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; padding:20px;">Belum ada pengajuan klaim.</div>';
       return;
     }
@@ -3544,7 +3528,6 @@ RAM/ROM: 4GB/64GB"></textarea>
     document.getElementById('adminFilterEvent').value = 'ALL';
     document.getElementById('adminFilterJob').value = 'ALL';
     document.getElementById('adminFilterStatus').value = 'ALL';
-    renderAdminOrders();
     switchTab('tab-admin-orders');
   };
 
@@ -3621,36 +3604,26 @@ RAM/ROM: 4GB/64GB"></textarea>
   window.simpanEditAdmin = async function(rowNumber) {
     const ket = document.getElementById('admSt_' + rowNumber).value;
     const kom = document.getElementById('admKom_' + rowNumber).value;
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminUpdateOrder',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber: rowNumber,
-        ketPengiriman: ket,
-        komisi: kom
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminUpdateOrder',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber: rowNumber,
+      ketPengiriman: ket,
+      komisi: kom
+    });
     alert(res.pesan);
     muatDataPortal({ silent: true });
   };
 
   window.approveKlaimAdmin = async function(rowNumber) {
     if (!confirm('Tandai klaim ini sudah ditransfer ke DANA member?')) return;
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'adminApproveKlaim',
-        username: currentUser.username,
-        password: currentUser.password,
-        rowNumber: rowNumber
-      })
-    }).then(r => r.json());
+    const res = await apiPost({
+      action: 'adminApproveKlaim',
+      username: currentUser.username,
+      password: currentUser.password,
+      rowNumber: rowNumber
+    });
     alert(res.pesan);
     muatDataPortal({ silent: true });
   };
@@ -3662,22 +3635,23 @@ RAM/ROM: 4GB/64GB"></textarea>
     btn.disabled = true;
     msg.innerText = 'Mengirim pengajuan...';
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
+    try {
+      const res = await apiPost({
         action: 'klaimFee',
         username: currentUser.username,
         password: currentUser.password,
         nominal: nom
-      })
-    }).then(r => r.json());
+      });
 
-    msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
-    msg.innerText = res.pesan;
-    btn.disabled = false;
-    if (res.status === 'sukses') muatDataPortal({ silent: true });
+      msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msg.innerText = res.pesan;
+      if (res.status === 'sukses') muatDataPortal({ silent: true });
+    } catch (e) {
+      msg.style.color = '#dc2626';
+      msg.innerText = 'Gagal mengajukan klaim.';
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   document.getElementById('btnSimpanProfil').addEventListener('click', async () => {
@@ -3685,28 +3659,28 @@ RAM/ROM: 4GB/64GB"></textarea>
     const passBaru = document.getElementById('profPassBaru').value.trim();
     const msg = document.getElementById('profilStatusMsg');
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
+    try {
+      const res = await apiPost({
         action: 'updateProfil',
         username: currentUser.username,
         password: currentUser.password,
         noDanaBaru: danaBaru,
         passBaru: passBaru
-      })
-    }).then(r => r.json());
+      });
 
-    msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
-    msg.innerText = res.pesan;
-    if (res.status === 'sukses') {
-      currentUser.noDana = res.noDana;
-      if (res.password) currentUser.password = res.password;
-      localStorage.setItem('cbkh_auth', JSON.stringify(currentUser));
-      document.getElementById('noDana').value = res.noDana;
-      document.getElementById('klaimTujuanDana').value = 'DANA - ' + res.noDana;
-      document.getElementById('profPassBaru').value = '';
+      msg.style.color = res.status === 'sukses' ? '#16a34a' : '#dc2626';
+      msg.innerText = res.pesan;
+      if (res.status === 'sukses') {
+        currentUser.noDana = res.noDana;
+        if (res.password) currentUser.password = res.password;
+        localStorage.setItem('cbkh_auth', JSON.stringify(currentUser));
+        document.getElementById('noDana').value = res.noDana;
+        document.getElementById('klaimTujuanDana').value = 'DANA - ' + res.noDana;
+        document.getElementById('profPassBaru').value = '';
+      }
+    } catch (e) {
+      msg.style.color = '#dc2626';
+      msg.innerText = 'Gagal menyimpan profil.';
     }
   });
 
@@ -3979,17 +3953,12 @@ RAM/ROM: 4GB/64GB"></textarea>
         });
       }
 
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'submitOrder',
-          username: currentUser.username,
-          password: currentUser.password,
-          items: items
-        })
-      }).then(r => r.json());
+      const res = await apiPost({
+        action: 'submitOrder',
+        username: currentUser.username,
+        password: currentUser.password,
+        items: items
+      });
 
       if (res.status === 'sukses') {
         statusEl.style.color = '#16a34a';
@@ -4020,15 +3989,22 @@ RAM/ROM: 4GB/64GB"></textarea>
   document.getElementById('adminSortJob').addEventListener('change', renderAdminJobs);
   document.getElementById('adminCariMember').addEventListener('input', renderAdminMembers);
   document.getElementById('adminFilterMemberSaldo').addEventListener('change', renderAdminMembers);
-  document.getElementById('btnLogout').addEventListener('click', () => {
-    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-    localStorage.removeItem('cbkh_auth');
-    location.reload();
-  });
+  document.getElementById('btnLogout').addEventListener('click', () => keluarKeLogin(''));
 
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('cbkh_auth');
-    if (saved) masukAplikasi(JSON.parse(saved));
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.username && parsed.password) {
+          masukAplikasi(parsed);
+        } else {
+          localStorage.removeItem('cbkh_auth');
+        }
+      } catch (e) {
+        localStorage.removeItem('cbkh_auth');
+      }
+    }
   });
 </script>
 </body>
