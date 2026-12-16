@@ -1450,6 +1450,25 @@
       max-width: 100% !important;
     }
   }
+   /* Mencegah sel grid 3-kolom saling bertabrakan saat berisi nominal ratusan juta */
+  .stats-grid-3 > div,
+  .row-3 > div {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  @media (max-width: 640px) {
+    .stats-grid-3 {
+      gap: 7px !important;
+    }
+    .stats-grid-3 .stat-box {
+      padding: 11px 8px !important;
+    }
+    .row-3.stat-strip {
+      gap: 6px !important;
+      padding: 9px 10px !important;
+    }
+  }
   </style>
 </head>
 <body>
@@ -5791,6 +5810,73 @@ function renderAdminMembers() {
       } else {
         history.back();
       }
+    });
+  })();
+  // =========================================================================
+  // AUTO-FIT UKURAN FONT NOMINAL (Mengukur lebar kolom grid agar tidak tabrakan)
+  // =========================================================================
+  (function aktifkanAutoFitNominal() {
+    function sesuaikanSemuaNominal() {
+      const kandidat = document.querySelectorAll(
+        '.stat-val, .stat-strip-val, .row-3 div, .stats-grid-3 div, [id*="Total" i], [id*="Saldo" i]'
+      );
+
+      kandidat.forEach(el => {
+        if (el.children.length > 0) return;
+
+        const teks = (el.textContent || '').trim();
+        if (!/^(Rp\s*[\d.,]+|\d+\s*(Job|Pesanan|Paket))$/i.test(teks)) return;
+
+        const kolomSel =
+          el.closest('.stat-box') ||
+          el.closest('.row-3 > div') ||
+          el.closest('.stats-grid-3 > div') ||
+          el.parentElement;
+
+        if (!kolomSel || kolomSel.offsetWidth === 0) return;
+
+        const styleSel = window.getComputedStyle(kolomSel);
+        const padLeft = parseFloat(styleSel.paddingLeft) || 0;
+        const padRight = parseFloat(styleSel.paddingRight) || 0;
+        const availableWidth = kolomSel.clientWidth - padLeft - padRight - 4;
+        if (availableWidth <= 0) return;
+
+        const isStripDalam = !!el.closest('.stat-strip, .row-3');
+        const maxFontSize = isStripDalam
+          ? (window.innerWidth <= 640 ? 13.5 : 15)
+          : (window.innerWidth <= 640 ? 18 : 21);
+        const minFontSize = 9;
+        let currentSize = maxFontSize;
+
+        el.style.display = 'inline-block';
+        el.style.whiteSpace = 'nowrap';
+        el.style.maxWidth = 'none';
+        el.style.fontSize = currentSize + 'px';
+
+        while (el.scrollWidth > availableWidth && currentSize > minFontSize) {
+          currentSize -= 0.5;
+          el.style.fontSize = currentSize + 'px';
+        }
+      });
+    }
+
+    window.addEventListener('resize', sesuaikanSemuaNominal);
+    document.addEventListener('DOMContentLoaded', sesuaikanSemuaNominal);
+
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.nav-btn, .sb-item, button')) {
+        setTimeout(sesuaikanSemuaNominal, 30);
+        setTimeout(sesuaikanSemuaNominal, 180);
+      }
+    });
+
+    const observer = new MutationObserver(() => {
+      requestAnimationFrame(sesuaikanSemuaNominal);
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
     });
   })();
 </script>
