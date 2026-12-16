@@ -5685,6 +5685,109 @@ function renderAdminMembers() {
     const obs = new MutationObserver(tandaiSemuaSelectAdmin);
     obs.observe(document.body, { childList: true, subtree: true });
   })();
+  // =========================================================================
+  // HANDLER TOMBOL BACK / SWIPE BACK DI HP (Mencegah langsung keluar web)
+  // =========================================================================
+  (function aktifkanNavigasiBackMobile() {
+    let tabHistoryStack = [];
+    let isHandlingPopState = false;
+    let lastBackPressTime = 0;
+
+    // 1. Dorong state awal sebagai jangkar di dalam aplikasi
+    if (!history.state || !history.state.cbkhRoot) {
+      history.replaceState({ cbkhRoot: true }, '');
+      history.pushState({ cbkhApp: true }, '');
+    }
+
+    // Helper: Deteksi nama tab yang sedang tampil di layar saat ini
+    function getTabAktifSekarang() {
+      const semuaTab = document.querySelectorAll('[id^="tab-"]');
+      for (let i = 0; i < semuaTab.length; i++) {
+        if (window.getComputedStyle(semuaTab[i]).display !== 'none') {
+          return semuaTab[i].id.replace(/^tab-/, '');
+        }
+      }
+      return null;
+    }
+
+    // 2. Bungkus fungsi switchTab bawaan agar mencatat riwayat perpindahan tab
+    if (typeof window.switchTab === 'function') {
+      const originalSwitchTab = window.switchTab;
+      window.switchTab = function(targetTab, ...args) {
+        const tabSebelum = getTabAktifSekarang();
+        const hasil = originalSwitchTab.apply(this, [targetTab, ...args]);
+        const tabSesudah = getTabAktifSekarang();
+
+        if (!isHandlingPopState && tabSebelum && tabSesudah && tabSebelum !== tabSesudah) {
+          if (tabHistoryStack[tabHistoryStack.length - 1] !== tabSebelum) {
+            tabHistoryStack.push(tabSebelum);
+            history.pushState({ cbkhTab: tabSesudah }, '');
+          }
+        }
+        return hasil;
+      };
+    }
+
+    // 3. Fungsi pembantu untuk mengecek & menutup modal pop-up yang sedang terbuka
+    function tutupModalTerbukaJikaAda() {
+      const picker = document.getElementById('universalPickerOverlay');
+      if (picker && window.getComputedStyle(picker).display !== 'none') {
+        if (typeof tutupUniversalPicker === 'function') tutupUniversalPicker(true);
+        else picker.style.display = 'none';
+        return true;
+      }
+
+      const semuaModal = document.querySelectorAll('.modal-overlay, .overlay, [id$="Overlay"], [id$="Modal"]');
+      for (let i = semuaModal.length - 1; i >= 0; i--) {
+        const m = semuaModal[i];
+        const styleDisplay = window.getComputedStyle(m).display;
+        if (styleDisplay !== 'none' && m.id !== 'login-screen' && m.id !== 'app-screen') {
+          m.style.display = 'none';
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // 4. Tangkap event tombol Back / Swipe Back dari HP
+    window.addEventListener('popstate', function(e) {
+      // Prioritas 1: Tutup modal/pop-up jika sedang terbuka
+      if (tutupModalTerbukaJikaAda()) {
+        history.pushState({ cbkhApp: true }, '');
+        return;
+      }
+
+      // Prioritas 2: Mundur ke kolom/tab fitur sebelumnya
+      while (tabHistoryStack.length > 0) {
+        const prevTab = tabHistoryStack.pop();
+        const currentTab = getTabAktifSekarang();
+        if (prevTab && prevTab !== currentTab) {
+          isHandlingPopState = true;
+          try {
+            if (typeof window.switchTab === 'function') {
+              window.switchTab(prevTab);
+            }
+          } finally {
+            isHandlingPopState = false;
+          }
+          history.pushState({ cbkhApp: true }, '');
+          return;
+        }
+      }
+
+      // Prioritas 3: Pengaman keluar aplikasi jika sudah kembali ke tab paling awal
+      const now = Date.now();
+      if (now - lastBackPressTime > 2000) {
+        lastBackPressTime = now;
+        history.pushState({ cbkhApp: true }, '');
+        if (typeof showToast === 'function') {
+          showToast('Tekan kembali sekali lagi untuk keluar');
+        }
+      } else {
+        history.back();
+      }
+    });
+  })();
 </script>
 </body>
 </html>
