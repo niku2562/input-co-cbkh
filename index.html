@@ -2494,53 +2494,21 @@ RAM/ROM: 8/128GB"></textarea>
     return (nama || 'CB').substring(0, 2).toUpperCase();
   }
 
-  // =========================================================================
-  // MANAJEMEN TOMBOL KEMBALI (BACK BUTTON) HP/BROWSER SAAT MODAL TERBUKA
-  // =========================================================================
-  function dorongHistoryModal(tagName) {
-    try {
-      window.history.pushState({ cbkhModal: tagName }, '', window.location.href);
-      modalHistoryDepth++;
-    } catch (e) {}
+// =========================================================================
+// MANAJEMEN TOMBOL KEMBALI (BACK BUTTON) TERPUSAT
+// =========================================================================
+function dorongHistoryModal(tagName) {
+  try {
+    window.history.pushState({ cbkhModal: tagName }, '', window.location.href);
+    modalHistoryDepth++;
+  } catch (e) {}
+}
+
+function tarikHistoryModalJikaAda() {
+  if (modalHistoryDepth > 0) {
+    modalHistoryDepth--;
   }
-
-  function tarikHistoryModalJikaAda() {
-    if (modalHistoryDepth > 0) {
-      modalHistoryDepth--;
-      try {
-        window.history.back();
-      } catch (e) {}
-    }
-  }
-
-  window.addEventListener('popstate', () => {
-    const ssOv = document.getElementById('ssLightboxOverlay');
-    const pkOv = document.getElementById('universalPickerOverlay');
-    const calOv = document.getElementById('calendarPickerOverlay');
-    const dlgOv = document.getElementById('customDialogOverlay');
-
-    if (ssOv && ssOv.style.display === 'flex') {
-      modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
-      tutupScreenshotPopup(true);
-      return;
-    }
-    if (pkOv && pkOv.style.display === 'flex') {
-      modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
-      tutupUniversalPicker(true);
-      return;
-    }
-    if (calOv && calOv.style.display === 'flex') {
-      modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
-      tutupKalenderPicker(true);
-      return;
-    }
-    if (dlgOv && dlgOv.style.display === 'flex') {
-      modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
-      dlgOv.style.display = 'none';
-      return;
-    }
-  });
-
+}
   // =========================================================================
   // FLOATING LIGHTBOX POP-UP UNTUK SCREENSHOT (TANPA PINDAH TAB)
   // =========================================================================
@@ -5706,7 +5674,7 @@ function renderAdminMembers() {
     obs.observe(document.body, { childList: true, subtree: true });
   })();
  // =========================================================================
-  // HANDLER TOMBOL BACK / SWIPE BACK DI HP (Mencegah layar kosong & keluar web)
+  // HANDLER TOMBOL BACK / SWIPE BACK TUNGGAL (Modal SS -> Picker -> Tab)
   // =========================================================================
   (function aktifkanNavigasiBackMobile() {
     let tabHistoryStack = [];
@@ -5714,26 +5682,20 @@ function renderAdminMembers() {
     let isHandlingPopState = false;
     let lastBackPressTime = 0;
 
-    // 1. Dorong state awal sebagai jangkar di dalam aplikasi
     if (!history.state || !history.state.cbkhRoot) {
       history.replaceState({ cbkhRoot: true }, '');
       history.pushState({ cbkhApp: true }, '');
     }
 
-    // Helper: Baca nama tab aktif langsung dari tombol navigasi yang sedang .active
     function deteksiTabDariTombolAktif() {
       const btn = document.querySelector('#memberNav .nav-btn.active, #adminNav .nav-btn.active, .sb-item.active');
       if (!btn) return null;
-      const onclickAttr = btn.getAttribute('onclick') || '';
-      const match = onclickAttr.match(/switchTab\(\s*['"]([^'"]+)['"]/);
-      return match ? match[1] : null;
+      return btn.dataset.tab || null;
     }
 
-    // 2. Bungkus fungsi switchTab bawaan agar mencatat parameter tab aslinya
     if (typeof window.switchTab === 'function') {
       const originalSwitchTab = window.switchTab;
       window.switchTab = function(targetTab, ...args) {
-        // Jika belum ada tab tercatat, deteksi tab awal sebelum berpindah
         if (!currentTrackedTab) {
           currentTrackedTab = deteksiTabDariTombolAktif();
         }
@@ -5754,36 +5716,53 @@ function renderAdminMembers() {
       };
     }
 
-    // 3. Fungsi pembantu untuk menutup modal pop-up yang sedang terbuka
     function tutupModalTerbukaJikaAda() {
+      // 1. Prioritas tertinggi: Pop-up Lightbox Screenshot
+      const ssOv = document.getElementById('ssLightboxOverlay');
+      if (ssOv && window.getComputedStyle(ssOv).display !== 'none') {
+        modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
+        if (typeof tutupScreenshotPopup === 'function') tutupScreenshotPopup(true);
+        else ssOv.style.display = 'none';
+        return true;
+      }
+
+      // 2. Universal Picker (Pilih Job, Produk, Alamat, Select Admin)
       const picker = document.getElementById('universalPickerOverlay');
       if (picker && window.getComputedStyle(picker).display !== 'none') {
+        modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
         if (typeof tutupUniversalPicker === 'function') tutupUniversalPicker(true);
         else picker.style.display = 'none';
         return true;
       }
 
-      const semuaModal = document.querySelectorAll('.modal-overlay, .overlay, [id$="Overlay"], [id$="Modal"]');
-      for (let i = semuaModal.length - 1; i >= 0; i--) {
-        const m = semuaModal[i];
-        const styleDisplay = window.getComputedStyle(m).display;
-        if (styleDisplay !== 'none' && m.id !== 'login-screen' && m.id !== 'app-screen') {
-          m.style.display = 'none';
-          return true;
-        }
+      // 3. Kalender Picker
+      const calOv = document.getElementById('calendarPickerOverlay');
+      if (calOv && window.getComputedStyle(calOv).display !== 'none') {
+        modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
+        if (typeof tutupKalenderPicker === 'function') tutupKalenderPicker(true);
+        else calOv.style.display = 'none';
+        return true;
       }
+
+      // 4. Dialog Konfirmasi / Alert Kustom
+      const dlgOv = document.getElementById('customDialogOverlay');
+      if (dlgOv && window.getComputedStyle(dlgOv).display !== 'none') {
+        modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
+        dlgOv.style.display = 'none';
+        return true;
+      }
+
       return false;
     }
 
-    // 4. Tangkap event tombol Back / Swipe Back dari HP
-    window.addEventListener('popstate', function(e) {
-      // Prioritas 1: Tutup modal/pop-up jika sedang terbuka
+    window.addEventListener('popstate', function() {
+      // Prioritas 1: Tutup pop-up/modal (SS, Picker, Kalender, Dialog) tanpa mengubah tab
       if (tutupModalTerbukaJikaAda()) {
         history.pushState({ cbkhApp: true }, '');
         return;
       }
 
-      // Prioritas 2: Mundur ke kolom/tab fitur sebelumnya
+      // Prioritas 2: Mundur ke kolom/tab fitur sebelumnya jika tidak ada modal terbuka
       while (tabHistoryStack.length > 0) {
         const prevTab = tabHistoryStack.pop();
         if (prevTab && prevTab !== currentTrackedTab) {
@@ -5801,93 +5780,17 @@ function renderAdminMembers() {
         }
       }
 
-      // Prioritas 3: Pengaman keluar aplikasi jika sudah kembali ke tab paling awal
+      // Prioritas 3: Pengaman keluar aplikasi jika sudah di tab paling awal
       const now = Date.now();
       if (now - lastBackPressTime > 2000) {
         lastBackPressTime = now;
         history.pushState({ cbkhApp: true }, '');
-        if (typeof showToast === 'function') {
-          showToast('Tekan kembali sekali lagi untuk keluar');
+        if (typeof tampilkanToast === 'function') {
+          tampilkanToast('Tekan kembali sekali lagi untuk keluar', 'info');
         }
       } else {
         history.back();
       }
-    });
-  })();
-  // =========================================================================
-  // AUTO-FIT UKURAN FONT NOMINAL (Mendeteksi otomatis semua teks Rp & Job)
-  // =========================================================================
-  (function aktifkanAutoFitNominal() {
-    function sesuaikanSemuaNominal() {
-      const kandidat = document.querySelectorAll(
-        '#tab-admin-jobs div, #tab-admin-jobs span, #tab-admin-jobs b, #tab-admin-jobs strong, #tab-admin-jobs h2, #tab-admin-jobs h3, ' +
-        '.stat-val, .stat-card .value, .stat-card h2, [id*="total" i], [id*="rekap" i], [id*="nominal" i], [id*="komisi" i]'
-      );
-
-      kandidat.forEach(el => {
-        if (el.children.length > 0) return;
-
-        const teks = (el.textContent || '').trim();
-        if (!/^(Rp\s*[\d.,]+|\d+\s*Job)$/i.test(teks)) return;
-
-        let box = el.parentElement;
-        while (box && box !== document.body) {
-          const styleBox = window.getComputedStyle(box);
-          if (
-            styleBox.display === 'block' ||
-            styleBox.display === 'flex' ||
-            styleBox.display === 'grid' ||
-            box.classList.contains('stat-card') ||
-            box.offsetWidth > 40
-          ) {
-            break;
-          }
-          box = box.parentElement;
-        }
-
-        if (!box || box.offsetWidth === 0) return;
-
-        const styleBox = window.getComputedStyle(box);
-        const padLeft = parseFloat(styleBox.paddingLeft) || 0;
-        const padRight = parseFloat(styleBox.paddingRight) || 0;
-        const availableWidth = box.clientWidth - padLeft - padRight - 4;
-        if (availableWidth <= 0) return;
-
-        const maxFontSize = window.innerWidth <= 640 ? 19 : 23;
-        const minFontSize = 9.5;
-        let currentSize = maxFontSize;
-
-        el.style.display = 'inline-block';
-        el.style.whiteSpace = 'nowrap';
-        el.style.overflow = 'visible';
-        el.style.textOverflow = 'clip';
-        el.style.maxWidth = 'none';
-        el.style.fontSize = currentSize + 'px';
-
-        while (el.scrollWidth > availableWidth && currentSize > minFontSize) {
-          currentSize -= 0.5;
-          el.style.fontSize = currentSize + 'px';
-        }
-      });
-    }
-
-    window.addEventListener('resize', sesuaikanSemuaNominal);
-    document.addEventListener('DOMContentLoaded', sesuaikanSemuaNominal);
-
-    document.addEventListener('click', function(e) {
-      if (e.target.closest('.nav-btn, .sb-item, button')) {
-        setTimeout(sesuaikanSemuaNominal, 30);
-        setTimeout(sesuaikanSemuaNominal, 150);
-      }
-    });
-
-    const observer = new MutationObserver(() => {
-      requestAnimationFrame(sesuaikanSemuaNominal);
-    });
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true
     });
   })();
 </script>
