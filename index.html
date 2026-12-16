@@ -99,14 +99,18 @@
       flex-direction: column;
     }
 
-    /* HEADER MOBILE */
+/* HEADER MOBILE - TERKUNCI DIAM DI ATAS */
     .header-mobile {
       background: linear-gradient(135deg, var(--slate-mid) 0%, var(--slate-deep) 100%);
       color: #FFFFFF;
       padding: 13px 16px;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 25;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 62px;
+      z-index: 40;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -189,56 +193,31 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    /* NAVIGASI MOBILE */
+    /* NAVIGASI MOBILE - TERKUNCI DIAM DI BAWAH HEADER */
     .nav-bar-mobile {
       display: flex;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--hairline);
       overflow-x: auto;
-      position: sticky;
+      position: fixed;
       top: 62px;
-      z-index: 20;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 35;
       padding: 0 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       scrollbar-width: none;
     }
     .nav-bar-mobile::-webkit-scrollbar { display: none; }
 
-    .nav-btn {
-      padding: 11px 12px;
-      border: none;
-      background: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      border-bottom: 2.5px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .nav-btn.active {
-      color: var(--gold-dark);
-      border-bottom-color: var(--gold-main);
-      font-weight: 700;
-    }
-
-    .nav-badge {
-      background: var(--danger);
-      color: white;
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 99px;
-      font-weight: 700;
-    }
-    .nav-badge-gold {
-      background: var(--gold-main);
-      color: white;
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 99px;
-      font-weight: 700;
+    /* MEMBERI RUANG AGAR KONTEN PERTAMA TIDAK TERTUTUP HEADER & MENU */
+    @media (max-width: 1023px) {
+      .main-viewport {
+        padding-top: 106px;
+      }
     }
 
     /* SIDEBAR PC */
