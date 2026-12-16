@@ -5119,7 +5119,7 @@ function renderAdminMembers() {
       method: 'POST',
       redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-     body: JSON.stringify({ action: 'ajukanKlaimFee', username: currentUser.username, password: currentUser.password, nominal: nom })
+    body: JSON.stringify({ action: 'ajukanKlaim', username: currentUser.username, password: currentUser.password, nominal: nom })
     }).then(r => r.json());
 
     msgEl.style.color = res.status === 'sukses' ? '#247A46' : '#D64545';
