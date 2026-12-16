@@ -1421,6 +1421,16 @@
     }
 
     #loginStatus { text-align: center; margin-top: 12px; font-weight: 600; font-size: 13px; }
+   
+   .auto-custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230284C7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px !important;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -5583,6 +5593,71 @@ function renderAdminMembers() {
       catch (e) { localStorage.removeItem('cbkh_auth'); }
     }
   });
+  // Otomatis ubah semua dropdown bawaan (<select>) di Portal Admin menjadi pop-up kustom CBKH
+(function aktifkanCustomSelectAdmin() {
+  function tanganiSelect(el) {
+    if (!el || el.tagName !== 'SELECT') return null;
+    if (!el.closest('#adminSection')) return null; // Khusus area Portal Admin
+    return el;
+  }
+
+  function bukaModalDariSelect(sel) {
+    if (sel.disabled) return;
+    const opts = Array.from(sel.options).map(o => ({
+      val: o.value,
+      label: o.textContent.trim()
+    }));
+    if (!opts.length) return;
+
+    let judul = 'Pilih Opsi';
+    const parent = sel.parentElement;
+    if (parent) {
+      const lbl = parent.querySelector('label');
+      if (lbl && lbl.textContent.trim()) {
+        judul = lbl.textContent.trim();
+      }
+    }
+
+    bukaCustomPicker(judul, opts, sel.value, (selectedVal) => {
+      sel.value = selectedVal;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  // Cegah menu hitam bawaan Android/iOS muncul saat <select> diketuk
+  document.addEventListener('mousedown', function(e) {
+    const sel = tanganiSelect(e.target);
+    if (sel) {
+      e.preventDefault();
+      sel.blur();
+      bukaModalDariSelect(sel);
+    }
+  }, true);
+
+  document.addEventListener('touchstart', function(e) {
+    const sel = tanganiSelect(e.target);
+    if (sel) {
+      e.preventDefault();
+      sel.blur();
+      bukaModalDariSelect(sel);
+    }
+  }, { passive: false, capture: true });
+
+  // Tandai tampilan seluruh <select> di dalam #adminSection
+  const tandaiSemua = () => {
+    document.querySelectorAll('#adminSection select').forEach(s => {
+      s.classList.add('auto-custom-select');
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tandaiSemua);
+  } else {
+    tandaiSemua();
+  }
+  const obs = new MutationObserver(tandaiSemua);
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
