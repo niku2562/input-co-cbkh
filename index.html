@@ -34,12 +34,11 @@
       --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
+   * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
     html, body {
       width: 100%;
       max-width: 100%;
@@ -5593,71 +5592,99 @@ function renderAdminMembers() {
       catch (e) { localStorage.removeItem('cbkh_auth'); }
     }
   });
-  // Otomatis ubah semua dropdown bawaan (<select>) di Portal Admin menjadi pop-up kustom CBKH
-(function aktifkanCustomSelectAdmin() {
-  function tanganiSelect(el) {
-    if (!el || el.tagName !== 'SELECT') return null;
-    if (!el.closest('#adminSection')) return null; // Khusus area Portal Admin
-    return el;
-  }
+// Otomatis ubah semua dropdown (<select>) di Portal Admin menjadi pop-up kustom CBKH
+  (function aktifkanCustomSelectAdmin() {
+    let activeAdminSelect = null;
 
-  function bukaModalDariSelect(sel) {
-    if (sel.disabled) return;
-    const opts = Array.from(sel.options).map(o => ({
-      val: o.value,
-      label: o.textContent.trim()
-    }));
-    if (!opts.length) return;
+    function tanganiSelectAdmin(el) {
+      if (!el || el.tagName !== 'SELECT') return null;
+      if (!currentUser || currentUser.role !== 'ADMIN') return null;
+      if (!el.closest('[id^="tab-admin-"]')) return null;
+      return el;
+    }
 
-    let judul = 'Pilih Opsi';
-    const parent = sel.parentElement;
-    if (parent) {
-      const lbl = parent.querySelector('label');
-      if (lbl && lbl.textContent.trim()) {
-        judul = lbl.textContent.trim();
+    function bukaModalDariSelectAdmin(sel) {
+      if (sel.disabled) return;
+      const opts = Array.from(sel.options).map(o => ({
+        val: o.value,
+        label: o.textContent.trim()
+      }));
+      if (!opts.length) return;
+
+      let judul = 'Pilih Opsi';
+      const parent = sel.closest('.filter-field-wrap, .form-group') || sel.parentElement;
+      if (parent) {
+        const lbl = parent.querySelector('label');
+        if (lbl && lbl.textContent.trim()) {
+          judul = lbl.textContent.replace('*', '').trim();
+        }
       }
+
+      activeAdminSelect = sel;
+      activePickerState = { type: 'ADMIN_SELECT', selectEl: sel };
+      pickerTitleEl.innerText = judul;
+      pickerSearchWrap.style.display = opts.length > 8 ? 'block' : 'none';
+      pickerSearchEl.value = '';
+      pickerSearchEl.placeholder = 'Cari opsi...';
+
+      if (pickerOverlay.style.display !== 'flex') dorongHistoryModal('PICKER');
+
+      const renderOpsiAdmin = () => {
+        const q = (pickerSearchEl.value || '').toLowerCase().trim();
+        const filtered = opts.filter(o => !q || o.label.toLowerCase().includes(q));
+        pickerListEl.innerHTML = filtered.map(opt => {
+          const isSel = sel.value === opt.val;
+          const safeVal = encodeURIComponent(opt.val);
+          return `
+            <button type="button" class="picker-item ${isSel ? 'selected' : ''}" onclick="pilihOpsiSelectAdmin('${safeVal}')">
+              <div class="job-item-main"><div class="job-item-title">${opt.label}</div></div>
+              ${isSel ? '<span class="ram-tag">Dipilih</span>' : ''}
+            </button>
+          `;
+        }).join('') || '<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">Opsi tidak ditemukan.</div>';
+      };
+
+      renderOpsiAdmin();
+      pickerSearchEl.oninput = () => {
+        if (activePickerState && activePickerState.type === 'ADMIN_SELECT') renderOpsiAdmin();
+        else renderIsiPicker();
+      };
+      pickerOverlay.style.display = 'flex';
     }
 
-    bukaCustomPicker(judul, opts, sel.value, (selectedVal) => {
-      sel.value = selectedVal;
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-  }
+    window.pilihOpsiSelectAdmin = function(encodedVal) {
+      if (activeAdminSelect) {
+        activeAdminSelect.value = decodeURIComponent(encodedVal);
+        activeAdminSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        activeAdminSelect = null;
+      }
+      pickerSearchEl.oninput = renderIsiPicker;
+      tutupUniversalPicker(false);
+    };
 
-  // Cegah menu hitam bawaan Android/iOS muncul saat <select> diketuk
-  document.addEventListener('mousedown', function(e) {
-    const sel = tanganiSelect(e.target);
-    if (sel) {
-      e.preventDefault();
-      sel.blur();
-      bukaModalDariSelect(sel);
+    document.addEventListener('mousedown', function(e) {
+      const sel = tanganiSelectAdmin(e.target);
+      if (sel) {
+        e.preventDefault();
+        sel.blur();
+        bukaModalDariSelectAdmin(sel);
+      }
+    }, true);
+
+    const tandaiSemuaSelectAdmin = () => {
+      document.querySelectorAll('[id^="tab-admin-"] select').forEach(s => {
+        s.classList.add('auto-custom-select');
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', tandaiSemuaSelectAdmin);
+    } else {
+      tandaiSemuaSelectAdmin();
     }
-  }, true);
-
-  document.addEventListener('touchstart', function(e) {
-    const sel = tanganiSelect(e.target);
-    if (sel) {
-      e.preventDefault();
-      sel.blur();
-      bukaModalDariSelect(sel);
-    }
-  }, { passive: false, capture: true });
-
-  // Tandai tampilan seluruh <select> di dalam #adminSection
-  const tandaiSemua = () => {
-    document.querySelectorAll('#adminSection select').forEach(s => {
-      s.classList.add('auto-custom-select');
-    });
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', tandaiSemua);
-  } else {
-    tandaiSemua();
-  }
-  const obs = new MutationObserver(tandaiSemua);
-  obs.observe(document.body, { childList: true, subtree: true });
-})();
+    const obs = new MutationObserver(tandaiSemuaSelectAdmin);
+    obs.observe(document.body, { childList: true, subtree: true });
+  })();
 </script>
 </body>
 </html>
