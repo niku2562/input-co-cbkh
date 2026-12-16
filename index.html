@@ -1430,34 +1430,24 @@
   padding-right: 34px !important;
   cursor: pointer;
 }
-   /* Perbaikan kartu statistik agar angka ratusan juta tidak terpotong di layar HP */
+/* Pastikan kartu statistik tidak pernah memotong angka menjadi titik-titik */
   @media (max-width: 640px) {
-    #tab-admin-jobs .stats-grid,
-    #tab-admin-orders .stats-grid,
-    #tab-member-dashboard .stats-grid,
-    .stats-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 10px !important;
-    }
-
-    /* Kartu kedua & ketiga yang memuat nominal Rupiah besar dibuat lebar penuh atau proporsional */
-    #tab-admin-jobs .stats-grid .stat-card:nth-child(2),
-    #tab-admin-jobs .stats-grid .stat-card:nth-child(3) {
-      grid-column: span 2 !important;
-    }
-
+    #tab-admin-jobs .stat-card,
+    #tab-admin-orders .stat-card,
+    #tab-member-dashboard .stat-card,
     .stat-card {
       min-width: 0 !important;
-      overflow: hidden !important;
+      padding: 10px 8px !important;
     }
 
     .stat-val,
-    .stat-card h2,
-    .stat-card .value {
-      font-size: clamp(16px, 4.8vw, 22px) !important;
+    .stat-card .value,
+    .stat-card h2 {
       white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      display: inline-block !important;
+      max-width: 100% !important;
     }
   }
   </style>
