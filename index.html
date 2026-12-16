@@ -5685,11 +5685,12 @@ function renderAdminMembers() {
     const obs = new MutationObserver(tandaiSemuaSelectAdmin);
     obs.observe(document.body, { childList: true, subtree: true });
   })();
-  // =========================================================================
-  // HANDLER TOMBOL BACK / SWIPE BACK DI HP (Mencegah langsung keluar web)
+ // =========================================================================
+  // HANDLER TOMBOL BACK / SWIPE BACK DI HP (Mencegah layar kosong & keluar web)
   // =========================================================================
   (function aktifkanNavigasiBackMobile() {
     let tabHistoryStack = [];
+    let currentTrackedTab = null;
     let isHandlingPopState = false;
     let lastBackPressTime = 0;
 
@@ -5699,36 +5700,41 @@ function renderAdminMembers() {
       history.pushState({ cbkhApp: true }, '');
     }
 
-    // Helper: Deteksi nama tab yang sedang tampil di layar saat ini
-    function getTabAktifSekarang() {
-      const semuaTab = document.querySelectorAll('[id^="tab-"]');
-      for (let i = 0; i < semuaTab.length; i++) {
-        if (window.getComputedStyle(semuaTab[i]).display !== 'none') {
-          return semuaTab[i].id.replace(/^tab-/, '');
-        }
-      }
-      return null;
+    // Helper: Baca nama tab aktif langsung dari tombol navigasi yang sedang .active
+    function deteksiTabDariTombolAktif() {
+      const btn = document.querySelector('#memberNav .nav-btn.active, #adminNav .nav-btn.active, .sb-item.active');
+      if (!btn) return null;
+      const onclickAttr = btn.getAttribute('onclick') || '';
+      const match = onclickAttr.match(/switchTab\(\s*['"]([^'"]+)['"]/);
+      return match ? match[1] : null;
     }
 
-    // 2. Bungkus fungsi switchTab bawaan agar mencatat riwayat perpindahan tab
+    // 2. Bungkus fungsi switchTab bawaan agar mencatat parameter tab aslinya
     if (typeof window.switchTab === 'function') {
       const originalSwitchTab = window.switchTab;
       window.switchTab = function(targetTab, ...args) {
-        const tabSebelum = getTabAktifSekarang();
-        const hasil = originalSwitchTab.apply(this, [targetTab, ...args]);
-        const tabSesudah = getTabAktifSekarang();
+        // Jika belum ada tab tercatat, deteksi tab awal sebelum berpindah
+        if (!currentTrackedTab) {
+          currentTrackedTab = deteksiTabDariTombolAktif();
+        }
 
-        if (!isHandlingPopState && tabSebelum && tabSesudah && tabSebelum !== tabSesudah) {
-          if (tabHistoryStack[tabHistoryStack.length - 1] !== tabSebelum) {
-            tabHistoryStack.push(tabSebelum);
-            history.pushState({ cbkhTab: tabSesudah }, '');
+        const hasil = originalSwitchTab.apply(this, [targetTab, ...args]);
+
+        if (!isHandlingPopState && targetTab && currentTrackedTab && currentTrackedTab !== targetTab) {
+          if (tabHistoryStack[tabHistoryStack.length - 1] !== currentTrackedTab) {
+            tabHistoryStack.push(currentTrackedTab);
+            history.pushState({ cbkhTab: targetTab }, '');
           }
+        }
+
+        if (targetTab) {
+          currentTrackedTab = targetTab;
         }
         return hasil;
       };
     }
 
-    // 3. Fungsi pembantu untuk mengecek & menutup modal pop-up yang sedang terbuka
+    // 3. Fungsi pembantu untuk menutup modal pop-up yang sedang terbuka
     function tutupModalTerbukaJikaAda() {
       const picker = document.getElementById('universalPickerOverlay');
       if (picker && window.getComputedStyle(picker).display !== 'none') {
@@ -5760,12 +5766,12 @@ function renderAdminMembers() {
       // Prioritas 2: Mundur ke kolom/tab fitur sebelumnya
       while (tabHistoryStack.length > 0) {
         const prevTab = tabHistoryStack.pop();
-        const currentTab = getTabAktifSekarang();
-        if (prevTab && prevTab !== currentTab) {
+        if (prevTab && prevTab !== currentTrackedTab) {
           isHandlingPopState = true;
           try {
             if (typeof window.switchTab === 'function') {
               window.switchTab(prevTab);
+              currentTrackedTab = prevTab;
             }
           } finally {
             isHandlingPopState = false;
