@@ -5814,6 +5814,82 @@ function renderAdminMembers() {
       }
     });
   })();
+  // =========================================================================
+  // AUTO-FIT UKURAN FONT NOMINAL (Mendeteksi otomatis semua teks Rp & Job)
+  // =========================================================================
+  (function aktifkanAutoFitNominal() {
+    function sesuaikanSemuaNominal() {
+      const kandidat = document.querySelectorAll(
+        '#tab-admin-jobs div, #tab-admin-jobs span, #tab-admin-jobs b, #tab-admin-jobs strong, #tab-admin-jobs h2, #tab-admin-jobs h3, ' +
+        '.stat-val, .stat-card .value, .stat-card h2, [id*="total" i], [id*="rekap" i], [id*="nominal" i], [id*="komisi" i]'
+      );
+
+      kandidat.forEach(el => {
+        if (el.children.length > 0) return;
+
+        const teks = (el.textContent || '').trim();
+        if (!/^(Rp\s*[\d.,]+|\d+\s*Job)$/i.test(teks)) return;
+
+        let box = el.parentElement;
+        while (box && box !== document.body) {
+          const styleBox = window.getComputedStyle(box);
+          if (
+            styleBox.display === 'block' ||
+            styleBox.display === 'flex' ||
+            styleBox.display === 'grid' ||
+            box.classList.contains('stat-card') ||
+            box.offsetWidth > 40
+          ) {
+            break;
+          }
+          box = box.parentElement;
+        }
+
+        if (!box || box.offsetWidth === 0) return;
+
+        const styleBox = window.getComputedStyle(box);
+        const padLeft = parseFloat(styleBox.paddingLeft) || 0;
+        const padRight = parseFloat(styleBox.paddingRight) || 0;
+        const availableWidth = box.clientWidth - padLeft - padRight - 4;
+        if (availableWidth <= 0) return;
+
+        const maxFontSize = window.innerWidth <= 640 ? 19 : 23;
+        const minFontSize = 9.5;
+        let currentSize = maxFontSize;
+
+        el.style.display = 'inline-block';
+        el.style.whiteSpace = 'nowrap';
+        el.style.overflow = 'visible';
+        el.style.textOverflow = 'clip';
+        el.style.maxWidth = 'none';
+        el.style.fontSize = currentSize + 'px';
+
+        while (el.scrollWidth > availableWidth && currentSize > minFontSize) {
+          currentSize -= 0.5;
+          el.style.fontSize = currentSize + 'px';
+        }
+      });
+    }
+
+    window.addEventListener('resize', sesuaikanSemuaNominal);
+    document.addEventListener('DOMContentLoaded', sesuaikanSemuaNominal);
+
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.nav-btn, .sb-item, button')) {
+        setTimeout(sesuaikanSemuaNominal, 30);
+        setTimeout(sesuaikanSemuaNominal, 150);
+      }
+    });
+
+    const observer = new MutationObserver(() => {
+      requestAnimationFrame(sesuaikanSemuaNominal);
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  })();
 </script>
 </body>
 </html>
