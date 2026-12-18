@@ -1524,6 +1524,65 @@
   @keyframes cbkhSpin {
     to { transform: rotate(360deg); }
   }
+   /* === FIX KHUSUS TAMPILAN HP - TAB VERIFIKASI REFERRAL === */
+@media (max-width: 768px) {
+  /* 1. Pastikan semua daftar kartu di HP selalu 1 kolom penuh */
+  #listAdminRefPengajak.cards-grid-pc,
+  #listAdminRefUndangan.cards-grid-pc {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  /* 2. Cegah isi kartu keluar / kepotong ke samping */
+  #tab-admin-referral .card,
+  #tab-admin-referral .capsule-panel,
+  #listAdminRefPengajak > *,
+  #listAdminRefUndangan > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* 3. Paksa badge status ("Aktif", "Pending", dll) tetap di dalam kotak */
+  #listAdminRefPengajak [style*="display:flex"],
+  #listAdminRefPengajak [style*="display: flex"],
+  #listAdminRefUndangan [style*="display:flex"],
+  #listAdminRefUndangan [style*="display: flex"] {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  /* 4. Perkecil sedikit padding & ukuran font agar lega di layar HP */
+  #tab-admin-referral .stats-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  #tab-admin-referral .stat-box {
+    padding: 8px 4px !important;
+    min-width: 0 !important;
+  }
+
+  #tab-admin-referral .stat-label {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  #tab-admin-referral .stat-val {
+    font-size: 16px !important;
+  }
+
+  #tab-admin-referral .section-title {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -6057,7 +6116,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
 
       // Cek apakah request menuju Google Apps Script & bukan sinkronisasi latar belakang (silent)
       const isApiCall = url.includes('script.google.com') || (typeof API_URL !== 'undefined' && url === API_URL);
-      const isSilentAction = bodyStr.includes('getDashboard') || bodyStr.includes('"action":"get');
+      const isSilentAction = bodyStr.includes('getDashboard') || bodyStr.includes('"action":"get') || bodyStr.includes('adminRefGetAll');
 
       const pakaiLoading = isApiCall && method === 'POST' && !isSilentAction;
 
@@ -6093,13 +6152,15 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       };
     }
 
-    window.loadReferralAdmin = async function() {
+ window.loadReferralAdmin = async function(isSilent = false) {
       const elPengajak = document.getElementById('listAdminRefPengajak');
       const elUndangan = document.getElementById('listAdminRefUndangan');
       if (!elPengajak || !elUndangan) return;
 
-      elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data akun pengajak...</div>';
-      elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
+      if (!isSilent) {
+        elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data akun pengajak...</div>';
+        elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
+      }
 
       try {
         const response = await fetch(REF_API_URL, {
@@ -6253,7 +6314,7 @@ let adminRefTimer = null;
 function startAdminRefAutoRefresh() {
   if (adminRefTimer) clearInterval(adminRefTimer);
 
-  // Cek data baru setiap 20 detik
+  // Cek data baru setiap 15 detik di latar belakang tanpa pop-up
   adminRefTimer = setInterval(() => {
     const tabRef = document.getElementById('tab-admin-referral');
     const isTabOpen = tabRef && tabRef.style.display !== 'none';
@@ -6261,11 +6322,10 @@ function startAdminRefAutoRefresh() {
 
     // Hanya menarik data jika tab Verif Referral sedang dibuka & browser aktif
     if (isTabOpen && isBrowserActive && typeof loadReferralAdmin === 'function') {
-      loadReferralAdmin();
+      loadReferralAdmin(true);
     }
-  }, 20000);
+  }, 15000);
 }
-
 // Jalankan otomatis saat halaman portal admin selesai dimuat
 document.addEventListener('DOMContentLoaded', startAdminRefAutoRefresh);
 </script>
