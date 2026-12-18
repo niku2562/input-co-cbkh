@@ -1524,6 +1524,25 @@
   @keyframes cbkhSpin {
     to { transform: rotate(360deg); }
   }
+   /* Modul Tab Referral Admin */
+  .ref-admin-wrap { padding: 14px 0; }
+  .ref-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+  .ref-subtab { border: none; background: transparent; padding: 9px 6px; border-radius: 9px; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .ref-subtab.active { background: #0a1628; color: #fff; }
+  .ref-badge-cnt { background: #ef4444; color: #fff; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; display: none; }
+  .ref-badge-cnt.show { display: inline-block; }
+  .ref-admin-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(10,22,40,0.05); }
+  .ref-admin-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .ref-admin-title { font-size: 14px; font-weight: 800; color: #0a1628; }
+  .ref-admin-meta { font-size: 12px; color: #64748b; margin-top: 2px; line-height: 1.4; }
+  .ref-btn-ok { border: none; background: #0284c7; color: #fff; border-radius: 9px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .ref-btn-cair { border: none; background: #10b981; color: #fff; border-radius: 9px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .ref-status-pill { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .ref-st-pending { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .ref-st-aktif { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .ref-st-klaim { background: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; }
+  .ref-st-info { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
+  .ref-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -1709,6 +1728,13 @@
                 <span>MASTER DATA</span>
               </span>
             </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-referral" onclick="bukaTabReferralAdmin()">
+  <span class="sb-item-left">
+    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>REFERRAL</span>
+  </span>
+  <span id="badgeRefTotal" class="nav-badge" style="display:none; margin-right:10px;">0</span>
+</button>
             <button type="button" class="sb-item" data-tab="tab-admin-klaim">
               <span class="sb-item-left">
                 <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -2517,6 +2543,30 @@ RAM/ROM: 8/128GB"></textarea>
 </template>
 
 <script>
+  <div id="tab-admin-referral" class="tab-content" style="display:none;">
+  <div class="ref-admin-wrap">
+    <div class="ref-toolbar">
+      <strong style="font-size:15px; color:#0a1628;">Manajemen Program Referral</strong>
+      <button type="button" onclick="muatDataRefAdmin()" style="border:1px solid #cbd5e1; background:#fff; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">↻ Muat Ulang</button>
+    </div>
+
+    <div class="ref-subtabs">
+      <button type="button" class="ref-subtab active" id="subTabRefAkun" onclick="gantiSubTabRef('akun')">
+        Akun Baru <span id="badgeRefAkun" class="ref-badge-cnt">0</span>
+      </button>
+      <button type="button" class="ref-subtab" id="subTabRefInv" onclick="gantiSubTabRef('invite')">
+        Member Diajak <span id="badgeRefInv" class="ref-badge-cnt">0</span>
+      </button>
+      <button type="button" class="ref-subtab" id="subTabRefKlaim" onclick="gantiSubTabRef('klaim')">
+        Klaim Reward <span id="badgeRefKlaim" class="ref-badge-cnt">0</span>
+      </button>
+    </div>
+
+    <div id="listRefAkun"></div>
+    <div id="listRefInvite" style="display:none;"></div>
+    <div id="listRefKlaim" style="display:none;"></div>
+  </div>
+</div>
   const API_URL = 'https://script.google.com/macros/s/AKfycbx1L8GlgdZ5K_4byjv2kKif5cWX7hPO3jn3VPcWE5O2uDg1S-2rAuPBDp--EeFLpsoJhg/exec';
   const SNAPSHOT_STORAGE_KEY = 'cbkh_dash_snapshot_v3';
   const MASTER_STORAGE_KEY = 'cbkh_master_cache_v1';
@@ -6029,6 +6079,154 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       }
     };
   })();
+  // =========================================================================
+  // MODUL ADMIN PROGRAM REFERRAL CBKH (Lazy Loading)
+  // =========================================================================
+  const REF_API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXlR0z2JHgaqKttx66G6Q/exec';
+  let refAdminData = { akun: [], invites: [] };
+
+  function bukaTabReferralAdmin() {
+    document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+    const panel = document.getElementById('tab-admin-referral');
+    if (panel) panel.style.display = 'block';
+
+    document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector('[data-tab="tab-admin-referral"]');
+    if (btn) btn.classList.add('active');
+
+    muatDataRefAdmin();
+  }
+
+  function gantiSubTabRef(tab) {
+    document.getElementById('subTabRefAkun').classList.toggle('active', tab === 'akun');
+    document.getElementById('subTabRefInv').classList.toggle('active', tab === 'invite');
+    document.getElementById('subTabRefKlaim').classList.toggle('active', tab === 'klaim');
+
+    document.getElementById('listRefAkun').style.display = tab === 'akun' ? 'block' : 'none';
+    document.getElementById('listRefInvite').style.display = tab === 'invite' ? 'block' : 'none';
+    document.getElementById('listRefKlaim').style.display = tab === 'klaim' ? 'block' : 'none';
+  }
+
+  async function callRefAdmin(payload) {
+    const res = await fetch(REF_API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  function setBadgeRef(id, jumlah) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = jumlah;
+    if (el.classList.contains('nav-badge')) {
+      el.style.display = jumlah > 0 ? 'inline-block' : 'none';
+    } else {
+      el.classList.toggle('show', jumlah > 0);
+    }
+  }
+
+  async function muatDataRefAdmin() {
+    try {
+      const res = await callRefAdmin({ action: 'adminRefGetAll' });
+      if (res.status !== 'sukses') return alert(res.pesan || 'Gagal memuat data referral.');
+      refAdminData = { akun: res.akun || [], invites: res.invites || [] };
+      renderRefAdmin();
+    } catch (e) {
+      alert('Koneksi ke API Referral gagal.');
+    }
+  }
+
+  function renderRefAdmin() {
+    const akunPending = refAdminData.akun.filter(x => x.status === 'PENDING').length;
+    const invPending = refAdminData.invites.filter(x => x.status === 'PENDING').length;
+    const klaimPending = refAdminData.invites.filter(x => x.status === 'KLAIM_PENDING').length;
+
+    setBadgeRef('badgeRefAkun', akunPending);
+    setBadgeRef('badgeRefInv', invPending);
+    setBadgeRef('badgeRefKlaim', klaimPending);
+    setBadgeRef('badgeRefTotal', akunPending + invPending + klaimPending);
+
+    // 1. Render Akun Pengajak
+    const elAkun = document.getElementById('listRefAkun');
+    if (refAdminData.akun.length === 0) {
+      elAkun.innerHTML = '<div style="text-align:center;color:#64748b;padding:20px;font-size:13px;">Belum ada pendaftar akun pengajak.</div>';
+    } else {
+      elAkun.innerHTML = refAdminData.akun.map(a => `
+        <div class="ref-admin-card">
+          <div class="ref-admin-row">
+            <div>
+              <div class="ref-admin-title">${a.nama}</div>
+              <div class="ref-admin-meta">WA: ${a.noWa} • Saldo: <b>Rp${Number(a.saldo || 0).toLocaleString('id-ID')}</b><br>${a.tanggal}</div>
+            </div>
+            ${a.status === 'PENDING'
+              ? `<button type="button" class="ref-btn-ok" onclick="aksiRefAdmin('adminRefKonfirmasiAkun', ${a.rowNumber})">Aktifkan</button>`
+              : `<span class="ref-status-pill ref-st-aktif">AKTIF</span>`}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 2. Render Member Diajak
+    const elInv = document.getElementById('listRefInvite');
+    if (refAdminData.invites.length === 0) {
+      elInv.innerHTML = '<div style="text-align:center;color:#64748b;padding:20px;font-size:13px;">Belum ada member baru yang diajukan.</div>';
+    } else {
+      elInv.innerHTML = refAdminData.invites.map(i => {
+        let aksi = `<span class="ref-status-pill ref-st-info">${i.status}</span>`;
+        if (i.status === 'PENDING') {
+          aksi = `<button type="button" class="ref-btn-ok" onclick="aksiRefAdmin('adminRefKonfirmasiInvite', ${i.rowNumber})">Setujui</button>`;
+        } else if (i.status === 'KLAIM_PENDING') {
+          aksi = `<span class="ref-status-pill ref-st-klaim">KLAIM PENDING</span>`;
+        } else if (i.status === 'CAIR') {
+          aksi = `<span class="ref-status-pill ref-st-aktif">CAIR ✓</span>`;
+        }
+        return `
+          <div class="ref-admin-card">
+            <div class="ref-admin-row">
+              <div>
+                <div class="ref-admin-title">${i.namaMember}</div>
+                <div class="ref-admin-meta">WA Member: ${i.noWaMember}<br>Pengajak: <b>${i.namaPengajak}</b> (${i.noWaPengajak}) • ${i.tanggal}</div>
+              </div>
+              ${aksi}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3. Render Klaim Reward
+    const klaimList = refAdminData.invites.filter(x => x.status === 'KLAIM_PENDING' || x.status === 'CAIR');
+    const elKlaim = document.getElementById('listRefKlaim');
+    if (klaimList.length === 0) {
+      elKlaim.innerHTML = '<div style="text-align:center;color:#64748b;padding:20px;font-size:13px;">Belum ada pengajuan klaim reward.</div>';
+    } else {
+      elKlaim.innerHTML = klaimList.map(k => `
+        <div class="ref-admin-card">
+          <div class="ref-admin-row">
+            <div>
+              <div class="ref-admin-title">${k.namaPengajak} → ${k.namaMember}</div>
+              <div class="ref-admin-meta">WA Pengajak: ${k.noWaPengajak} • WA Member: ${k.noWaMember}<br>Reward: <b>Rp${Number(k.reward || 5000).toLocaleString('id-ID')}</b> • ${k.tanggal}</div>
+            </div>
+            ${k.status === 'KLAIM_PENDING'
+              ? `<button type="button" class="ref-btn-cair" onclick="aksiRefAdmin('adminRefApproveKlaim', ${k.rowNumber})">Approve +Rp5.000</button>`
+              : `<span class="ref-status-pill ref-st-aktif">CAIR ✓</span>`}
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  async function aksiRefAdmin(action, rowNumber) {
+    const res = await callRefAdmin({ action: action, rowNumber: rowNumber });
+    if (res.status === 'sukses') {
+      muatDataRefAdmin();
+    } else {
+      alert(res.pesan || 'Gagal memproses aksi.');
+    }
+  }
 </script>
 </body>
 </html>
