@@ -296,8 +296,14 @@
       font-size: 30px;
       font-weight: 800;
       color: var(--cyan);
-      margin: 4px 0 12px;
+      margin: 4px 0 4px;
       letter-spacing: -0.5px;
+    }
+
+    .saldo-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 12px;
     }
 
     .saldo-meta {
@@ -346,7 +352,7 @@
       cursor: pointer;
     }
 
-    /* Invite Item Cards */
+    /* Invite & History Item Cards */
     .invite-list {
       display: flex;
       flex-direction: column;
@@ -430,6 +436,16 @@
       padding: 26px 14px;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .history-total-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      padding: 4px 9px;
+      border-radius: 999px;
     }
 
     /* Popup Modal */
@@ -553,43 +569,40 @@
       max-width: 90%;
       text-align: center;
     }
+
     /* === RESPONSIVE LAYOUT UNTUK LAYAR PC / DESKTOP === */
-@media (min-width: 900px) {
-  /* Melebarkan kontainer utama agar proporsional di monitor PC */
-  .container,
-  .app-container,
-  .wrapper,
-  main {
-    max-width: 1120px !important;
-    width: 92% !important;
-    margin: 24px auto !important;
-  }
+    @media (min-width: 900px) {
+      .container,
+      .app-container,
+      .wrapper,
+      main {
+        max-width: 1120px !important;
+        width: 92% !important;
+        margin: 24px auto !important;
+      }
 
-  /* Khusus kotak form login / register tetap rapi di tengah layar */
-  #login-screen,
-  .auth-card,
-  .login-box {
-    max-width: 460px !important;
-    margin: 60px auto !important;
-  }
+      #login-screen,
+      .auth-card,
+      .login-box {
+        max-width: 460px !important;
+        margin: 60px auto !important;
+      }
 
-  /* Menyusun kartu statistik (Total Invite, Pending, Cair) menjadi 3 kolom ke samping */
-  .stats-grid,
-  .summary-cards {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 16px !important;
-  }
+      .stats-grid,
+      .summary-cards {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 16px !important;
+      }
 
-  /* Menyusun daftar member / riwayat undangan menjadi 2 kolom ke samping */
-  .invite-list,
-  .history-grid,
-  .cards-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 16px !important;
-  }
-}
+      .invite-list,
+      .history-grid,
+      .cards-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -658,20 +671,21 @@
     <!-- DASHBOARD PENGAJAK -->
     <section id="dashboardSection" style="display:none;">
       <div class="saldo-card">
-        <div class="saldo-label">Halo, <span id="dashNama">-</span> • Saldo Reward</div>
+        <div class="saldo-label">Halo, <span id="dashNama">-</span> • Saldo Siap Klaim</div>
         <div class="saldo-amount" id="dashSaldo">Rp0</div>
+        <div class="saldo-sub" id="dashSaldoSub">Otomatis berkurang setelah saldo diklaim/dicairkan</div>
         <div class="saldo-meta">
           <div class="saldo-meta-item">
             <span class="k">Total Diajak</span>
             <span class="v" id="statTotal">0</span>
           </div>
           <div class="saldo-meta-item">
-            <span class="k">Menunggu</span>
-            <span class="v" id="statPending">0</span>
+            <span class="k">Siap Klaim</span>
+            <span class="v" id="statSiapKlaim">0</span>
           </div>
           <div class="saldo-meta-item">
-            <span class="k">Reward Cair</span>
-            <span class="v" id="statCair">0</span>
+            <span class="k">Sudah Diklaim</span>
+            <span class="v" id="statSudahKlaim">0</span>
           </div>
         </div>
       </div>
@@ -696,10 +710,21 @@
       <div class="card">
         <div class="section-title">
           <span>Daftar Member Diajak</span>
-          <button type="button" class="btn-refresh" onclick="muatDataPengajak()">↻ Muat Ulang</button>
+          <button type="button" class="btn-refresh" onclick="muatDataPengajak(false)">↻ Muat Ulang</button>
         </div>
         <div id="inviteList" class="invite-list">
           <div class="empty-state">Belum ada member yang didaftarkan.</div>
+        </div>
+      </div>
+
+      <!-- Riwayat Klaim Saldo -->
+      <div class="card">
+        <div class="section-title">
+          <span>Riwayat Klaim Saldo</span>
+          <span class="history-total-pill" id="totalRiwayatKlaim">Total: Rp0</span>
+        </div>
+        <div id="historyList" class="invite-list">
+          <div class="empty-state">Belum ada saldo yang diklaim.</div>
         </div>
       </div>
     </section>
@@ -739,45 +764,42 @@
   <div id="toast"></div>
 
   <script>
-    // === AUTO-REFRESH REAL-TIME (SMART POLLING) ===
-let autoRefreshTimer = null;
-
-function startAutoRefresh() {
-  // Hentikan timer lama jika ada agar tidak dobel
-  if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-
-  // Cek data baru setiap 15 detik (15000 ms)
-  autoRefreshTimer = setInterval(() => {
-    // Hanya refresh jika tab browser sedang aktif (tidak di-minimize) & user sudah login
-    const isTabActive = !document.hidden;
-    const isLoggedIn = typeof currentUser !== 'undefined' && currentUser !== null; // sesuaikan variabel login Anda
-
-    if (isTabActive && isLoggedIn) {
-      // Panggil fungsi reload dashboard secara diam-diam (silent)
-      if (typeof loadDashboard === 'function') {
-        loadDashboard(true); // parameter true = sembunyikan loading spinner agar layar tidak kedip
-      }
-    }
-  }, 15000);
-}
-
-// Otomatis langsung refresh saat user kembali membuka tab browser
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && typeof currentUser !== 'undefined' && currentUser !== null) {
-    if (typeof loadDashboard === 'function') {
-      loadDashboard(true);
-    }
-  }
-});
-
-// Panggil startAutoRefresh() setelah user berhasil login
     // =========================================================================
-    // KONFIGURASI UTAMA (Sudah diperbaiki: huruf 'I' kapital pada cFWXIR0z2...)
+    // KONFIGURASI UTAMA
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXlR0z2JHgaqKttx66G6Q/exec';
     const ADMIN_WA = '6285862461614';
+    const REWARD_PER_MEMBER = 5000;
 
     let refUser = null;
+    let autoRefreshTimer = null;
+
+    // === AUTO-REFRESH REAL-TIME (SMART POLLING) ===
+    function startAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+
+      autoRefreshTimer = setInterval(() => {
+        const isTabActive = !document.hidden;
+        const isLoggedIn = refUser !== null;
+
+        if (isTabActive && isLoggedIn) {
+          muatDataPengajak(true);
+        }
+      }, 15000);
+    }
+
+    function stopAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && refUser !== null) {
+        muatDataPengajak(true);
+      }
+    });
 
     function normalisasiWa(no) {
       let bersih = String(no || '').replace(/\D/g, '');
@@ -818,8 +840,8 @@ document.addEventListener('visibilitychange', () => {
       el.style.display = aktif ? 'flex' : 'none';
     }
 
-    async function callApi(payload, loadingText) {
-      setLoading(true, loadingText);
+    async function callApi(payload, loadingText, isSilent = false) {
+      if (!isSilent) setLoading(true, loadingText);
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -831,7 +853,7 @@ document.addEventListener('visibilitychange', () => {
       } catch (err) {
         return { status: 'gagal', pesan: 'Koneksi ke server gagal. Periksa internet kamu.' };
       } finally {
-        setLoading(false);
+        if (!isSilent) setLoading(false);
       }
     }
 
@@ -904,6 +926,7 @@ document.addEventListener('visibilitychange', () => {
     }
 
     function logout() {
+      stopAutoRefresh();
       localStorage.removeItem('cbkh_ref_session');
       refUser = null;
       document.getElementById('dashboardSection').style.display = 'none';
@@ -916,69 +939,120 @@ document.addEventListener('visibilitychange', () => {
       document.getElementById('dashboardSection').style.display = 'block';
       document.getElementById('btnLogout').style.display = 'inline-block';
       document.getElementById('dashNama').textContent = refUser.nama;
-      muatDataPengajak();
+      muatDataPengajak(false);
+      startAutoRefresh();
     }
 
-    async function muatDataPengajak() {
+    async function muatDataPengajak(isSilent = false) {
       if (!refUser) return;
       const res = await callApi({
         action: 'refGetDashboard',
         noWa: refUser.noWa,
         password: refUser.password
-      }, 'Memuat data referral...');
+      }, 'Memuat data referral...', isSilent);
 
       if (res.status !== 'sukses') {
-        return tampilkanToast(res.pesan || 'Gagal memuat data.');
-      }
-
-      document.getElementById('dashNama').textContent = res.user.nama;
-      document.getElementById('dashSaldo').textContent = formatRp(res.user.saldo);
-
-      const list = res.invites || [];
-      document.getElementById('statTotal').textContent = list.length;
-      document.getElementById('statPending').textContent = list.filter(x => x.status === 'PENDING' || x.status === 'KLAIM_PENDING').length;
-      document.getElementById('statCair').textContent = list.filter(x => x.status === 'CAIR').length;
-
-      const wrap = document.getElementById('inviteList');
-      if (list.length === 0) {
-        wrap.innerHTML = '<div class="empty-state">Belum ada member yang didaftarkan.</div>';
+        if (!isSilent) tampilkanToast(res.pesan || 'Gagal memuat data.');
         return;
       }
 
-      wrap.innerHTML = list.map(item => {
-        let badgeHtml = '';
-        let actionHtml = '';
+      document.getElementById('dashNama').textContent = res.user.nama;
 
-        if (item.status === 'PENDING') {
-          badgeHtml = '<span class="badge badge-pending">Menunggu Admin</span>';
-          actionHtml = '<span>Menunggu konfirmasi pendaftaran</span>';
-        } else if (item.status === 'DISETUJUI') {
-          badgeHtml = '<span class="badge badge-disetujui">Aktif • Siap Klaim</span>';
-          actionHtml = `<button type="button" class="btn-cyan" style="width:auto; padding:7px 12px; font-size:12px;" onclick="prosesKlaim(${item.rowNumber}, '${item.namaMember}')">Klaim +Rp5.000</button>`;
-        } else if (item.status === 'KLAIM_PENDING') {
-          badgeHtml = '<span class="badge badge-klaim">Klaim Diproses</span>';
-          actionHtml = '<span>Menunggu verifikasi CO oleh Admin</span>';
-        } else if (item.status === 'CAIR') {
-          badgeHtml = '<span class="badge badge-cair">Reward Cair ✓</span>';
-          actionHtml = '<span style="color:#047857; font-weight:700;">+Rp5.000 masuk saldo</span>';
-        }
+      const list = res.invites || [];
+      const listSiapKlaim = list.filter(x => x.status === 'DISETUJUI');
+      const listKlaimPending = list.filter(x => x.status === 'KLAIM_PENDING');
+      const listCair = list.filter(x => x.status === 'CAIR');
+      const listRiwayat = list.filter(x => x.status === 'KLAIM_PENDING' || x.status === 'CAIR');
 
-        return `
-          <div class="invite-card">
-            <div class="invite-top">
-              <div>
-                <div class="invite-name">${item.namaMember}</div>
-                <div class="invite-wa">${item.noWaMember}</div>
+      // Saldo Siap Klaim dihitung dari member berstatus DISETUJUI (sudah CO & di-confirm, belum diklaim)
+      // Begitu status berubah menjadi KLAIM_PENDING atau CAIR, saldo siap klaim otomatis berkurang.
+      const saldoSiapKlaim = listSiapKlaim.length * REWARD_PER_MEMBER;
+      const totalSudahDiklaim = listRiwayat.length * REWARD_PER_MEMBER;
+
+      document.getElementById('dashSaldo').textContent = formatRp(saldoSiapKlaim);
+      document.getElementById('dashSaldoSub').textContent =
+        saldoSiapKlaim > 0
+          ? `${listSiapKlaim.length} member siap diklaim • Otomatis berkurang saat diklaim`
+          : 'Belum ada saldo siap klaim baru';
+
+      document.getElementById('statTotal').textContent = list.length;
+      document.getElementById('statSiapKlaim').textContent = listSiapKlaim.length;
+      document.getElementById('statSudahKlaim').textContent = listCair.length;
+
+      // Render Daftar Member Diajak
+      const wrap = document.getElementById('inviteList');
+      if (list.length === 0) {
+        wrap.innerHTML = '<div class="empty-state">Belum ada member yang didaftarkan.</div>';
+      } else {
+        wrap.innerHTML = list.map(item => {
+          let badgeHtml = '';
+          let actionHtml = '';
+          const safeNama = String(item.namaMember || '').replace(/'/g, "\'");
+
+          if (item.status === 'PENDING') {
+            badgeHtml = '<span class="badge badge-pending">Menunggu Admin</span>';
+            actionHtml = '<span>Menunggu konfirmasi CO</span>';
+          } else if (item.status === 'DISETUJUI') {
+            badgeHtml = '<span class="badge badge-disetujui">Aktif • Siap Klaim</span>';
+            actionHtml = `<button type="button" class="btn-cyan" style="width:auto; padding:7px 12px; font-size:12px;" onclick="prosesKlaim(${item.rowNumber}, '${safeNama}')">Klaim +Rp5.000</button>`;
+          } else if (item.status === 'KLAIM_PENDING') {
+            badgeHtml = '<span class="badge badge-klaim">Klaim Diproses</span>';
+            actionHtml = '<span>Menunggu pencairan Admin</span>';
+          } else if (item.status === 'CAIR') {
+            badgeHtml = '<span class="badge badge-cair">Sudah Dicairkan ✓</span>';
+            actionHtml = '<span style="color:#047857; font-weight:700;">+Rp5.000 diklaim</span>';
+          }
+
+          return `
+            <div class="invite-card">
+              <div class="invite-top">
+                <div>
+                  <div class="invite-name">${item.namaMember}</div>
+                  <div class="invite-wa">${item.noWaMember}</div>
+                </div>
+                ${badgeHtml}
               </div>
-              ${badgeHtml}
+              <div class="invite-foot">
+                <span>${item.tanggal || '-'}</span>
+                ${actionHtml}
+              </div>
             </div>
-            <div class="invite-foot">
-              <span>${item.tanggal || '-'}</span>
-              ${actionHtml}
+          `;
+        }).join('');
+      }
+
+      // Render Riwayat Klaim Saldo
+      document.getElementById('totalRiwayatKlaim').textContent = `Total: ${formatRp(totalSudahDiklaim)}`;
+      const historyWrap = document.getElementById('historyList');
+      if (listRiwayat.length === 0) {
+        historyWrap.innerHTML = '<div class="empty-state">Belum ada saldo yang diklaim.</div>';
+      } else {
+        historyWrap.innerHTML = listRiwayat.map(item => {
+          const isCair = item.status === 'CAIR';
+          const badgeHtml = isCair
+            ? '<span class="badge badge-cair">Cair ✓</span>'
+            : '<span class="badge badge-klaim">Diproses</span>';
+          const statusText = isCair
+            ? '<span style="color:#047857; font-weight:700;">+Rp5.000 selesai dicairkan</span>'
+            : '<span style="color:#6d28d9; font-weight:700;">Rp5.000 sedang diproses</span>';
+
+          return `
+            <div class="invite-card">
+              <div class="invite-top">
+                <div>
+                  <div class="invite-name">${item.namaMember}</div>
+                  <div class="invite-wa">${item.noWaMember}</div>
+                </div>
+                ${badgeHtml}
+              </div>
+              <div class="invite-foot">
+                <span>${item.tanggalKlaim || item.tanggal || '-'}</span>
+                ${statusText}
+              </div>
             </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
     }
 
     async function prosesTambahInvite(e) {
@@ -1002,9 +1076,12 @@ document.addEventListener('visibilitychange', () => {
         document.getElementById('invNama').value = '';
         document.getElementById('invWa').value = '';
         tampilkanToast('Member baru diajukan! Menunggu konfirmasi Admin.');
-        muatDataPengajak();
+        muatDataPengajak(true);
       } else {
-        tampilkanAlert('Pengajuan Gagal', res.pesan || 'Member tersebut mungkin sudah terdaftar.');
+        tampilkanAlert(
+          'Pengajuan Ditolak',
+          res.pesan || 'Gagal: Member dengan nomor WhatsApp tersebut sudah pernah didaftarkan oleh pengajak lain.'
+        );
       }
     }
 
@@ -1017,8 +1094,8 @@ document.addEventListener('visibilitychange', () => {
       }, 'Mengirim klaim reward...');
 
       if (res.status === 'sukses') {
-        tampilkanToast(`Klaim reward untuk ${namaMember} terkirim!`);
-        muatDataPengajak();
+        tampilkanToast(`Klaim reward untuk ${namaMember} terkirim! Saldo siap klaim diperbarui.`);
+        muatDataPengajak(true);
       } else {
         tampilkanAlert('Klaim Gagal', res.pesan || 'Gagal mengirim permintaan klaim.');
       }
