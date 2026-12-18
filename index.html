@@ -1469,6 +1469,61 @@
       padding: 9px 10px !important;
     }
   }
+   /* Global Loading Overlay (Otomatis muncul saat proses kirim/simpan ke server) */
+  #cbkhGlobalLoading {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .cbkh-loading-box {
+    background: #0f2544;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    max-width: 280px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .cbkh-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid rgba(56, 189, 248, 0.22);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: cbkhSpin 0.8s linear infinite;
+  }
+
+  .cbkh-loading-text {
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+  }
+
+  .cbkh-loading-sub {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: -8px;
+  }
+
+  @keyframes cbkhSpin {
+    to { transform: rotate(360deg); }
+  }
   </style>
 </head>
 <body>
@@ -4695,7 +4750,9 @@ function tarikHistoryModalJikaAda() {
       const alasanDup = getAlasanDuplikat(o);
       const sudahVerif = Number(o.komisi || 0) > 0;
       const pricingInfo = evaluasiHargaJobAdmin(o);
-      const nilaiKomisiTampil = sudahVerif ? o.komisi : (pricingInfo && pricingInfo.saranKomisi > 0 ? pricingInfo.saranKomisi : '');
+    const nilaiKomisiTampil = sudahVerif
+        ? o.komisi
+        : (!o.manualReset && pricingInfo && pricingInfo.saranKomisi > 0 ? pricingInfo.saranKomisi : '');
       const cardClass = o.isDuplicate ? 'order-duplicate' : (sudahVerif ? 'order-verified' : 'order-unverified');
       const encSsUrl = encodeURIComponent(o.ssUrl || '');
       const encSsTitle = encodeURIComponent('SS: ' + o.namaAsli + ' • ' + o.noPesanan);
@@ -4729,7 +4786,10 @@ function tarikHistoryModalJikaAda() {
               <option value="DIKEMAS" ${o.ketPengiriman.toUpperCase() === 'DIKEMAS' ? 'selected' : ''}>DIKEMAS</option>
             </select>
             <input type="number" id="admKom_${r}" value="${nilaiKomisiTampil}" placeholder="Komisi Rp" style="padding:7px 9px; font-size:12px; font-weight:700;">
-            <button type="button" class="btn-small" onclick="simpanVerifikasiAdmin(${r})">Simpan</button>
+           <div style="display:flex; gap:4px;">
+              <button type="button" class="btn-small" onclick="simpanVerifikasiAdmin(${r})">Simpan</button>
+              ${sudahVerif ? `<button type="button" class="btn-hapus" title="Batalkan Verifikasi" onclick="simpanVerifikasiAdmin(${r}, true)">✕</button>` : ''}
+            </div>
           </div>
         </div>
       `;
@@ -5093,9 +5153,23 @@ function renderAdminMembers() {
   }).join('');
 }
 
-  window.simpanVerifikasiAdmin = async function(rowNumber) {
-    const ket = document.getElementById('admKet_' + rowNumber).value;
-    const kom = cleanAngka(document.getElementById('admKom_' + rowNumber).value);
+window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
+    const ketEl = document.getElementById('admKet_' + rowNumber);
+    const komEl = document.getElementById('admKom_' + rowNumber);
+    const ket = ketEl ? ketEl.value : 'BARANG DITERIMA';
+    const rawKom = forceReset ? '0' : cleanAngka(komEl ? komEl.value : '');
+    const komNum = rawKom === '' ? 0 : Number(rawKom);
+
+    if (komNum === 0 && !forceReset) {
+      const ok = await showAppConfirm(
+        'Nominal komisi kosong / 0. Status pesanan ini akan dikembalikan menjadi BELUM VERIF. Lanjutkan?',
+        'Batalkan Verifikasi?',
+        'Ya, Kembalikan',
+        true
+      );
+      if (!ok) return;
+    }
+
     const res = await fetch(API_URL, {
       method: 'POST',
       redirect: 'follow',
@@ -5104,9 +5178,10 @@ function renderAdminMembers() {
         action: 'adminUpdateOrder',
         username: currentUser.username,
         password: currentUser.password,
-        rowNumber,
+        rowNumber: rowNumber,
         ketPengiriman: ket,
-        komisi: kom
+        komisi: komNum,
+        isReset: (komNum === 0)
       })
     }).then(r => r.json());
 
@@ -5114,16 +5189,17 @@ function renderAdminMembers() {
       const target = (cachedData.orders || []).find(item => item.rowNumber === rowNumber);
       if (target) {
         target.ketPengiriman = ket;
-        target.komisi = Number(kom || 0);
+        target.komisi = komNum;
+        target.manualReset = (komNum === 0);
       }
-      tampilkanToast('Perubahan disimpan! Warna kartu langsung diperbarui.', '');
+      if (komEl) komEl.value = komNum > 0 ? komNum : '';
+      tampilkanToast(komNum === 0 ? 'Verifikasi dibatalkan (kembali Belum Verif).' : 'Perubahan disimpan! Warna kartu langsung diperbarui.', komNum === 0 ? 'warn' : '');
       renderAdminOrders();
       muatDataPortal({ silent: true });
     } else {
       await showAppAlert(res.pesan || 'Gagal menyimpan perubahan.', 'Gagal', 'error');
     }
   };
-
   window.tandaiKlaimDone = async function(rowNumber) {
     const ok = await showAppConfirm('Konfirmasi bahwa dana sudah ditransfer ke nomor DANA member ini?', 'Konfirmasi Transfer', 'Sudah Transfer', false);
     if (!ok) return;
@@ -5878,6 +5954,80 @@ function renderAdminMembers() {
       subtree: true,
       characterData: true
     });
+  })();
+  // =========================================================================
+  // GLOBAL POPUP LOADING OTOMATIS (Intercept semua aksi POST/simpan ke Server)
+  // =========================================================================
+  (function aktifkanGlobalLoading() {
+    // 1. Buat elemen DOM pop-up loading secara otomatis
+    const overlay = document.createElement('div');
+    overlay.id = 'cbkhGlobalLoading';
+    overlay.innerHTML = `
+      <div class="cbkh-loading-box">
+        <div class="cbkh-spinner"></div>
+        <div class="cbkh-loading-text" id="cbkhLoadingTitle">Memproses data...</div>
+        <div class="cbkh-loading-sub">Mohon tunggu sebentar</div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const titleEl = document.getElementById('cbkhLoadingTitle');
+    let activeRequests = 0;
+
+    // Daftar pesan yang lebih ramah sesuai aksi yang sedang diklik
+    function getPesanLoading(bodyStr) {
+      if (!bodyStr) return 'Memproses data...';
+      if (bodyStr.includes('adminUpdateOrder')) return 'Menyimpan verifikasi...';
+      if (bodyStr.includes('adminApproveKlaim')) return 'Memproses persetujuan klaim...';
+      if (bodyStr.includes('adminSavePengumuman')) return 'Menyimpan pengumuman...';
+      if (bodyStr.includes('adminTambahPembatasEvent')) return 'Membuat pembatas event...';
+      if (bodyStr.includes('adminSaveMasterJob') || bodyStr.includes('adminBulkSaveMasterJobs')) return 'Menyimpan Master Job...';
+      if (bodyStr.includes('adminDelete') || bodyStr.includes('adminHapus')) return 'Menghapus data...';
+      if (bodyStr.includes('adminTambahMember')) return 'Menambahkan member...';
+      if (bodyStr.includes('Klaim') || bodyStr.includes('klaim')) return 'Mengirim pengajuan klaim...';
+      if (bodyStr.includes('input') || bodyStr.includes('Order') || bodyStr.includes('Simpan')) return 'Mengirim data pesanan...';
+      return 'Sedang memproses...';
+    }
+
+    function tampilkanLoading(pesan) {
+      activeRequests++;
+      if (titleEl && pesan) titleEl.textContent = pesan;
+      overlay.style.display = 'flex';
+    }
+
+    function sembunyikanLoading() {
+      activeRequests = Math.max(0, activeRequests - 1);
+      if (activeRequests === 0) {
+        overlay.style.display = 'none';
+      }
+    }
+
+    // 2. Bungkus fungsi window.fetch bawaan browser
+    const originalFetch = window.fetch;
+    window.fetch = async function(...args) {
+      const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
+      const options = args[1] || {};
+      const method = (options.method || 'GET').toUpperCase();
+      const bodyStr = typeof options.body === 'string' ? options.body : '';
+
+      // Cek apakah request menuju Google Apps Script & bukan sinkronisasi latar belakang (silent)
+      const isApiCall = url.includes('script.google.com') || (typeof API_URL !== 'undefined' && url === API_URL);
+      const isSilentAction = bodyStr.includes('getDashboard') || bodyStr.includes('"action":"get');
+
+      const pakaiLoading = isApiCall && method === 'POST' && !isSilentAction;
+
+      if (pakaiLoading) {
+        tampilkanLoading(getPesanLoading(bodyStr));
+      }
+
+      try {
+        return await originalFetch.apply(this, args);
+      } finally {
+        if (pakaiLoading) {
+          sembunyikanLoading();
+        }
+      }
+    };
   })();
 </script>
 </body>
