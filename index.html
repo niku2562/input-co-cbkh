@@ -6077,7 +6077,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
 </script>
 <script>
   // =========================================================================
-  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (DISESUAIKAN DENGAN KODE.GS)
+  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (SUDAH DISESUAIKAN: adminRefGetAll)
   // =========================================================================
   (function() {
     if (typeof window.switchTab === 'function') {
@@ -6105,19 +6105,18 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'adminRefGetData',
+            action: 'adminRefGetAll',
             username: currentUser ? currentUser.username : '',
             password: currentUser ? currentUser.password : ''
           })
         }).then(r => r.json());
 
         if (res.status !== 'sukses') {
-          elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Action adminRefGetData belum dikenali di doPost kode.gs.'}</div>`;
+          elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Gagal memuat data referral.'}</div>`;
           elUndangan.innerHTML = '';
           return;
         }
 
-        // Mendukung properti akun/inv dari kode.gs
         const akun = res.akun || res.pengajak || [];
         const inv = res.inv || res.invites || res.undangan || [];
 
@@ -6176,7 +6175,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             const st = (item.status || 'PENDING').toUpperCase();
             const isCair = st === 'CAIR';
             const isDisetujui = st === 'DISETUJUI';
-            const cardClass = isCair ? 'order-verified' : (isDisetujui ? 'order-unverified' : 'order-unverified');
+            const cardClass = isCair ? 'order-verified' : 'order-unverified';
             const pillClass = isCair ? 'pill-ok' : (isDisetujui ? 'pill-job' : 'pill-wait');
             const rowNum = item.row || item.rowNumber || (idx + 2);
             return `
@@ -6236,5 +6235,5 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
     };
   })();
 </script>
-</body>
+  </body>
 </html>
