@@ -6075,12 +6075,11 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
     };
   })();
 </script>
-  <script>
+<script>
   // =========================================================================
-  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (TANPA UBAH STRUKTUR LAMA)
+  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (DISESUAIKAN DENGAN KODE.GS)
   // =========================================================================
   (function() {
-    // 1. Kaitkan switchTab agar otomatis memuat data referral saat tab dibuka
     if (typeof window.switchTab === 'function') {
       const _origSwitchTabRef = window.switchTab;
       window.switchTab = function(tabId, ...args) {
@@ -6092,14 +6091,13 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       };
     }
 
-    // 2. Fungsi muat data dari kode.gs menggunakan API_URL yang sudah ada
     window.loadReferralAdmin = async function() {
       const elPengajak = document.getElementById('listAdminRefPengajak');
       const elUndangan = document.getElementById('listAdminRefUndangan');
       if (!elPengajak || !elUndangan) return;
 
-      elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data pengajak...</div>';
-      elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan...</div>';
+      elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data akun pengajak...</div>';
+      elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
 
       try {
         const res = await fetch(API_URL, {
@@ -6107,96 +6105,110 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'getReferralAdminData',
+            action: 'adminRefGetData',
             username: currentUser ? currentUser.username : '',
             password: currentUser ? currentUser.password : ''
           })
         }).then(r => r.json());
 
-        const pengajak = res.pengajak || [];
-        const undangan = res.undangan || [];
+        if (res.status !== 'sukses') {
+          elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Action adminRefGetData belum dikenali di doPost kode.gs.'}</div>`;
+          elUndangan.innerHTML = '';
+          return;
+        }
 
-        // Hitung statistik & badge
-        const pendingPengajak = pengajak.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING').length;
-        const pendingUndangan = undangan.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING').length;
-        const totalPending = pendingPengajak + pendingUndangan;
-        const claimedCount = undangan.filter(x => (x.status || '').toUpperCase() === 'CLAIMED').length;
+        // Mendukung properti akun/inv dari kode.gs
+        const akun = res.akun || res.pengajak || [];
+        const inv = res.inv || res.invites || res.undangan || [];
 
-        document.getElementById('admRefTotalPengajak').innerText = pengajak.length;
+        const pendingAkun = akun.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING').length;
+        const pendingInv = inv.filter(x => {
+          const st = (x.status || 'PENDING').toUpperCase();
+          return st === 'PENDING' || st === 'DISETUJUI';
+        }).length;
+        const totalPending = pendingAkun + pendingInv;
+        const cairCount = inv.filter(x => (x.status || '').toUpperCase() === 'CAIR').length;
+
+        document.getElementById('admRefTotalPengajak').innerText = akun.length;
         document.getElementById('admRefPendingCount').innerText = totalPending;
-        document.getElementById('admRefClaimedCount').innerText = claimedCount;
+        document.getElementById('admRefClaimedCount').innerText = cairCount;
 
         ['badgeAdminRef', 'pcBadgeAdminRef'].forEach(id => {
           const b = document.getElementById(id);
           if (b) { b.innerText = totalPending; b.style.display = totalPending > 0 ? 'inline-block' : 'none'; }
         });
 
-        // Render Daftar Akun Pengajak
-        if (pengajak.length === 0) {
-          elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada data pengajak referral.</div>';
+        // 1. RENDER DAFTAR AKUN PENGAJAK (Tahap 1: Konfirmasi Akun -> AKTIF)
+        if (akun.length === 0) {
+          elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada akun pengajak yang mendaftar.</div>';
         } else {
-          elPengajak.innerHTML = pengajak.map(item => {
+          elPengajak.innerHTML = akun.map((item, idx) => {
             const st = (item.status || 'PENDING').toUpperCase();
-            const isVerif = st === 'VERIFIED' || st === 'DONE';
-            const cardClass = isVerif ? 'order-verified' : (st === 'REJECTED' ? 'order-duplicate' : 'order-unverified');
-            const pillClass = isVerif ? 'pill-ok' : (st === 'REJECTED' ? 'pill-dup' : 'pill-wait');
+            const isAktif = st === 'AKTIF';
+            const cardClass = isAktif ? 'order-verified' : 'order-unverified';
+            const pillClass = isAktif ? 'pill-ok' : 'pill-wait';
+            const rowNum = item.row || item.rowNumber || (idx + 2);
             return `
               <div class="order-row ${cardClass}">
                 <div>
                   <div class="order-top">
-                    <span class="pill pill-job">${item.kode || '-'}</span>
+                    <span class="pill pill-job">${item.kode || 'AKUN'}</span>
                     <span class="pill ${pillClass}">${st}</span>
                   </div>
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">${item.nama || '-'}</div>
-                  <div style="color:var(--text-muted); font-size:12px;">Kontak/WA: <b>${item.kontak || '-'}</b> • Total Diajak: <b>${item.total || 0}</b></div>
+                  <div style="color:var(--text-muted); font-size:12px;">
+                    WA: <b>${item.noWa || item.wa || item.kontak || '-'}</b> • Saldo: <b>Rp${Number(item.saldo || 0).toLocaleString('id-ID')}</b>
+                  </div>
                 </div>
                 <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:flex-end;">
-                  <button type="button" class="btn-small" onclick="verifReferralAdmin('pengajak', '${item.id}', 'VERIFIED')">Verif</button>
-                  <button type="button" class="btn-hapus" onclick="verifReferralAdmin('pengajak', '${item.id}', 'REJECTED')">Tolak</button>
+                  ${!isAktif ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiAkun', ${rowNum}, 'Konfirmasi akun ini menjadi AKTIF?')">Konfirmasi Akun</button>` : `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Sudah Aktif</span>`}
                 </div>
               </div>
             `;
           }).join('');
         }
 
-        // Render Daftar Undangan & Reward
-        if (undangan.length === 0) {
-          elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada data undangan / klaim reward.</div>';
+        // 2. RENDER DAFTAR UNDANGAN & KLAIM (Tahap 2: Setujui Member -> Tahap 3: Cairkan Reward)
+        if (inv.length === 0) {
+          elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada data pendaftaran member baru atau klaim.</div>';
         } else {
-          elUndangan.innerHTML = undangan.map(item => {
+          elUndangan.innerHTML = inv.map((item, idx) => {
             const st = (item.status || 'PENDING').toUpperCase();
-            const isOk = st === 'VERIFIED' || st === 'CLAIMED';
-            const cardClass = isOk ? 'order-verified' : (st === 'REJECTED' ? 'order-duplicate' : 'order-unverified');
-            const pillClass = isOk ? 'pill-ok' : (st === 'REJECTED' ? 'pill-dup' : 'pill-wait');
+            const isCair = st === 'CAIR';
+            const isDisetujui = st === 'DISETUJUI';
+            const cardClass = isCair ? 'order-verified' : (isDisetujui ? 'order-unverified' : 'order-unverified');
+            const pillClass = isCair ? 'pill-ok' : (isDisetujui ? 'pill-job' : 'pill-wait');
+            const rowNum = item.row || item.rowNumber || (idx + 2);
             return `
               <div class="order-row ${cardClass}">
                 <div>
                   <div class="order-top">
-                    <span class="pill pill-event">Kode: ${item.kodePengajak || '-'}</span>
+                    <span class="pill pill-event">Reward: Rp${Number(item.reward || 5000).toLocaleString('id-ID')}</span>
                     <span class="pill ${pillClass}">${st}</span>
                   </div>
-                  <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">Member Baru: ${item.namaMember || '-'}</div>
-                  <div style="color:var(--text-muted); font-size:11.5px; margin-bottom:4px;">Waktu: ${item.waktu || '-'}</div>
-                  <div style="font-size:12px;">Catatan/Bukti: <b>${item.catatan || '-'}</b></div>
+                  <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">Member: ${item.namaMember || '-'}</div>
+                  <div style="color:var(--text-muted); font-size:12px;">
+                    WA Member: <b>${item.noWaMember || '-'}</b><br>
+                    Pengajak: <b>${item.waPengajak || '-'}</b>
+                  </div>
                 </div>
                 <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                  <button type="button" class="btn-small" onclick="verifReferralAdmin('undangan', '${item.id}', 'VERIFIED')">Verif</button>
-                  <button type="button" class="btn-pill-view" onclick="verifReferralAdmin('undangan', '${item.id}', 'CLAIMED')">Reward Cair</button>
-                  <button type="button" class="btn-hapus" onclick="verifReferralAdmin('undangan', '${item.id}', 'REJECTED')">Tolak</button>
+                  ${st === 'PENDING' ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiInvite', ${rowNum}, 'Setujui member baru yang didaftarkan ini?')">Setujui Member</button>` : ''}
+                  ${st === 'DISETUJUI' ? `<button type="button" class="btn-pill-view" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
+                  ${isCair ? `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Reward Sudah Cair</span>` : ''}
                 </div>
               </div>
             `;
           }).join('');
         }
       } catch (err) {
-        elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">Gagal memuat data referral: ${err.message}</div>`;
+        elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">Gagal memuat data: ${err.message}</div>`;
         elUndangan.innerHTML = '';
       }
     };
 
-    // 3. Fungsi kirim status verifikasi ke kode.gs
-    window.verifReferralAdmin = async function(tipe, id, statusBaru) {
-      const ok = await showAppConfirm(`Ubah status ${tipe} (ID: ${id}) menjadi ${statusBaru}?`, 'Konfirmasi Verifikasi Referral', 'Ya, Ubah', statusBaru === 'REJECTED');
+    window.aksiReferralAdmin = async function(actionName, rowNumber, pesanKonfirmasi) {
+      const ok = await showAppConfirm(pesanKonfirmasi, 'Konfirmasi Verifikasi', 'Ya, Lanjutkan', false);
       if (!ok) return;
 
       try {
@@ -6205,23 +6217,21 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'updateReferralStatus',
+            action: actionName,
+            rowNumber: rowNumber,
             username: currentUser ? currentUser.username : '',
-            password: currentUser ? currentUser.password : '',
-            tipe: tipe,
-            id: id,
-            status: statusBaru
+            password: currentUser ? currentUser.password : ''
           })
         }).then(r => r.json());
 
-        if (res.status === 'sukses' || res.success) {
-          if (typeof tampilkanToast === 'function') tampilkanToast('Status referral berhasil diperbarui menjadi ' + statusBaru + '.', '');
+        if (res.status === 'sukses') {
+          if (typeof tampilkanToast === 'function') tampilkanToast(res.pesan || 'Berhasil diperbarui.', '');
           window.loadReferralAdmin();
         } else {
-          await showAppAlert(res.pesan || res.message || 'Gagal memperbarui status.', 'Gagal', 'error');
+          await showAppAlert(res.pesan || 'Gagal memproses konfirmasi.', 'Gagal', 'error');
         }
       } catch (err) {
-        await showAppAlert('Terjadi kesalahan koneksi: ' + err.message, 'Error', 'error');
+        await showAppAlert('Kesalahan koneksi: ' + err.message, 'Error', 'error');
       }
     };
   })();
