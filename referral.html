@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Program Referral — CO Berkah (CBKH)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-card: #0f2544;
+      --navy-soft: #16325c;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(10, 22, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-card) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(10, 22, 40, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--cyan);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .auth-hero {
+      text-align: center;
+      padding: 8px 6px 18px;
+    }
+
+    .auth-hero .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .auth-hero h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .auth-hero p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(10, 22, 40, 0.18);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--cyan-dark);
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(10, 22, 40, 0.18);
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-cyan {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--cyan-dark) 0%, #0369a1 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+    }
+
+    /* Balance Card */
+    .saldo-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-card) 70%, #173a6b 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(10, 22, 40, 0.24);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .saldo-card::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .saldo-label {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .saldo-amount {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 4px 0 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .saldo-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 12px;
+    }
+
+    .saldo-meta-item {
+      min-width: 0;
+    }
+
+    .saldo-meta-item .k {
+      font-size: 10px;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .saldo-meta-item .v {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-refresh {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Invite Item Cards */
+    .invite-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .invite-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .invite-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .invite-wa {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-pending {
+      background: var(--warn-bg);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-disetujui {
+      background: #e0f2fe;
+      color: var(--cyan-dark);
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-klaim {
+      background: #ede9fe;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .badge-cair {
+      background: var(--success-bg);
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .invite-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9000;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 11px;
+      padding: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Global Loading */
+    #cbkhLoading {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .loading-box {
+      background: var(--navy-card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      max-width: 260px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(56, 189, 248, 0.22);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      z-index: 9500;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CBKH</div>
+        <div class="brand-text">
+          <h1>Program Referral CBKH</h1>
+          <span>Reward Rp5.000 / Member Baru CO</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogout" class="btn-logout" style="display:none;" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HALAMAN LOGIN / DAFTAR -->
+    <section id="authSection">
+      <div class="card">
+        <div class="auth-hero">
+          <span class="pill">CO Berkah • Partner Reward</span>
+          <h2>Ajak Teman, Dapat Rp5.000</h2>
+          <p>Daftarkan member baru dan klaim reward otomatis setelah member yang kamu ajak berhasil melakukan CO.</p>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabLogin" onclick="gantiTabAuth('login')">Masuk</button>
+          <button type="button" class="tab-btn" id="tabDaftar" onclick="gantiTabAuth('daftar')">Daftar Akun</button>
+        </div>
+
+        <!-- Form Login -->
+        <form id="formLogin" onsubmit="prosesLogin(event)">
+          <div class="form-group">
+            <label>Nomor Telepon / WhatsApp</label>
+            <input type="tel" class="form-control" id="loginWa" placeholder="Contoh: 085812345678" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" id="loginPass" placeholder="Masukkan password kamu" required />
+          </div>
+          <button type="submit" class="btn-primary">Masuk ke Dashboard</button>
+        </form>
+
+        <!-- Form Daftar -->
+        <form id="formDaftar" style="display:none;" onsubmit="prosesDaftar(event)">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" class="form-control" id="regNama" placeholder="Nama lengkap kamu" required />
+          </div>
+          <div class="form-group">
+            <label>Nomor Telepon / WhatsApp</label>
+            <input type="tel" class="form-control" id="regWa" placeholder="Contoh: 085812345678" required />
+          </div>
+          <div class="form-group">
+            <label>Buat Password</label>
+            <input type="password" class="form-control" id="regPass" placeholder="Minimal 4 karakter" minlength="4" required />
+          </div>
+          <button type="submit" class="btn-primary">Daftar Akun Referral</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PENGAJAK -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="saldo-card">
+        <div class="saldo-label">Halo, <span id="dashNama">-</span> • Saldo Reward</div>
+        <div class="saldo-amount" id="dashSaldo">Rp0</div>
+        <div class="saldo-meta">
+          <div class="saldo-meta-item">
+            <span class="k">Total Diajak</span>
+            <span class="v" id="statTotal">0</span>
+          </div>
+          <div class="saldo-meta-item">
+            <span class="k">Menunggu</span>
+            <span class="v" id="statPending">0</span>
+          </div>
+          <div class="saldo-meta-item">
+            <span class="k">Reward Cair</span>
+            <span class="v" id="statCair">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Daftarkan Member Baru -->
+      <div class="card">
+        <div class="section-title">Daftarkan Member Baru</div>
+        <form onsubmit="prosesTambahInvite(event)">
+          <div class="form-group">
+            <label>Nama Member Baru</label>
+            <input type="text" class="form-control" id="invNama" placeholder="Nama teman yang diajak" required />
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp Member Baru</label>
+            <input type="tel" class="form-control" id="invWa" placeholder="Contoh: 081234567890" required />
+          </div>
+          <button type="submit" class="btn-primary">Ajukan Member Baru</button>
+        </form>
+      </div>
+
+      <!-- Daftar Member yang Diajak -->
+      <div class="card">
+        <div class="section-title">
+          <span>Daftar Member Diajak</span>
+          <button type="button" class="btn-refresh" onclick="muatDataPengajak()">↻ Muat Ulang</button>
+        </div>
+        <div id="inviteList" class="invite-list">
+          <div class="empty-state">Belum ada member yang didaftarkan.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KONFIRMASI WA ADMIN -->
+  <div id="modalWa" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-icon" style="background:#dcfce7; color:#16a34a;">✓</div>
+      <h3 id="modalWaTitle">Pendaftaran Berhasil!</h3>
+      <p id="modalWaText">Akun kamu sedang menunggu konfirmasi Admin. Klik tombol di bawah untuk mengirim pesan aktivasi ke WhatsApp Admin.</p>
+      <a id="modalWaLink" href="#" target="_blank" class="btn-wa">Chat Admin Sekarang</a>
+      <button type="button" class="btn-ghost" onclick="tutupModal('modalWa')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL ALERT -->
+  <div id="modalAlert" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-icon" id="modalAlertIcon" style="background:#fef2f2; color:#ef4444;">!</div>
+      <h3 id="modalAlertTitle">Perhatian</h3>
+      <p id="modalAlertText">-</p>
+      <button type="button" class="btn-primary" onclick="tutupModal('modalAlert')">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="cbkhLoading">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loadingText" style="font-size:13.5px; font-weight:700;">Memproses data...</div>
+      <div style="font-size:11.5px; color:#94a3b8; margin-top:-6px;">Mohon tunggu sebentar</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA (Samakan API_URL dengan index.html CBKH Tuan)
+    // =========================================================================
+    const API_URL = 'GANTI_DENGAN_API_URL_GAS_TUAN';
+    const ADMIN_WA = '6285862461614';
+
+    let refUser = null;
+
+    function normalisasiWa(no) {
+      let bersih = String(no || '').replace(/\D/g, '');
+      if (bersih.startsWith('0')) bersih = '62' + bersih.slice(1);
+      if (bersih.startsWith('8')) bersih = '62' + bersih;
+      return bersih;
+    }
+
+    function formatRp(angka) {
+      return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function tampilkanToast(pesan) {
+      const t = document.getElementById('toast');
+      t.textContent = pesan;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function tampilkanAlert(judul, pesan, isError = true) {
+      const icon = document.getElementById('modalAlertIcon');
+      icon.style.background = isError ? '#fef2f2' : '#e0f2fe';
+      icon.style.color = isError ? '#ef4444' : '#0284c7';
+      icon.textContent = isError ? '!' : 'i';
+      document.getElementById('modalAlertTitle').textContent = judul;
+      document.getElementById('modalAlertText').textContent = pesan;
+      document.getElementById('modalAlert').style.display = 'flex';
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function setLoading(aktif, teks = 'Memproses data...') {
+      const el = document.getElementById('cbkhLoading');
+      document.getElementById('loadingText').textContent = teks;
+      el.style.display = aktif ? 'flex' : 'none';
+    }
+
+    async function callApi(payload, loadingText) {
+      setLoading(true, loadingText);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        return { status: 'gagal', pesan: 'Koneksi ke server gagal. Periksa internet kamu.' };
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function gantiTabAuth(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabDaftar').classList.toggle('active', !isLogin);
+      document.getElementById('formLogin').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('formDaftar').style.display = isLogin ? 'none' : 'block';
+    }
+
+    // DAFTAR AKUN PENGAJAK
+    async function prosesDaftar(e) {
+      e.preventDefault();
+      const nama = document.getElementById('regNama').value.trim();
+      const wa = normalisasiWa(document.getElementById('regWa').value);
+      const pass = document.getElementById('regPass').value;
+
+      if (wa.length < 10) {
+        return tampilkanAlert('Nomor Tidak Valid', 'Pastikan nomor telepon / WhatsApp sudah benar.');
+      }
+
+      const res = await callApi({
+        action: 'refRegister',
+        nama: nama,
+        noWa: wa,
+        password: pass
+      }, 'Mendaftarkan akun...');
+
+      if (res.status === 'sukses') {
+        const pesanWa = encodeURIComponent(
+          `Halo Admin CBKH, saya sudah mendaftar Program Referral:\n\nNama: ${nama}\nNo. WA: ${wa}\n\nMohon konfirmasi aktivasi akun saya. Terima kasih.`
+        );
+        document.getElementById('modalWaLink').href = `https://wa.me/${ADMIN_WA}?text=${pesanWa}`;
+        document.getElementById('modalWa').style.display = 'flex';
+        document.getElementById('formDaftar').reset();
+        gantiTabAuth('login');
+      } else {
+        tampilkanAlert('Pendaftaran Ditolak', res.pesan || 'Nomor ini sudah terdaftar atau terjadi kesalahan.');
+      }
+    }
+
+    // LOGIN PENGAJAK
+    async function prosesLogin(e) {
+      e.preventDefault();
+      const wa = normalisasiWa(document.getElementById('loginWa').value);
+      const pass = document.getElementById('loginPass').value;
+
+      const res = await callApi({
+        action: 'refLogin',
+        noWa: wa,
+        password: pass
+      }, 'Memeriksa akun...');
+
+      if (res.status === 'sukses') {
+        refUser = { nama: res.user.nama, noWa: res.user.noWa, password: pass };
+        localStorage.setItem('cbkh_ref_session', JSON.stringify(refUser));
+        tampilkanDashboard();
+      } else if (res.status === 'pending') {
+        const pesanWa = encodeURIComponent(
+          `Halo Admin CBKH, akun referral saya (${wa}) masih menunggu konfirmasi. Mohon bantuannya untuk diaktifkan.`
+        );
+        document.getElementById('modalWaTitle').textContent = 'Menunggu Konfirmasi Admin';
+        document.getElementById('modalWaText').textContent = res.pesan || 'Akun kamu belum diaktifkan oleh Admin.';
+        document.getElementById('modalWaLink').href = `https://wa.me/${ADMIN_WA}?text=${pesanWa}`;
+        document.getElementById('modalWa').style.display = 'flex';
+      } else {
+        tampilkanAlert('Login Gagal', res.pesan || 'Nomor WA atau password salah.');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('cbkh_ref_session');
+      refUser = null;
+      document.getElementById('dashboardSection').style.display = 'none';
+      document.getElementById('authSection').style.display = 'block';
+      document.getElementById('btnLogout').style.display = 'none';
+    }
+
+    function tampilkanDashboard() {
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('dashboardSection').style.display = 'block';
+      document.getElementById('btnLogout').style.display = 'inline-block';
+      document.getElementById('dashNama').textContent = refUser.nama;
+      muatDataPengajak();
+    }
+
+    async function muatDataPengajak() {
+      if (!refUser) return;
+      const res = await callApi({
+        action: 'refGetDashboard',
+        noWa: refUser.noWa,
+        password: refUser.password
+      }, 'Memuat data referral...');
+
+      if (res.status !== 'sukses') {
+        return tampilkanToast(res.pesan || 'Gagal memuat data.');
+      }
+
+      document.getElementById('dashNama').textContent = res.user.nama;
+      document.getElementById('dashSaldo').textContent = formatRp(res.user.saldo);
+
+      const list = res.invites || [];
+      document.getElementById('statTotal').textContent = list.length;
+      document.getElementById('statPending').textContent = list.filter(x => x.status === 'PENDING' || x.status === 'KLAIM_PENDING').length;
+      document.getElementById('statCair').textContent = list.filter(x => x.status === 'CAIR').length;
+
+      const wrap = document.getElementById('inviteList');
+      if (list.length === 0) {
+        wrap.innerHTML = '<div class="empty-state">Belum ada member yang didaftarkan.</div>';
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => {
+        let badgeHtml = '';
+        let actionHtml = '';
+
+        if (item.status === 'PENDING') {
+          badgeHtml = '<span class="badge badge-pending">Menunggu Admin</span>';
+          actionHtml = '<span>Menunggu konfirmasi pendaftaran</span>';
+        } else if (item.status === 'DISETUJUI') {
+          badgeHtml = '<span class="badge badge-disetujui">Aktif • Siap Klaim</span>';
+          actionHtml = `<button type="button" class="btn-cyan" style="width:auto; padding:7px 12px; font-size:12px;" onclick="prosesKlaim(${item.rowNumber}, '${item.namaMember}')">Klaim +Rp5.000</button>`;
+        } else if (item.status === 'KLAIM_PENDING') {
+          badgeHtml = '<span class="badge badge-klaim">Klaim Diproses</span>';
+          actionHtml = '<span>Menunggu verifikasi CO oleh Admin</span>';
+        } else if (item.status === 'CAIR') {
+          badgeHtml = '<span class="badge badge-cair">Reward Cair ✓</span>';
+          actionHtml = '<span style="color:#047857; font-weight:700;">+Rp5.000 masuk saldo</span>';
+        }
+
+        return `
+          <div class="invite-card">
+            <div class="invite-top">
+              <div>
+                <div class="invite-name">${item.namaMember}</div>
+                <div class="invite-wa">${item.noWaMember}</div>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="invite-foot">
+              <span>${item.tanggal || '-'}</span>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function prosesTambahInvite(e) {
+      e.preventDefault();
+      const namaMember = document.getElementById('invNama').value.trim();
+      const noWaMember = normalisasiWa(document.getElementById('invWa').value);
+
+      if (noWaMember.length < 10) {
+        return tampilkanAlert('Nomor Tidak Valid', 'Nomor WhatsApp member baru belum benar.');
+      }
+
+      const res = await callApi({
+        action: 'refTambahInvite',
+        noWa: refUser.noWa,
+        password: refUser.password,
+        namaMember: namaMember,
+        noWaMember: noWaMember
+      }, 'Mengajukan member baru...');
+
+      if (res.status === 'sukses') {
+        document.getElementById('invNama').value = '';
+        document.getElementById('invWa').value = '';
+        tampilkanToast('Member baru diajukan! Menunggu konfirmasi Admin.');
+        muatDataPengajak();
+      } else {
+        tampilkanAlert('Pengajuan Gagal', res.pesan || 'Member tersebut mungkin sudah terdaftar.');
+      }
+    }
+
+    async function prosesKlaim(rowNumber, namaMember) {
+      const res = await callApi({
+        action: 'refKlaimReward',
+        noWa: refUser.noWa,
+        password: refUser.password,
+        rowNumber: rowNumber
+      }, 'Mengirim klaim reward...');
+
+      if (res.status === 'sukses') {
+        tampilkanToast(`Klaim reward untuk ${namaMember} terkirim!`);
+        muatDataPengajak();
+      } else {
+        tampilkanAlert('Klaim Gagal', res.pesan || 'Gagal mengirim permintaan klaim.');
+      }
+    }
+
+    // Auto-login jika sesi masih tersimpan
+    (function init() {
+      try {
+        const saved = localStorage.getItem('cbkh_ref_session');
+        if (saved) {
+          refUser = JSON.parse(saved);
+          if (refUser && refUser.noWa && refUser.password) {
+            tampilkanDashboard();
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
