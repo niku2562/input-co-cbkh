@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Program Referral — CO Berkah (CBKH)</title>
+  <title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='900' font-size='18'%3ECBKH%3C/text%3E%3C/svg%3E">Program Referral — CO Berkah (CBKH)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -552,6 +552,43 @@
       max-width: 90%;
       text-align: center;
     }
+    /* === RESPONSIVE LAYOUT UNTUK LAYAR PC / DESKTOP === */
+@media (min-width: 900px) {
+  /* Melebarkan kontainer utama agar proporsional di monitor PC */
+  .container,
+  .app-container,
+  .wrapper,
+  main {
+    max-width: 1120px !important;
+    width: 92% !important;
+    margin: 24px auto !important;
+  }
+
+  /* Khusus kotak form login / register tetap rapi di tengah layar */
+  #login-screen,
+  .auth-card,
+  .login-box {
+    max-width: 460px !important;
+    margin: 60px auto !important;
+  }
+
+  /* Menyusun kartu statistik (Total Invite, Pending, Cair) menjadi 3 kolom ke samping */
+  .stats-grid,
+  .summary-cards {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  /* Menyusun daftar member / riwayat undangan menjadi 2 kolom ke samping */
+  .invite-list,
+  .history-grid,
+  .cards-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -701,6 +738,38 @@
   <div id="toast"></div>
 
   <script>
+    // === AUTO-REFRESH REAL-TIME (SMART POLLING) ===
+let autoRefreshTimer = null;
+
+function startAutoRefresh() {
+  // Hentikan timer lama jika ada agar tidak dobel
+  if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+
+  // Cek data baru setiap 15 detik (15000 ms)
+  autoRefreshTimer = setInterval(() => {
+    // Hanya refresh jika tab browser sedang aktif (tidak di-minimize) & user sudah login
+    const isTabActive = !document.hidden;
+    const isLoggedIn = typeof currentUser !== 'undefined' && currentUser !== null; // sesuaikan variabel login Anda
+
+    if (isTabActive && isLoggedIn) {
+      // Panggil fungsi reload dashboard secara diam-diam (silent)
+      if (typeof loadDashboard === 'function') {
+        loadDashboard(true); // parameter true = sembunyikan loading spinner agar layar tidak kedip
+      }
+    }
+  }, 15000);
+}
+
+// Otomatis langsung refresh saat user kembali membuka tab browser
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && typeof currentUser !== 'undefined' && currentUser !== null) {
+    if (typeof loadDashboard === 'function') {
+      loadDashboard(true);
+    }
+  }
+});
+
+// Panggil startAutoRefresh() setelah user berhasil login
     // =========================================================================
     // KONFIGURASI UTAMA (Sudah diperbaiki: huruf 'I' kapital pada cFWXIR0z2...)
     // =========================================================================
