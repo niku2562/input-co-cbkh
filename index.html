@@ -6247,6 +6247,27 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       }
     };
   })();
+  // === AUTO-REFRESH KHUSUS TAB ADMIN REFERRAL ===
+let adminRefTimer = null;
+
+function startAdminRefAutoRefresh() {
+  if (adminRefTimer) clearInterval(adminRefTimer);
+
+  // Cek data baru setiap 20 detik
+  adminRefTimer = setInterval(() => {
+    const tabRef = document.getElementById('tab-admin-referral');
+    const isTabOpen = tabRef && tabRef.style.display !== 'none';
+    const isBrowserActive = !document.hidden;
+
+    // Hanya menarik data jika tab Verif Referral sedang dibuka & browser aktif
+    if (isTabOpen && isBrowserActive && typeof loadReferralAdmin === 'function') {
+      loadReferralAdmin();
+    }
+  }, 20000);
+}
+
+// Jalankan otomatis saat halaman portal admin selesai dimuat
+document.addEventListener('DOMContentLoaded', startAdminRefAutoRefresh);
 </script>
   </body>
 </html>
