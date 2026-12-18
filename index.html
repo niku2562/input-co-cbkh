@@ -6077,10 +6077,10 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
 </script>
 <script>
   // =========================================================================
-  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (MEMAKAI URL REFERRAL KHUSUS)
+  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (SUDAH DISESUAIKAN URL & KODE.GS)
   // =========================================================================
   (function() {
-    const REF_API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXIR0z2JHgaqKttx66G6Q/exec';
+    const REF_API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXlR0z2JHgaqKttx66G6Q/exec';
 
     if (typeof window.switchTab === 'function') {
       const _origSwitchTabRef = window.switchTab;
@@ -6102,7 +6102,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
 
       try {
-        const res = await fetch(REF_API_URL, {
+        const response = await fetch(REF_API_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -6111,7 +6111,15 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             username: currentUser ? currentUser.username : '',
             password: currentUser ? currentUser.password : ''
           })
-        }).then(r => r.json());
+        });
+
+        const rawText = await response.text();
+        let res;
+        try {
+          res = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('Respons server bukan JSON. Pastikan akses deployment Apps Script sudah disetel ke Anyone (Siapa saja).');
+        }
 
         if (res.status !== 'sukses') {
           elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Gagal memuat data referral.'}</div>`;
@@ -6120,12 +6128,12 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
         }
 
         const akun = res.akun || res.pengajak || [];
-        const inv = res.inv || res.invites || res.undangan || [];
+        const inv = res.invites || res.inv || res.undangan || [];
 
         const pendingAkun = akun.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING').length;
         const pendingInv = inv.filter(x => {
           const st = (x.status || 'PENDING').toUpperCase();
-          return st === 'PENDING' || st === 'DISETUJUI';
+          return st === 'PENDING' || st === 'DISETUJUI' || st === 'KLAIM_PENDING';
         }).length;
         const totalPending = pendingAkun + pendingInv;
         const cairCount = inv.filter(x => (x.status || '').toUpperCase() === 'CAIR').length;
@@ -6148,12 +6156,12 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             const isAktif = st === 'AKTIF';
             const cardClass = isAktif ? 'order-verified' : 'order-unverified';
             const pillClass = isAktif ? 'pill-ok' : 'pill-wait';
-            const rowNum = item.row || item.rowNumber || (idx + 2);
+            const rowNum = item.rowNumber || item.row || (idx + 2);
             return `
               <div class="order-row ${cardClass}">
                 <div>
                   <div class="order-top">
-                    <span class="pill pill-job">${item.kode || 'AKUN'}</span>
+                    <span class="pill pill-job">${item.tanggal || 'AKUN'}</span>
                     <span class="pill ${pillClass}">${st}</span>
                   </div>
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">${item.nama || '-'}</div>
@@ -6176,10 +6184,11 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
           elUndangan.innerHTML = inv.map((item, idx) => {
             const st = (item.status || 'PENDING').toUpperCase();
             const isCair = st === 'CAIR';
-            const isDisetujui = st === 'DISETUJUI';
+            const isDisetujui = st === 'DISETUJUI' || st === 'KLAIM_PENDING';
             const cardClass = isCair ? 'order-verified' : 'order-unverified';
             const pillClass = isCair ? 'pill-ok' : (isDisetujui ? 'pill-job' : 'pill-wait');
-            const rowNum = item.row || item.rowNumber || (idx + 2);
+            const rowNum = item.rowNumber || item.row || (idx + 2);
+            const pengajakInfo = [item.namaPengajak, item.noWaPengajak || item.waPengajak].filter(Boolean).join(' • ') || '-';
             return `
               <div class="order-row ${cardClass}">
                 <div>
@@ -6190,12 +6199,12 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">Member: ${item.namaMember || '-'}</div>
                   <div style="color:var(--text-muted); font-size:12px;">
                     WA Member: <b>${item.noWaMember || '-'}</b><br>
-                    Pengajak: <b>${item.waPengajak || '-'}</b>
+                    Pengajak: <b>${pengajakInfo}</b>
                   </div>
                 </div>
                 <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
                   ${st === 'PENDING' ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiInvite', ${rowNum}, 'Setujui member baru yang didaftarkan ini?')">Setujui Member</button>` : ''}
-                  ${st === 'DISETUJUI' ? `<button type="button" class="btn-pill-view" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
+                  ${(st === 'DISETUJUI' || st === 'KLAIM_PENDING') ? `<button type="button" class="btn-pill-view" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
                   ${isCair ? `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Reward Sudah Cair</span>` : ''}
                 </div>
               </div>
@@ -6213,7 +6222,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       if (!ok) return;
 
       try {
-        const res = await fetch(REF_API_URL, {
+        const response = await fetch(REF_API_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -6223,7 +6232,9 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             username: currentUser ? currentUser.username : '',
             password: currentUser ? currentUser.password : ''
           })
-        }).then(r => r.json());
+        });
+
+        const res = await response.json();
 
         if (res.status === 'sukses') {
           if (typeof tampilkanToast === 'function') tampilkanToast(res.pesan || 'Berhasil diperbarui.', '');
