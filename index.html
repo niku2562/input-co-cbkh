@@ -6077,9 +6077,11 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
 </script>
 <script>
   // =========================================================================
-  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (SUDAH DISESUAIKAN: adminRefGetAll)
+  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (MEMAKAI URL REFERRAL KHUSUS)
   // =========================================================================
   (function() {
+    const REF_API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXIR0z2JHgaqKttx66G6Q/exec';
+
     if (typeof window.switchTab === 'function') {
       const _origSwitchTabRef = window.switchTab;
       window.switchTab = function(tabId, ...args) {
@@ -6100,7 +6102,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
 
       try {
-        const res = await fetch(API_URL, {
+        const res = await fetch(REF_API_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -6211,7 +6213,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       if (!ok) return;
 
       try {
-        const res = await fetch(API_URL, {
+        const res = await fetch(REF_API_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
