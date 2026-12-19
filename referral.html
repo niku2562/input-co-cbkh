@@ -785,6 +785,46 @@
         gap: 14px;
       }
     }
+    .invite-row {
+      border: 1px dashed var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .invite-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .btn-remove-row {
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-row {
+      width: 100%;
+      border: 1.5px dashed var(--cyan-dark);
+      background: #f0f9ff;
+      color: var(--cyan-dark);
+      border-radius: 11px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -921,16 +961,24 @@
             <!-- Form Daftarkan Member Baru -->
             <div class="card">
               <div class="section-title">Daftarkan Member Baru</div>
-              <form onsubmit="prosesTambahInvite(event)">
-                <div class="form-group">
-                  <label>Nama Member Baru</label>
-                  <input type="text" class="form-control" id="invNama" placeholder="Nama teman yang diajak" required />
+                <form onsubmit="prosesTambahInvite(event)">
+                <div id="inviteRowsContainer">
+                  <div class="invite-row">
+                    <div class="invite-row-head">
+                      <span>Member #1</span>
+                    </div>
+                    <div class="form-group">
+                      <label>Nama Member Baru</label>
+                      <input type="text" class="form-control inv-nama" placeholder="Nama teman yang diajak" required />
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label>No. WhatsApp Member Baru</label>
+                      <input type="tel" class="form-control inv-wa" placeholder="Contoh: 081234567890" required />
+                    </div>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label>No. WhatsApp Member Baru</label>
-                  <input type="tel" class="form-control" id="invWa" placeholder="Contoh: 081234567890" required />
-                </div>
-                <button type="submit" class="btn-primary">Ajukan Member Baru</button>
+                <button type="button" class="btn-add-row" onclick="tambahBarisInvite()">+ Tambah Member Lagi</button>
+                <button type="submit" class="btn-primary">Ajukan Semua Member</button>
               </form>
             </div>
           </div>
@@ -1321,32 +1369,97 @@
       }
     }
 
+  function perbaruiNomorBaris() {
+      const rows = document.querySelectorAll('#inviteRowsContainer .invite-row');
+      rows.forEach((row, idx) => {
+        row.querySelector('.invite-row-head span').textContent = `Member #${idx + 1}`;
+      });
+    }
+
+    function tambahBarisInvite() {
+      const container = document.getElementById('inviteRowsContainer');
+      const count = container.querySelectorAll('.invite-row').length;
+      const div = document.createElement('div');
+      div.className = 'invite-row';
+      div.innerHTML = `
+        <div class="invite-row-head">
+          <span>Member #${count + 1}</span>
+          <button type="button" class="btn-remove-row" onclick="this.closest('.invite-row').remove(); perbaruiNomorBaris();">Hapus</button>
+        </div>
+        <div class="form-group">
+          <label>Nama Member Baru</label>
+          <input type="text" class="form-control inv-nama" placeholder="Nama teman yang diajak" required />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>No. WhatsApp Member Baru</label>
+          <input type="tel" class="form-control inv-wa" placeholder="Contoh: 081234567890" required />
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
     async function prosesTambahInvite(e) {
       e.preventDefault();
-      const namaMember = document.getElementById('invNama').value.trim();
-      const noWaMember = normalisasiWa(document.getElementById('invWa').value);
+      const rows = Array.from(document.querySelectorAll('#inviteRowsContainer .invite-row'));
+      const dataKirim = [];
 
-      if (noWaMember.length < 10) {
-        return tampilkanAlert('Nomor Tidak Valid', 'Nomor WhatsApp member baru belum benar.');
+      for (let i = 0; i < rows.length; i++) {
+        const nama = rows[i].querySelector('.inv-nama').value.trim();
+        const wa = normalisasiWa(rows[i].querySelector('.inv-wa').value);
+        if (wa.length < 10) {
+          return tampilkanAlert('Nomor Tidak Valid', `Nomor WhatsApp pada Member #${i + 1} belum benar.`);
+        }
+        dataKirim.push({ nama, wa });
       }
 
-      const res = await callApi({
-        action: 'refTambahInvite',
-        noWa: refUser.noWa,
-        password: refUser.password,
-        namaMember: namaMember,
-        noWaMember: noWaMember
-      }, 'Mengajukan member baru...');
+      let sukses = 0;
+      const gagalList = [];
 
-      if (res.status === 'sukses') {
-        document.getElementById('invNama').value = '';
-        document.getElementById('invWa').value = '';
-        tampilkanToast('Member baru diajukan! Menunggu konfirmasi Admin.');
-        muatDataPengajak(true);
+      setLoading(true, `Mengajukan ${dataKirim.length} member...`);
+      for (let i = 0; i < dataKirim.length; i++) {
+        const item = dataKirim[i];
+        document.getElementById('loadingText').textContent = `Mengajukan ${i + 1}/${dataKirim.length}: ${item.nama}...`;
+        const res = await callApi({
+          action: 'refTambahInvite',
+          noWa: refUser.noWa,
+          password: refUser.password,
+          namaMember: item.nama,
+          noWaMember: item.wa
+        }, '', true); // isSilent = true agar loading tidak berkedip
+
+        if (res.status === 'sukses') {
+          sukses++;
+        } else {
+          gagalList.push(`${item.nama} (${res.pesan || 'sudah terdaftar'})`);
+        }
+      }
+      setLoading(false);
+
+      // Reset form kembali ke 1 baris kosong
+      const container = document.getElementById('inviteRowsContainer');
+      container.innerHTML = `
+        <div class="invite-row">
+          <div class="invite-row-head"><span>Member #1</span></div>
+          <div class="form-group">
+            <label>Nama Member Baru</label>
+            <input type="text" class="form-control inv-nama" placeholder="Nama teman yang diajak" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>No. WhatsApp Member Baru</label>
+            <input type="tel" class="form-control inv-wa" placeholder="Contoh: 081234567890" required />
+          </div>
+        </div>
+      `;
+
+      muatDataPengajak(true);
+
+      if (gagalList.length === 0) {
+        tampilkanToast(`${sukses} member berhasil diajukan! Menunggu konfirmasi Admin.`);
       } else {
         tampilkanAlert(
-          'Pengajuan Ditolak',
-          res.pesan || 'Gagal: Member dengan nomor WhatsApp tersebut sudah pernah didaftarkan oleh pengajak lain.'
+          'Pengajuan Selesai',
+          `${sukses} berhasil diajukan, ${gagalList.length} ditolak:\n- ${gagalList.join('\n- ')}`,
+          sukses === 0
         );
       }
     }
