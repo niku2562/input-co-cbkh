@@ -6328,7 +6328,8 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
                     Pengajak: <b>${pengajakInfo}</b>
                   </div>
                 </div>
-                <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:flex-end;">
+                <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap;">
+                  <button type="button" class="btn-small" style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5;" onclick="aksiReferralAdmin('adminRefBelumCo', ${rowNum}, 'Tandai member ini sebagai Belum CO?')">Belum CO</button>
                   <button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiInvite', ${rowNum}, 'Setujui member baru yang didaftarkan ini?')">Setujui Member</button>
                 </div>
               </div>
@@ -6356,19 +6357,37 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
               return (waKey && mWa && mWa === waKey) || (namaKey && mNama && mNama === namaKey);
             });
 
+            // Hitung Perkiraan Siap Klaim (hanya status PENDING, DISETUJUI, KLAIM_PENDING — tidak termasuk BELUM_CO / CAIR)
+            const estSiapKlaim = memberDiajak.reduce((acc, m) => {
+              const mst = (m.status || 'PENDING').toUpperCase();
+              if (mst === 'PENDING' || mst === 'DISETUJUI' || mst === 'KLAIM_PENDING') {
+                return acc + (Number(m.reward) || 5000);
+              }
+              return acc;
+            }, 0);
+
             const memberListHtml = memberDiajak.length === 0
               ? '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">Belum ada member yang diajak oleh pengajak ini.</div>'
-              : memberDiajak.map(m => {
+              : memberDiajak.map((m, mIdx) => {
+                  const mRow = m.rowNumber || m.row || (mIdx + 2);
                   const mst = (m.status || 'PENDING').toUpperCase();
-                  const mPill = mst === 'CAIR' ? 'pill-ok' : (mst === 'KLAIM_PENDING' ? 'pill-job' : (mst === 'DISETUJUI' ? 'pill-event' : 'pill-wait'));
-                  const mLabel = mst === 'DISETUJUI' ? 'DISETUJUI (Menunggu Klaim)' : mst;
+                  const isBelumCo = mst === 'BELUM_CO';
+                  const mPill = mst === 'CAIR' ? 'pill-ok' : (isBelumCo ? '' : (mst === 'KLAIM_PENDING' ? 'pill-job' : (mst === 'DISETUJUI' ? 'pill-event' : 'pill-wait')));
+                  const mPillStyle = isBelumCo ? 'font-size:10px; background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5;' : 'font-size:10px;';
+                  const mLabel = mst === 'DISETUJUI' ? 'DISETUJUI (Menunggu Klaim)' : (isBelumCo ? 'BELUM CO' : mst);
+                  const pulihkanBtn = isBelumCo
+                    ? `<button type="button" class="btn-small" style="padding:2px 8px; font-size:10px; background:#E0F2FE; color:#0369A1; border:1px solid #7DD3FC; margin-left:6px;" onclick="aksiReferralAdmin('adminRefPulihkan', ${mRow}, 'Pulihkan status member ini ke PENDING?')">Pulihkan</button>`
+                    : '';
                   return `
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#F8FAFC; border:1px solid var(--hairline); border-radius:8px; margin-top:6px; font-size:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:${isBelumCo ? '#FEF2F2' : '#F8FAFC'}; border:1px solid var(--hairline); border-radius:8px; margin-top:6px; font-size:12px;">
                       <div>
                         <div style="font-weight:700; color:var(--slate-deep);">${m.namaMember || '-'}</div>
                         <div style="font-size:11px; color:var(--text-muted);">WA: ${m.noWaMember || '-'} • ${formatRp(m.reward || 5000)}</div>
                       </div>
-                      <span class="pill ${mPill}" style="font-size:10px;">${mLabel}</span>
+                      <div style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                        <span class="pill ${mPill}" style="${mPillStyle}">${mLabel}</span>
+                        ${pulihkanBtn}
+                      </div>
                     </div>
                   `;
                 }).join('');
@@ -6383,6 +6402,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">${item.nama || '-'}</div>
                   <div style="color:var(--text-muted); font-size:12px;">
                     WA: <b>${waRaw || '-'}</b> • Saldo: <b>${formatRp(item.saldo || 0)}</b><br>
+                    Perkiraan Siap Klaim: <b style="color:#0369A1;">${formatRp(estSiapKlaim)}</b><br>
                     Member diajak: <b>${memberDiajak.length} orang</b>
                   </div>
                 </div>
@@ -6427,7 +6447,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
                   </div>
                 </div>
                 <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                  ${st === 'KLAIM_PENDING' ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
+                  ${st === 'KLAIM_PENDING' ? `<button type="button" class="btn-small" style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5;" onclick="aksiReferralAdmin('adminRefBelumCo', ${rowNum}, 'Tandai klaim ini sebagai Belum CO?')">Belum CO</button><button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
                   ${isCair ? `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Reward Sudah Cair</span>` : ''}
                 </div>
               </div>
