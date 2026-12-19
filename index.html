@@ -1528,7 +1528,8 @@
 @media (max-width: 768px) {
   /* 1. Pastikan semua daftar kartu di HP selalu 1 kolom penuh */
   #listAdminRefPengajak.cards-grid-pc,
-  #listAdminRefUndangan.cards-grid-pc {
+  #listAdminRefUndangan.cards-grid-pc,
+  #listAdminRefKlaim.cards-grid-pc {
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 12px !important;
@@ -1538,8 +1539,13 @@
   /* 2. Cegah isi kartu keluar / kepotong ke samping */
   #tab-admin-referral .card,
   #tab-admin-referral .capsule-panel,
+  #tab-admin-ref-pengajak .card,
+  #tab-admin-ref-pengajak .capsule-panel,
+  #tab-admin-ref-klaim .card,
+  #tab-admin-ref-klaim .capsule-panel,
   #listAdminRefPengajak > *,
-  #listAdminRefUndangan > * {
+  #listAdminRefUndangan > *,
+  #listAdminRefKlaim > * {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -1804,12 +1810,29 @@
               </span>
               <span id="pcBadgeAdminSaran" class="nav-badge" style="display:none; margin-right:10px;">0</span>
             </button>
+          </div>
+
+          <div class="sb-group-label" style="margin-top:12px;">Referral</div>
+          <div class="sb-menu-list">
             <button type="button" class="sb-item" data-tab="tab-admin-referral">
               <span class="sb-item-left">
                 <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
-                <span>VERIF REFERRAL</span>
+                <span>VERIF &amp; RINGKASAN</span>
               </span>
               <span id="pcBadgeAdminRef" class="nav-badge" style="display:none; margin-right:10px;">0</span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-ref-pengajak">
+              <span class="sb-item-left">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>AKUN PENGAJAK</span>
+              </span>
+            </button>
+            <button type="button" class="sb-item" data-tab="tab-admin-ref-klaim">
+              <span class="sb-item-left">
+                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span>KLAIM REWARD</span>
+              </span>
+              <span id="pcBadgeAdminRefKlaim" class="nav-badge" style="display:none; margin-right:10px;">0</span>
             </button>
           </div>
         </div>
@@ -1875,7 +1898,9 @@
         <button class="nav-btn" data-tab="tab-admin-klaim">Pencairan <span id="badgeAdminKlaim" class="nav-badge" style="display:none;">0</span></button>
         <button class="nav-btn" data-tab="tab-admin-members">Akun Member</button>
         <button class="nav-btn" data-tab="tab-admin-saran">Saran <span id="badgeAdminSaran" class="nav-badge" style="display:none;">0</span></button>
-        <button class="nav-btn" data-tab="tab-admin-referral">Referral <span id="badgeAdminRef" class="nav-badge" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-admin-referral">Verif Ref <span id="badgeAdminRef" class="nav-badge" style="display:none;">0</span></button>
+        <button class="nav-btn" data-tab="tab-admin-ref-pengajak">Pengajak</button>
+        <button class="nav-btn" data-tab="tab-admin-ref-klaim">Klaim Ref <span id="badgeAdminRefKlaim" class="nav-badge" style="display:none;">0</span></button>
       </div>
 
       <div class="container">
@@ -2437,39 +2462,76 @@ RAM/ROM: 8/128GB"></textarea>
             <div id="listAdminSaran" class="cards-grid-pc"></div>
           </div>
         </div>
-        <!-- TAB ADMIN: VERIFIKASI REFERRAL -->
+        <!-- TAB ADMIN: REFERRAL 1 - VERIFIKASI & RINGKASAN -->
         <div id="tab-admin-referral" class="tab-content" style="display:none;">
           <div class="capsule-panel" style="border-left: 4px solid var(--gold-main);">
             <div class="section-title">
-              <span>Verifikasi Referral & Klaim Reward</span>
+              <span>Verifikasi &amp; Ringkasan Referral</span>
               <button type="button" class="btn-small" onclick="loadReferralAdmin()">Muat Ulang Data</button>
             </div>
-            <div class="stats-grid-3" style="margin-bottom:0;">
+            <div class="stats-grid" style="margin-bottom:0;">
               <div class="stat-box">
                 <div class="stat-label">Total Pengajak</div>
                 <div class="stat-val" id="admRefTotalPengajak">0</div>
+                <div class="stat-sub" id="admRefPendingAkunSub" style="color:var(--text-muted);">0 akun pending</div>
               </div>
               <div class="stat-box">
-                <div class="stat-label">Menunggu Verif</div>
+                <div class="stat-label">Menunggu Verif Join</div>
                 <div class="stat-val" id="admRefPendingCount" style="color:var(--gold-dark);">0</div>
+                <div class="stat-sub" id="admRefPendingSaldoSub" style="color:var(--gold-dark);">Est. Rp0</div>
               </div>
               <div class="stat-box">
-                <div class="stat-label">Reward Cair / Selesai</div>
+                <div class="stat-label">Pengajak Punya Saldo</div>
+                <div class="stat-val" id="admRefPunyaSaldoCount" style="color:#B45309;">0</div>
+                <div class="stat-sub" id="admRefPunyaSaldoNominal" style="color:#B45309;">Rp0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Reward Sudah Cair</div>
                 <div class="stat-val" id="admRefClaimedCount" style="color:var(--verif-green);">0</div>
+                <div class="stat-sub" id="admRefClaimedNominal" style="color:var(--verif-green);">Rp0</div>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="section-title">1. Daftar Akun Pengajak</div>
+            <div class="section-title">
+              <span>Antrean Verifikasi Member Baru (Join &amp; Masuk Grup)</span>
+              <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Hanya status PENDING</span>
+            </div>
+            <div id="listAdminRefUndangan" class="cards-grid-pc">
+              <div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Klik "Muat Ulang Data" atau buka tab ini untuk menampilkan.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB ADMIN: REFERRAL 2 - DAFTAR AKUN PENGAJAK -->
+        <div id="tab-admin-ref-pengajak" class="tab-content" style="display:none;">
+          <div class="capsule-panel" style="border-left: 4px solid var(--slate-mid);">
+            <div class="section-title" style="margin-bottom:4px;">
+              <span>Daftar Akun Pengajak</span>
+              <button type="button" class="btn-small" onclick="loadReferralAdmin()">Muat Ulang Data</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">Klik kartu atau tombol <b>Lihat Member</b> pada pengajak untuk melihat siapa saja member yang diajak olehnya.</div>
+          </div>
+          <div class="card">
             <div id="listAdminRefPengajak" class="cards-grid-pc">
               <div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Klik "Muat Ulang Data" atau buka tab ini untuk menampilkan.</div>
             </div>
           </div>
+        </div>
 
+        <!-- TAB ADMIN: REFERRAL 3 - KLAIM REWARD -->
+        <div id="tab-admin-ref-klaim" class="tab-content" style="display:none;">
+          <div class="capsule-panel" style="border-left: 4px solid var(--verif-green);">
+            <div class="section-title" style="margin-bottom:4px;">
+              <span>Klaim Reward Referral</span>
+              <button type="button" class="btn-small" onclick="loadReferralAdmin()">Muat Ulang Data</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">Tombol <b>Cairkan Reward</b> hanya muncul setelah pengajak mengajukan klaim (status <b>KLAIM_PENDING</b>).</div>
+          </div>
           <div class="card">
-            <div class="section-title">2. Verifikasi Undangan & Reward</div>
-            <div id="listAdminRefUndangan" class="cards-grid-pc">
+            <div class="section-title">Antrean Klaim &amp; Riwayat Pencairan</div>
+            <div id="listAdminRefKlaim" class="cards-grid-pc">
               <div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Klik "Muat Ulang Data" atau buka tab ini untuk menampilkan.</div>
             </div>
           </div>
@@ -6136,30 +6198,43 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
 </script>
 <script>
   // =========================================================================
-  // INTEGRASI TAB ADMIN: VERIFIKASI REFERRAL (SUDAH DISESUAIKAN URL & KODE.GS)
+  // INTEGRASI TAB ADMIN: REFERRAL (3 MENU TERPISAH & KEAMANAN KLAIM)
   // =========================================================================
   (function() {
     const REF_API_URL = 'https://script.google.com/macros/s/AKfycbx0eGMPRsx8Fmv2FzZTw-VbdLs8Bq-bZoX_thwR6JvjmS1cFWXlR0z2JHgaqKttx66G6Q/exec';
+    const REF_TABS = ['tab-admin-referral', 'tab-admin-ref-pengajak', 'tab-admin-ref-klaim'];
 
     if (typeof window.switchTab === 'function') {
       const _origSwitchTabRef = window.switchTab;
       window.switchTab = function(tabId, ...args) {
         const res = _origSwitchTabRef.apply(this, [tabId, ...args]);
-        if (tabId === 'tab-admin-referral' && currentUser && currentUser.role === 'ADMIN') {
+        if (REF_TABS.includes(tabId) && currentUser && currentUser.role === 'ADMIN') {
           window.loadReferralAdmin();
         }
         return res;
       };
     }
 
- window.loadReferralAdmin = async function(isSilent = false) {
+    function normWaKey(v) {
+      return String(v || '').replace(/[^0-9]/g, '');
+    }
+
+    window.toggleRefPengajakDetail = function(idx) {
+      const el = document.getElementById('refPengajakDetail_' + idx);
+      if (!el) return;
+      el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+    };
+
+    window.loadReferralAdmin = async function(isSilent = false) {
       const elPengajak = document.getElementById('listAdminRefPengajak');
       const elUndangan = document.getElementById('listAdminRefUndangan');
-      if (!elPengajak || !elUndangan) return;
+      const elKlaim = document.getElementById('listAdminRefKlaim');
+      if (!elPengajak || !elUndangan || !elKlaim) return;
 
       if (!isSilent) {
         elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data akun pengajak...</div>';
-        elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data undangan & klaim...</div>';
+        elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat antrean verifikasi member...</div>';
+        elKlaim.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Memuat data klaim reward...</div>';
       }
 
       try {
@@ -6183,32 +6258,85 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
         }
 
         if (res.status !== 'sukses') {
-          elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Gagal memuat data referral.'}</div>`;
-          elUndangan.innerHTML = '';
+          const errHtml = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">${res.pesan || 'Gagal memuat data referral.'}</div>`;
+          elPengajak.innerHTML = errHtml;
+          elUndangan.innerHTML = errHtml;
+          elKlaim.innerHTML = errHtml;
           return;
         }
 
         const akun = res.akun || res.pengajak || [];
         const inv = res.invites || res.inv || res.undangan || [];
 
-        const pendingAkun = akun.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING').length;
-        const pendingInv = inv.filter(x => {
-          const st = (x.status || 'PENDING').toUpperCase();
-          return st === 'PENDING' || st === 'DISETUJUI' || st === 'KLAIM_PENDING';
-        }).length;
-        const totalPending = pendingAkun + pendingInv;
-        const cairCount = inv.filter(x => (x.status || '').toUpperCase() === 'CAIR').length;
+        const pendingAkunList = akun.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING');
+        const pendingInvList = inv.filter(x => (x.status || 'PENDING').toUpperCase() === 'PENDING');
+        const klaimPendingList = inv.filter(x => (x.status || '').toUpperCase() === 'KLAIM_PENDING');
+        const cairList = inv.filter(x => (x.status || '').toUpperCase() === 'CAIR');
+        const punyaSaldoList = akun.filter(x => Number(x.saldo || 0) > 0);
 
-        document.getElementById('admRefTotalPengajak').innerText = akun.length;
-        document.getElementById('admRefPendingCount').innerText = totalPending;
-        document.getElementById('admRefClaimedCount').innerText = cairCount;
+        const pendingSaldo = pendingInvList.reduce((acc, x) => acc + Number(x.reward || 5000), 0);
+        const totalSaldoPengajak = punyaSaldoList.reduce((acc, x) => acc + Number(x.saldo || 0), 0);
+        const totalCairNominal = cairList.reduce((acc, x) => acc + Number(x.reward || 5000), 0);
 
+        // Update Ringkasan Statistik (Tab 1)
+        const elTotP = document.getElementById('admRefTotalPengajak');
+        const elPendAkunSub = document.getElementById('admRefPendingAkunSub');
+        const elPendCnt = document.getElementById('admRefPendingCount');
+        const elPendSaldoSub = document.getElementById('admRefPendingSaldoSub');
+        const elSaldoCnt = document.getElementById('admRefPunyaSaldoCount');
+        const elSaldoNom = document.getElementById('admRefPunyaSaldoNominal');
+        const elCairCnt = document.getElementById('admRefClaimedCount');
+        const elCairNom = document.getElementById('admRefClaimedNominal');
+
+        if (elTotP) elTotP.innerText = akun.length;
+        if (elPendAkunSub) elPendAkunSub.innerText = pendingAkunList.length + ' akun pending';
+        if (elPendCnt) elPendCnt.innerText = pendingInvList.length;
+        if (elPendSaldoSub) elPendSaldoSub.innerText = 'Est. ' + formatRp(pendingSaldo);
+        if (elSaldoCnt) elSaldoCnt.innerText = punyaSaldoList.length;
+        if (elSaldoNom) elSaldoNom.innerText = formatRp(totalSaldoPengajak);
+        if (elCairCnt) elCairCnt.innerText = cairList.length;
+        if (elCairNom) elCairNom.innerText = formatRp(totalCairNominal);
+
+        // Update Badges Navigasi
+        const totalBadgeVerif = pendingAkunList.length + pendingInvList.length;
         ['badgeAdminRef', 'pcBadgeAdminRef'].forEach(id => {
           const b = document.getElementById(id);
-          if (b) { b.innerText = totalPending; b.style.display = totalPending > 0 ? 'inline-block' : 'none'; }
+          if (b) { b.innerText = totalBadgeVerif; b.style.display = totalBadgeVerif > 0 ? 'inline-block' : 'none'; }
+        });
+        ['badgeAdminRefKlaim', 'pcBadgeAdminRefKlaim'].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) { b.innerText = klaimPendingList.length; b.style.display = klaimPendingList.length > 0 ? 'inline-block' : 'none'; }
         });
 
-        // 1. RENDER DAFTAR AKUN PENGAJAK (Tahap 1: Konfirmasi Akun -> AKTIF)
+        // TAB 1: RENDER ANTREAN VERIFIKASI MEMBER BARU (HANYA PENDING)
+        if (pendingInvList.length === 0) {
+          elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Tidak ada member baru yang menunggu verifikasi join.</div>';
+        } else {
+          elUndangan.innerHTML = pendingInvList.map((item, idx) => {
+            const rowNum = item.rowNumber || item.row || (idx + 2);
+            const pengajakInfo = [item.namaPengajak, item.noWaPengajak || item.waPengajak].filter(Boolean).join(' • ') || '-';
+            return `
+              <div class="order-row order-unverified">
+                <div>
+                  <div class="order-top">
+                    <span class="pill pill-event">Est. Reward: ${formatRp(item.reward || 5000)}</span>
+                    <span class="pill pill-wait">PENDING</span>
+                  </div>
+                  <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">Member: ${item.namaMember || '-'}</div>
+                  <div style="color:var(--text-muted); font-size:12px;">
+                    WA Member: <b>${item.noWaMember || '-'}</b><br>
+                    Pengajak: <b>${pengajakInfo}</b>
+                  </div>
+                </div>
+                <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:flex-end;">
+                  <button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiInvite', ${rowNum}, 'Setujui member baru yang didaftarkan ini?')">Setujui Member</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // TAB 2: RENDER DAFTAR AKUN PENGAJAK (KLIK UNTUK LIHAT MEMBER YANG DIAJAK)
         if (akun.length === 0) {
           elPengajak.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada akun pengajak yang mendaftar.</div>';
         } else {
@@ -6218,43 +6346,78 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             const cardClass = isAktif ? 'order-verified' : 'order-unverified';
             const pillClass = isAktif ? 'pill-ok' : 'pill-wait';
             const rowNum = item.rowNumber || item.row || (idx + 2);
+            const waRaw = item.noWa || item.wa || item.kontak || '';
+            const waKey = normWaKey(waRaw);
+            const namaKey = (item.nama || '').trim().toLowerCase();
+
+            const memberDiajak = inv.filter(m => {
+              const mWa = normWaKey(m.noWaPengajak || m.waPengajak || '');
+              const mNama = (m.namaPengajak || '').trim().toLowerCase();
+              return (waKey && mWa && mWa === waKey) || (namaKey && mNama && mNama === namaKey);
+            });
+
+            const memberListHtml = memberDiajak.length === 0
+              ? '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">Belum ada member yang diajak oleh pengajak ini.</div>'
+              : memberDiajak.map(m => {
+                  const mst = (m.status || 'PENDING').toUpperCase();
+                  const mPill = mst === 'CAIR' ? 'pill-ok' : (mst === 'KLAIM_PENDING' ? 'pill-job' : (mst === 'DISETUJUI' ? 'pill-event' : 'pill-wait'));
+                  const mLabel = mst === 'DISETUJUI' ? 'DISETUJUI (Menunggu Klaim)' : mst;
+                  return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#F8FAFC; border:1px solid var(--hairline); border-radius:8px; margin-top:6px; font-size:12px;">
+                      <div>
+                        <div style="font-weight:700; color:var(--slate-deep);">${m.namaMember || '-'}</div>
+                        <div style="font-size:11px; color:var(--text-muted);">WA: ${m.noWaMember || '-'} • ${formatRp(m.reward || 5000)}</div>
+                      </div>
+                      <span class="pill ${mPill}" style="font-size:10px;">${mLabel}</span>
+                    </div>
+                  `;
+                }).join('');
+
             return `
               <div class="order-row ${cardClass}">
-                <div>
+                <div style="cursor:pointer;" onclick="toggleRefPengajakDetail(${idx})">
                   <div class="order-top">
                     <span class="pill pill-job">${item.tanggal || 'AKUN'}</span>
                     <span class="pill ${pillClass}">${st}</span>
                   </div>
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">${item.nama || '-'}</div>
                   <div style="color:var(--text-muted); font-size:12px;">
-                    WA: <b>${item.noWa || item.wa || item.kontak || '-'}</b> • Saldo: <b>Rp${Number(item.saldo || 0).toLocaleString('id-ID')}</b>
+                    WA: <b>${waRaw || '-'}</b> • Saldo: <b>${formatRp(item.saldo || 0)}</b><br>
+                    Member diajak: <b>${memberDiajak.length} orang</b>
                   </div>
                 </div>
-                <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:flex-end;">
-                  ${!isAktif ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiAkun', ${rowNum}, 'Konfirmasi akun ini menjadi AKTIF?')">Konfirmasi Akun</button>` : `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Sudah Aktif</span>`}
+                <div id="refPengajakDetail_${idx}" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(15,23,42,0.18);">
+                  <div style="font-size:11.5px; font-weight:700; color:var(--slate-deep); margin-bottom:4px;">Daftar Member yang Diajak:</div>
+                  ${memberListHtml}
+                </div>
+                <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                  <button type="button" class="btn-pill-view" onclick="toggleRefPengajakDetail(${idx})">Lihat Member (${memberDiajak.length})</button>
+                  ${!isAktif
+                    ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiAkun', ${rowNum}, 'Konfirmasi akun ini menjadi AKTIF?')">Konfirmasi Akun</button>`
+                    : `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Sudah Aktif</span>`}
                 </div>
               </div>
             `;
           }).join('');
         }
 
-        // 2. RENDER DAFTAR UNDANGAN & KLAIM (Tahap 2: Setujui Member -> Tahap 3: Cairkan Reward)
-        if (inv.length === 0) {
-          elUndangan.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada data pendaftaran member baru atau klaim.</div>';
+        // TAB 3: RENDER KLAIM REWARD (HANYA KLAIM_PENDING & RIWAYAT CAIR)
+        const klaimDanRiwayat = [...klaimPendingList, ...cairList];
+        if (klaimDanRiwayat.length === 0) {
+          elKlaim.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:16px;">Belum ada pengajuan klaim reward dari pengajak.</div>';
         } else {
-          elUndangan.innerHTML = inv.map((item, idx) => {
-            const st = (item.status || 'PENDING').toUpperCase();
+          elKlaim.innerHTML = klaimDanRiwayat.map((item, idx) => {
+            const st = (item.status || '').toUpperCase();
             const isCair = st === 'CAIR';
-            const isDisetujui = st === 'DISETUJUI' || st === 'KLAIM_PENDING';
             const cardClass = isCair ? 'order-verified' : 'order-unverified';
-            const pillClass = isCair ? 'pill-ok' : (isDisetujui ? 'pill-job' : 'pill-wait');
+            const pillClass = isCair ? 'pill-ok' : 'pill-wait';
             const rowNum = item.rowNumber || item.row || (idx + 2);
             const pengajakInfo = [item.namaPengajak, item.noWaPengajak || item.waPengajak].filter(Boolean).join(' • ') || '-';
             return `
               <div class="order-row ${cardClass}">
                 <div>
                   <div class="order-top">
-                    <span class="pill pill-event">Reward: Rp${Number(item.reward || 5000).toLocaleString('id-ID')}</span>
+                    <span class="pill pill-event">Reward: ${formatRp(item.reward || 5000)}</span>
                     <span class="pill ${pillClass}">${st}</span>
                   </div>
                   <div style="font-size:13.5px; font-weight:700; margin-bottom:2px;">Member: ${item.namaMember || '-'}</div>
@@ -6264,8 +6427,7 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
                   </div>
                 </div>
                 <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(15,23,42,0.1); display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                  ${st === 'PENDING' ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefKonfirmasiInvite', ${rowNum}, 'Setujui member baru yang didaftarkan ini?')">Setujui Member</button>` : ''}
-                  ${(st === 'DISETUJUI' || st === 'KLAIM_PENDING') ? `<button type="button" class="btn-pill-view" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
+                  ${st === 'KLAIM_PENDING' ? `<button type="button" class="btn-small" onclick="aksiReferralAdmin('adminRefApproveKlaim', ${rowNum}, 'Cairkan reward dan tambahkan saldo ke pengajak?')">Cairkan Reward</button>` : ''}
                   ${isCair ? `<span style="font-size:11.5px; color:var(--verif-green); font-weight:600;">Reward Sudah Cair</span>` : ''}
                 </div>
               </div>
@@ -6273,8 +6435,10 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
           }).join('');
         }
       } catch (err) {
-        elPengajak.innerHTML = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">Gagal memuat data: ${err.message}</div>`;
+        const errHtml = `<div style="grid-column:1/-1; color:#D64545; text-align:center; padding:16px;">Gagal memuat data: ${err.message}</div>`;
+        elPengajak.innerHTML = errHtml;
         elUndangan.innerHTML = '';
+        elKlaim.innerHTML = '';
       }
     };
 
@@ -6308,26 +6472,27 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
       }
     };
   })();
+
   // === AUTO-REFRESH KHUSUS TAB ADMIN REFERRAL ===
-let adminRefTimer = null;
+  let adminRefTimer = null;
 
-function startAdminRefAutoRefresh() {
-  if (adminRefTimer) clearInterval(adminRefTimer);
+  function startAdminRefAutoRefresh() {
+    if (adminRefTimer) clearInterval(adminRefTimer);
 
-  // Cek data baru setiap 15 detik di latar belakang tanpa pop-up
-  adminRefTimer = setInterval(() => {
-    const tabRef = document.getElementById('tab-admin-referral');
-    const isTabOpen = tabRef && tabRef.style.display !== 'none';
-    const isBrowserActive = !document.hidden;
+    adminRefTimer = setInterval(() => {
+      const refIds = ['tab-admin-referral', 'tab-admin-ref-pengajak', 'tab-admin-ref-klaim'];
+      const isTabOpen = refIds.some(id => {
+        const el = document.getElementById(id);
+        return el && el.style.display !== 'none';
+      });
+      const isBrowserActive = !document.hidden;
 
-    // Hanya menarik data jika tab Verif Referral sedang dibuka & browser aktif
-    if (isTabOpen && isBrowserActive && typeof loadReferralAdmin === 'function') {
-      loadReferralAdmin(true);
-    }
-  }, 15000);
-}
-// Jalankan otomatis saat halaman portal admin selesai dimuat
-document.addEventListener('DOMContentLoaded', startAdminRefAutoRefresh);
+      if (isTabOpen && isBrowserActive && typeof loadReferralAdmin === 'function') {
+        loadReferralAdmin(true);
+      }
+    }, 15000);
+  }
+  document.addEventListener('DOMContentLoaded', startAdminRefAutoRefresh);
 </script>
   </body>
 </html>
