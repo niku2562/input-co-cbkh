@@ -2480,11 +2480,12 @@ RAM/ROM: 8/128GB"></textarea>
                 <div class="stat-val" id="admRefPendingCount" style="color:var(--gold-dark);">0</div>
                 <div class="stat-sub" id="admRefPendingSaldoSub" style="color:var(--gold-dark);">Est. Rp0</div>
               </div>
-              <div class="stat-box">
-                <div class="stat-label">Pengajak Punya Saldo</div>
-                <div class="stat-val" id="admRefPunyaSaldoCount" style="color:#B45309;">0</div>
+             <div class="stat-box">
+            <div class="stat-label">Pengajak Punya Saldo</div>
+              <div class="stat-val" id="admRefPunyaSaldoCount" style="color:#B45309;">0</div>
                 <div class="stat-sub" id="admRefPunyaSaldoNominal" style="color:#B45309;">Rp0</div>
-              </div>
+              <div class="stat-sub" id="admRefEstBelumKlaimSub" style="color:#0369A1;">Est. Belum Klaim: Rp0</div>
+            </div>
               <div class="stat-box">
                 <div class="stat-label">Reward Sudah Cair</div>
                 <div class="stat-val" id="admRefClaimedCount" style="color:var(--verif-green);">0</div>
@@ -6294,6 +6295,11 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
         if (elPendSaldoSub) elPendSaldoSub.innerText = 'Est. ' + formatRp(pendingSaldo);
         if (elSaldoCnt) elSaldoCnt.innerText = punyaSaldoList.length;
         if (elSaldoNom) elSaldoNom.innerText = formatRp(totalSaldoPengajak);
+        const elEstBelumKlaimSub = document.getElementById('admRefEstBelumKlaimSub');
+const estBelumKlaimTotal = Number(res.estimasiSaldoBelumKlaim || 0);
+if (elEstBelumKlaimSub) {
+  elEstBelumKlaimSub.innerText = 'Est. Belum Klaim: ' + formatRp(estBelumKlaimTotal);
+}
         if (elCairCnt) elCairCnt.innerText = cairList.length;
         if (elCairNom) elCairNom.innerText = formatRp(totalCairNominal);
 
@@ -6358,13 +6364,15 @@ window.simpanVerifikasiAdmin = async function(rowNumber, forceReset = false) {
             });
 
             // Hitung Perkiraan Siap Klaim (hanya status PENDING, DISETUJUI, KLAIM_PENDING — tidak termasuk BELUM_CO / CAIR)
-            const estSiapKlaim = memberDiajak.reduce((acc, m) => {
-              const mst = (m.status || 'PENDING').toUpperCase();
-              if (mst === 'PENDING' || mst === 'DISETUJUI' || mst === 'KLAIM_PENDING') {
-                return acc + (Number(m.reward) || 5000);
-              }
-              return acc;
-            }, 0);
+const estSiapKlaim = (item.estimasiSaldo !== undefined && item.estimasiSaldo !== null)
+  ? Number(item.estimasiSaldo)
+  : memberDiajak.reduce((acc, m) => {
+      const mst = (m.status || 'PENDING').toUpperCase();
+      if (mst === 'DISETUJUI' || mst === 'KLAIM_PENDING') {
+        return acc + (Number(m.reward) || 5000);
+      }
+      return acc;
+    }, 0);
 
             const memberListHtml = memberDiajak.length === 0
               ? '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">Belum ada member yang diajak oleh pengajak ini.</div>'
