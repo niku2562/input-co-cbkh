@@ -1674,6 +1674,112 @@
     gap: 8px !important;
   }
 }
+   /* === PEMBUNGKUS & INDIKATOR GESER NAVIGASI MOBILE === */
+.nav-mobile-wrapper {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 35;
+  display: none;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Override posisi fixed lama agar mengikuti wrapper */
+.nav-mobile-wrapper .nav-bar-mobile {
+  position: static !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  scroll-behavior: smooth;
+  padding: 0 26px; /* ruang agar tidak tertutup ikon panah */
+}
+
+@media (min-width: 1024px) {
+  .nav-mobile-wrapper { display: none !important; }
+}
+
+.nav-scroll-hint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 36;
+  color: var(--gold-dark);
+  padding: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-scroll-hint.left {
+  left: 0;
+  background: linear-gradient(90deg, #FFFFFF 58%, rgba(255, 255, 255, 0) 100%);
+  padding-right: 6px;
+}
+
+.nav-scroll-hint.right {
+  right: 0;
+  background: linear-gradient(270deg, #FFFFFF 58%, rgba(255, 255, 255, 0) 100%);
+  padding-left: 6px;
+}
+
+.nav-scroll-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-scroll-hint svg {
+  animation: nudgeChevron 1.6s ease-in-out infinite;
+}
+.nav-scroll-hint.left svg {
+  animation-name: nudgeChevronLeft;
+}
+
+@keyframes nudgeChevron {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+@keyframes nudgeChevronLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+/* === ANIMASI TRANSISI TAB HALUS (SMOOTH) === */
+.tab-content {
+  will-change: transform, opacity;
+}
+.tab-slide-right {
+  animation: cbkhSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tab-slide-left {
+  animation: cbkhSlideLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cbkhSlideRight {
+  from {
+    opacity: 0.25;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes cbkhSlideLeft {
+  from {
+    opacity: 0.25;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
   </style>
 </head>
 <body>
@@ -6698,6 +6804,178 @@ const estSiapKlaim = (item.estimasiSaldo !== undefined && item.estimasiSaldo !==
     }, 15000);
   }
   document.addEventListener('DOMContentLoaded', startAdminRefAutoRefresh);
+</script>
+  <script>
+  // =========================================================================
+  // PENYEMPURNAAN TAB MOBILE: INDIKATOR GESER + SWIPE SMOOTH ANTAR TAB
+  // =========================================================================
+  (function aktifkanSwipeDanIndikatorNav() {
+    const NAV_IDS = ['memberNav', 'adminNav'];
+    const navWrappers = {};
+
+    // 1. Bungkus #memberNav dan #adminNav dengan tombol ikon panah kiri/kanan
+    function siapkanWrapperNav() {
+      NAV_IDS.forEach(id => {
+        const navEl = document.getElementById(id);
+        if (!navEl || navEl.parentElement.classList.contains('nav-mobile-wrapper')) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'nav-mobile-wrapper';
+        wrap.id = id + 'Wrapper';
+
+        const btnLeft = document.createElement('button');
+        btnLeft.type = 'button';
+        btnLeft.className = 'nav-scroll-hint left hidden';
+        btnLeft.setAttribute('aria-label', 'Geser menu ke kiri');
+        btnLeft.innerHTML = '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>';
+
+        const btnRight = document.createElement('button');
+        btnRight.type = 'button';
+        btnRight.className = 'nav-scroll-hint right hidden';
+        btnRight.setAttribute('aria-label', 'Geser menu ke kanan');
+        btnRight.innerHTML = '<svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+
+        navEl.parentNode.insertBefore(wrap, navEl);
+        wrap.appendChild(btnLeft);
+        wrap.appendChild(navEl);
+        wrap.appendChild(btnRight);
+
+        const updateHints = () => {
+          const isVisible = navEl.style.display !== 'none';
+          wrap.style.display = isVisible ? 'block' : 'none';
+          if (!isVisible) return;
+
+          const maxScroll = navEl.scrollWidth - navEl.clientWidth;
+          btnLeft.classList.toggle('hidden', navEl.scrollLeft <= 6);
+          btnRight.classList.toggle('hidden', maxScroll <= 6 || navEl.scrollLeft >= maxScroll - 6);
+        };
+
+        btnLeft.addEventListener('click', () => navEl.scrollBy({ left: -160, behavior: 'smooth' }));
+        btnRight.addEventListener('click', () => navEl.scrollBy({ left: 160, behavior: 'smooth' }));
+        navEl.addEventListener('scroll', updateHints, { passive: true });
+        window.addEventListener('resize', updateHints);
+
+        // Pantau perubahan style.display saat login Admin/Member
+        const mo = new MutationObserver(updateHints);
+        mo.observe(navEl, { attributes: true, attributeFilter: ['style'] });
+
+        navWrappers[id] = { navEl, updateHints };
+        updateHints();
+      });
+    }
+
+    function getActiveNavEl() {
+      const mNav = document.getElementById('memberNav');
+      const aNav = document.getElementById('adminNav');
+      if (aNav && aNav.style.display !== 'none') return aNav;
+      if (mNav && mNav.style.display !== 'none') return mNav;
+      return null;
+    }
+
+    function geserTabAktifKeTengah(navEl, tabId) {
+      if (!navEl) return;
+      const btn = navEl.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (!btn) return;
+      const targetLeft = btn.offsetLeft - (navEl.clientWidth / 2) + (btn.offsetWidth / 2);
+      navEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      const info = navWrappers[navEl.id];
+      if (info) setTimeout(info.updateHints, 260);
+    }
+
+    // 2. Bungkus switchTab agar ada animasi slide halus sesuai arah geser
+    if (typeof window.switchTab === 'function') {
+      const _origSwitchTabSwipe = window.switchTab;
+      window.switchTab = function(targetTab, ...args) {
+        const navEl = getActiveNavEl();
+        let direction = null;
+
+        if (navEl) {
+          const btns = Array.from(navEl.querySelectorAll('.nav-btn'));
+          const oldBtn = navEl.querySelector('.nav-btn.active');
+          const oldIdx = btns.indexOf(oldBtn);
+          const newIdx = btns.findIndex(b => b.dataset.tab === targetTab);
+          if (oldIdx !== -1 && newIdx !== -1 && oldIdx !== newIdx) {
+            direction = newIdx > oldIdx ? 'right' : 'left';
+          }
+        }
+
+        const res = _origSwitchTabSwipe.apply(this, [targetTab, ...args]);
+
+        const targetEl = document.getElementById(targetTab);
+        if (targetEl && direction) {
+          targetEl.classList.remove('tab-slide-right', 'tab-slide-left');
+          void targetEl.offsetWidth; // trigger reflow agar animasi jalan ulang
+          targetEl.classList.add(direction === 'right' ? 'tab-slide-right' : 'tab-slide-left');
+        }
+
+        if (navEl) {
+          geserTabAktifKeTengah(navEl, targetTab);
+        }
+        return res;
+      };
+    }
+
+    // 3. Deteksi Swipe Horizontal di area konten (khusus layar sentuh / HP)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchBlocked = false;
+
+    function isAreaTerlarangSwipe(target) {
+      if (!target) return true;
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName) && target.closest('.nav-mobile-wrapper')) return true;
+      if (target.closest('.status-chips, .nav-mobile-wrapper, .picker-overlay, #ssLightboxOverlay, #customDialogOverlay, #calendarPickerOverlay, #cbkhGlobalLoading, .edit-drawer')) {
+        return true;
+      }
+      return false;
+    }
+
+    document.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 1024 || e.touches.length !== 1) {
+        touchBlocked = true;
+        return;
+      }
+      if (isAreaTerlarangSwipe(e.target)) {
+        touchBlocked = true;
+        return;
+      }
+      touchBlocked = false;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (touchBlocked || window.innerWidth >= 1024) return;
+      if (e.changedTouches.length !== 1) return;
+
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Abaikan jika gerakan terlalu pendek atau lebih dominan vertikal (scroll)
+      if (Math.abs(dx) < 68 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+
+      const navEl = getActiveNavEl();
+      if (!navEl) return;
+
+      const btns = Array.from(navEl.querySelectorAll('.nav-btn'));
+      const currentBtn = navEl.querySelector('.nav-btn.active');
+      const currentIdx = btns.indexOf(currentBtn);
+      if (currentIdx === -1) return;
+
+      const nextIdx = dx < 0 ? currentIdx + 1 : currentIdx - 1;
+      if (nextIdx >= 0 && nextIdx < btns.length) {
+        const nextTab = btns[nextIdx].dataset.tab;
+        if (nextTab && typeof window.switchTab === 'function') {
+          window.switchTab(nextTab);
+        }
+      }
+    }, { passive: true });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', siapkanWrapperNav);
+    } else {
+      siapkanWrapperNav();
+    }
+  })();
 </script>
   </body>
 </html>
