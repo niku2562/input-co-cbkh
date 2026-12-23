@@ -1781,6 +1781,159 @@
   }
 }
   </style>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    /* === MODAL EXPORT EXCEL (KHUSUS ADMIN) === */
+    .exp-modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.36);
+      margin: auto;
+      animation: popDialog 0.16s ease-out;
+    }
+    .exp-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .exp-section {
+      background: #F8FAFC;
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+    .exp-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-deep);
+      margin: 0 0 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .exp-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+    }
+    @media (min-width: 560px) {
+      .exp-check-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .exp-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background-color 0.12s ease;
+    }
+    .exp-check-item:hover {
+      background: #E0F2FE;
+    }
+    .exp-check-item input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+    .exp-addr-scroll {
+      max-height: 145px;
+      overflow-y: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 6px;
+    }
+    .exp-radio-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .exp-radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      border: 1.5px solid var(--hairline);
+      background: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .exp-radio-card:has(input:checked) {
+      border-color: var(--gold-main);
+      background: var(--gold-soft);
+    }
+    .exp-radio-card input[type="radio"] {
+      width: auto;
+      margin: 2px 0 0;
+      cursor: pointer;
+    }
+    .exp-preview-bar {
+      background: linear-gradient(135deg, var(--slate-deep) 0%, var(--slate-mid) 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .exp-footer {
+      padding: 12px 18px;
+      background: #F1F5F9;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-export-excel {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 14px;
+      min-height: 32px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-export-excel:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-export-excel:disabled { background: #94A3B8; box-shadow: none; cursor: not-allowed; transform: none; }
+  </style>
 </head>
 <body>
 
@@ -2354,7 +2507,13 @@
                 </select>
               </div>
             </div>
-            <div id="adminOrdersSummaryLine" style="font-size:12px; color:var(--text-muted);"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <div id="adminOrdersSummaryLine" style="font-size:12px; color:var(--text-muted);"></div>
+              <button type="button" class="btn-export-excel" id="btnOpenExportExcel">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export Excel (.xlsx)</span>
+              </button>
+            </div>
           </div>
 
           <div id="listAdminOrders" class="cards-grid-pc"></div>
@@ -6977,5 +7136,472 @@ const estSiapKlaim = (item.estimasiSaldo !== undefined && item.estimasiSaldo !==
     }
   })();
 </script>
-  </body>
+  
+<!-- MODAL PENGATURAN EXPORT EXCEL (KHUSUS ADMIN) -->
+<div id="exportExcelOverlay" class="picker-overlay" style="z-index:2050;">
+  <div class="exp-modal-box">
+    <div class="picker-header">
+      <h3 style="display:flex; align-items:center; gap:7px;">
+        <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        Export Laporan Pesanan ke Excel (.xlsx)
+      </h3>
+      <button type="button" class="picker-close" id="expCloseBtn">Tutup ✕</button>
+    </div>
+
+    <div class="exp-body">
+      <!-- A. FILTER EVENT, PRODUK, STATUS & TANGGAL -->
+      <div class="exp-section">
+        <div class="exp-section-title">
+          <span>1. Filter Data Pesanan</span>
+          <button type="button" class="btn-pill-view" id="expResetFilterBtn">Reset Filter</button>
+        </div>
+        <div class="row-2" style="margin-bottom:9px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="expEventSelect">Pilihan Event</label>
+            <select id="expEventSelect">
+              <option value="ALL">Semua Event</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="expStatusSelect">Status Pesanan</label>
+            <select id="expStatusSelect">
+              <option value="ALL">Semua Status</option>
+              <option value="BARANG DITERIMA">Barang Diterima</option>
+              <option value="DALAM PENGIRIMAN">Dalam Pengiriman</option>
+              <option value="DIKEMAS">Dikemas</option>
+              <option value="VERIFIED">Sudah Verif (Ada Fee)</option>
+              <option value="UNVERIFIED">Belum Verif</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:9px;">
+          <label for="expProdukSelect">Nama / Jenis Produk</label>
+          <select id="expProdukSelect">
+            <option value="ALL">Semua Produk</option>
+          </select>
+        </div>
+
+        <div class="row-2" style="margin-bottom:9px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="expTglDari">Rentang Tanggal Order (Dari)</label>
+            <input type="date" id="expTglDari">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="expTglSampai">Sampai Tanggal (Opsional)</label>
+            <input type="date" id="expTglSampai">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <label style="margin:0;">Filter Nama / Alamat / Penerima (<span id="expAddrSelectedInfo">Semua</span>)</label>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn-pill-view" id="expAddrAllBtn">Pilih Semua</button>
+              <button type="button" class="btn-pill-view" id="expAddrNoneBtn">Kosongkan</button>
+            </div>
+          </div>
+          <input type="text" id="expAddrSearch" placeholder="Cari alamat / nama penerima...">
+          <div id="expAddrList" class="exp-addr-scroll"></div>
+        </div>
+      </div>
+
+      <!-- B. CHECKLIST KOLOM + PRESET CEPAT -->
+      <div class="exp-section">
+        <div class="exp-section-title">
+          <span>2. Kolom yang Diunduh</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-small" id="expPresetBosBtn">Preset Setoran Bos</button>
+            <button type="button" class="btn-pill-view" id="expPresetFullBtn">Preset Lengkap</button>
+          </div>
+        </div>
+        <div id="expColumnCheckGrid" class="exp-check-grid"></div>
+      </div>
+
+      <!-- C. MODE FILE EXCEL -->
+      <div class="exp-section">
+        <div class="exp-section-title"><span>3. Mode Penyusunan Sheet Excel</span></div>
+        <div class="exp-radio-row">
+          <label class="exp-radio-card">
+            <input type="radio" name="expFileMode" value="SINGLE" checked>
+            <div>
+              <div style="font-weight:700; color:var(--slate-deep);">1 File, 1 Sheet Gabungan</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Semua data hasil filter dijadikan satu tabel.</div>
+            </div>
+          </label>
+          <label class="exp-radio-card">
+            <input type="radio" name="expFileMode" value="SPLIT_ALAMAT">
+            <div>
+              <div style="font-weight:700; color:var(--slate-deep);">1 File, Pisah Sheet per Alamat</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Otomatis membuat tab terpisah per alamat pesanan.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- D. RINGKASAN PREVIEW -->
+      <div class="exp-preview-bar">
+        <div>
+          <div style="font-size:11px; color:#94A3B8;">Ringkasan Data Siap Unduh</div>
+          <div style="font-weight:800; font-size:14.5px; color:#7DD3FC;" id="expPreviewCount">0 Baris Pesanan</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px; color:#94A3B8;">Total Harga CO/COD &bull; Total Fee</div>
+          <div style="font-weight:800; font-size:14px; color:#4ADE80;" id="expPreviewTotal">Rp0 &bull; Rp0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-footer">
+      <button type="button" class="btn-logout" id="expCancelBtn">Batal</button>
+      <button type="button" class="btn-export-excel" id="expDownloadBtn" style="padding:10px 20px; font-size:13px;">
+        <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Unduh File Excel (.xlsx)</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // MODUL EXPORT EXCEL (.XLSX) DENGAN SHEETJS — KHUSUS PORTAL ADMIN
+  // =========================================================================
+  (function initAdminExcelExport() {
+    const EXP_COLUMNS = [
+      { key: 'eventName',     label: 'Event',            header: 'Event',             defaultOn: false, bos: false },
+      { key: 'jobKe',         label: 'Job Ke',           header: 'Job Ke',            defaultOn: true,  bos: false },
+      { key: 'apk',           label: 'APK CO',           header: 'APK',               defaultOn: true,  bos: false },
+      { key: 'namaAsli',      label: 'Nama Member',      header: 'Nama Member',       defaultOn: true,  bos: false },
+      { key: 'namaPenerima',  label: 'Nama Penerima',    header: 'Nama Penerima',     defaultOn: true,  bos: false },
+      { key: 'alamat',        label: 'Alamat Pesanan',   header: 'Alamat Pesanan',    defaultOn: true,  bos: true  },
+      { key: 'namaProduk',    label: 'Produk / Jenis',   header: 'Nama Produk',       defaultOn: true,  bos: true  },
+      { key: 'qty',           label: 'Qty',              header: 'Qty',               defaultOn: true,  bos: false },
+      { key: 'noPesanan',     label: 'ID Pesanan',       header: 'ID Pesanan',        defaultOn: true,  bos: false },
+      { key: 'noResi',        label: 'No Resi',          header: 'Nomor Resi',        defaultOn: true,  bos: true  },
+      { key: 'namaKurir',     label: 'Kurir',            header: 'Nama Kurir',        defaultOn: false, bos: false },
+      { key: 'tglOrder',      label: 'Tanggal Order',    header: 'Tanggal Order',     defaultOn: true,  bos: false },
+      { key: 'tglDiterima',   label: 'Tanggal Diterima', header: 'Tanggal Diterima',  defaultOn: true,  bos: true  },
+      { key: 'ketPengiriman', label: 'Status Paket',     header: 'Status Pengiriman', defaultOn: true,  bos: false },
+      { key: 'hargaCo',       label: 'Harga CO/COD',     header: 'Harga CO/COD',      defaultOn: true,  bos: true  },
+      { key: 'komisi',        label: 'Fee / Komisi',     header: 'Fee / Komisi',      defaultOn: true,  bos: false },
+      { key: 'ssUrl',         label: 'Link Screenshot',  header: 'Link Screenshot',   defaultOn: false, bos: false }
+    ];
+
+    const overlay = document.getElementById('exportExcelOverlay');
+    const openBtn = document.getElementById('btnOpenExportExcel');
+    const closeBtn = document.getElementById('expCloseBtn');
+    const cancelBtn = document.getElementById('expCancelBtn');
+    const downloadBtn = document.getElementById('expDownloadBtn');
+
+    const evSel = document.getElementById('expEventSelect');
+    const stSel = document.getElementById('expStatusSelect');
+    const prSel = document.getElementById('expProdukSelect');
+    const tglDariEl = document.getElementById('expTglDari');
+    const tglSampaiEl = document.getElementById('expTglSampai');
+    const addrSearchEl = document.getElementById('expAddrSearch');
+    const addrListEl = document.getElementById('expAddrList');
+    const addrInfoEl = document.getElementById('expAddrSelectedInfo');
+    const colGridEl = document.getElementById('expColumnCheckGrid');
+    const previewCountEl = document.getElementById('expPreviewCount');
+    const previewTotalEl = document.getElementById('expPreviewTotal');
+
+    if (!overlay || !openBtn) return;
+
+    let selectedAddresses = new Set();
+    let allUniqueAddresses = [];
+
+    function renderColumnChecks() {
+      colGridEl.innerHTML = EXP_COLUMNS.map(c => `
+        <label class="exp-check-item">
+          <input type="checkbox" class="exp-col-cb" value="${c.key}" ${c.defaultOn ? 'checked' : ''}>
+          <span>${c.label}</span>
+        </label>
+      `).join('');
+    }
+
+    function applyColumnPreset(mode) {
+      document.querySelectorAll('.exp-col-cb').forEach(cb => {
+        const def = EXP_COLUMNS.find(c => c.key === cb.value);
+        if (!def) return;
+        cb.checked = (mode === 'BOS') ? !!def.bos : true;
+      });
+    }
+
+    function normalizeDateToIso(str) {
+      const s = String(str || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.substring(0, 10);
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (m) {
+        return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+      }
+      return '';
+    }
+
+    function populateFilterOptions() {
+      const orders = (typeof cachedData !== 'undefined' && Array.isArray(cachedData.orders)) ? cachedData.orders : [];
+
+      const eventSet = new Map();
+      const prodSet = new Set();
+      const addrSet = new Set();
+
+      orders.forEach(o => {
+        if (o.eventName && !eventSet.has(o.eventName)) {
+          eventSet.set(o.eventName, o.eventOrder || 1);
+        }
+        const prod = String(o.namaProduk || '').trim();
+        if (prod) prodSet.add(prod);
+        const addr = String(o.alamat || '').trim();
+        if (addr) addrSet.add(addr);
+      });
+
+      const sortedEvents = Array.from(eventSet.entries()).sort((a, b) => b[1] - a[1]);
+      evSel.innerHTML = '<option value="ALL">Semua Event</option>' +
+        sortedEvents.map(([ev]) => `<option value="${ev.replace(/"/g, '&quot;')}">${ev}</option>`).join('');
+
+      const sortedProds = Array.from(prodSet).sort((a, b) => a.localeCompare(b));
+      prSel.innerHTML = '<option value="ALL">Semua Produk</option>' +
+        sortedProds.map(p => `<option value="${p.replace(/"/g, '&quot;')}">${p}</option>`).join('');
+
+      allUniqueAddresses = Array.from(addrSet).sort((a, b) => a.localeCompare(b));
+      selectedAddresses = new Set(allUniqueAddresses);
+      renderAddressChecklist();
+    }
+
+    function renderAddressChecklist() {
+      const q = (addrSearchEl.value || '').toLowerCase().trim();
+      const filteredAddr = allUniqueAddresses.filter(a => !q || a.toLowerCase().includes(q));
+
+      if (allUniqueAddresses.length === 0) {
+        addrListEl.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px;">Belum ada data alamat pesanan.</div>';
+        addrInfoEl.innerText = '0';
+        return;
+      }
+
+      addrListEl.innerHTML = filteredAddr.map(addr => {
+        const enc = encodeURIComponent(addr);
+        const checked = selectedAddresses.has(addr) ? 'checked' : '';
+        return `
+          <label class="exp-check-item" style="font-weight:500;">
+            <input type="checkbox" class="exp-addr-cb" data-addr="${enc}" ${checked}>
+            <span style="word-break:break-word;">${addr}</span>
+          </label>
+        `;
+      }).join('') || '<div style="font-size:12px; color:var(--text-muted); padding:6px;">Tidak ada alamat yang cocok.</div>';
+
+      addrListEl.querySelectorAll('.exp-addr-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const val = decodeURIComponent(cb.dataset.addr);
+          if (cb.checked) selectedAddresses.add(val);
+          else selectedAddresses.delete(val);
+          updatePreview();
+        });
+      });
+
+      if (selectedAddresses.size === allUniqueAddresses.length) {
+        addrInfoEl.innerText = 'Semua (' + allUniqueAddresses.length + ')';
+      } else {
+        addrInfoEl.innerText = selectedAddresses.size + ' dari ' + allUniqueAddresses.length;
+      }
+    }
+
+    function getFilteredOrdersForExport() {
+      const orders = (typeof cachedData !== 'undefined' && Array.isArray(cachedData.orders)) ? cachedData.orders : [];
+      const evVal = evSel.value;
+      const stVal = stSel.value;
+      const prVal = prSel.value;
+      const dari = tglDariEl.value;
+      const sampai = tglSampaiEl.value;
+
+      return orders.filter(o => {
+        if (evVal !== 'ALL' && o.eventName !== evVal) return false;
+        if (prVal !== 'ALL' && String(o.namaProduk || '').trim() !== prVal) return false;
+
+        const ketUp = String(o.ketPengiriman || '').toUpperCase().trim();
+        const isVerif = Number(o.komisi || 0) > 0;
+        if (stVal === 'VERIFIED' && !isVerif) return false;
+        else if (stVal === 'UNVERIFIED' && isVerif) return false;
+        else if (stVal !== 'ALL' && stVal !== 'VERIFIED' && stVal !== 'UNVERIFIED' && ketUp !== stVal) return false;
+
+        const addr = String(o.alamat || '').trim();
+        if (allUniqueAddresses.length > 0 && addr && !selectedAddresses.has(addr)) return false;
+        if (allUniqueAddresses.length > 0 && !addr && selectedAddresses.size === 0) return false;
+
+        if (dari || sampai) {
+          const isoOrder = normalizeDateToIso(o.tglOrder);
+          if (!isoOrder) return false;
+          if (dari && isoOrder < dari) return false;
+          if (sampai && isoOrder > sampai) return false;
+        }
+        return true;
+      });
+    }
+
+    function updatePreview() {
+      const filtered = getFilteredOrdersForExport();
+      const totalCo = filtered.reduce((acc, o) => acc + Number(o.hargaCo || 0), 0);
+      const totalFee = filtered.reduce((acc, o) => acc + Number(o.komisi || 0), 0);
+
+      if (selectedAddresses.size === allUniqueAddresses.length) {
+        addrInfoEl.innerText = 'Semua (' + allUniqueAddresses.length + ')';
+      } else {
+        addrInfoEl.innerText = selectedAddresses.size + ' dari ' + allUniqueAddresses.length;
+      }
+
+      previewCountEl.innerText = filtered.length.toLocaleString('id-ID') + ' Baris Pesanan';
+      previewTotalEl.innerText = formatRp(totalCo) + ' • ' + formatRp(totalFee);
+      downloadBtn.disabled = filtered.length === 0;
+    }
+
+    function sanitizeSheetName(name, usedNames) {
+      let clean = String(name || 'Tanpa Alamat').replace(/[:\\/?*\[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!clean) clean = 'Tanpa Alamat';
+      if (clean.length > 28) clean = clean.substring(0, 28).trim();
+      let finalName = clean;
+      let counter = 2;
+      while (usedNames.has(finalName.toLowerCase())) {
+        const suffix = ' ' + counter;
+        finalName = clean.substring(0, 31 - suffix.length).trim() + suffix;
+        counter++;
+      }
+      usedNames.add(finalName.toLowerCase());
+      return finalName;
+    }
+
+    function buildRowsForSheet(orderList, activeCols) {
+      return orderList.map(o => {
+        const row = {};
+        activeCols.forEach(col => {
+          if (col.key === 'hargaCo' || col.key === 'komisi' || col.key === 'qty') {
+            row[col.header] = Number(o[col.key] || 0);
+          } else {
+            row[col.header] = o[col.key] !== undefined && o[col.key] !== null ? String(o[col.key]) : '';
+          }
+        });
+        return row;
+      });
+    }
+
+    function autoFitSheetCols(ws, rows, activeCols) {
+      ws['!cols'] = activeCols.map(col => {
+        let maxLen = col.header.length;
+        rows.slice(0, 200).forEach(r => {
+          const valStr = String(r[col.header] !== undefined ? r[col.header] : '');
+          if (valStr.length > maxLen) maxLen = valStr.length;
+        });
+        return { wch: Math.min(Math.max(maxLen + 3, 12), 45) };
+      });
+    }
+
+    function generateExcelDownload() {
+      if (typeof XLSX === 'undefined') {
+        showAppAlert('Library pembuat Excel (SheetJS) belum selesai dimuat. Pastikan koneksi internet aktif lalu coba lagi.', 'Gagal Memuat Library', 'error');
+        return;
+      }
+
+      const filtered = getFilteredOrdersForExport();
+      if (filtered.length === 0) {
+        showAppAlert('Tidak ada data pesanan yang cocok dengan filter Anda.', 'Data Kosong', 'info');
+        return;
+      }
+
+      const checkedKeys = new Set(Array.from(document.querySelectorAll('.exp-col-cb:checked')).map(cb => cb.value));
+      const activeCols = EXP_COLUMNS.filter(c => checkedKeys.has(c.key));
+      if (activeCols.length === 0) {
+        showAppAlert('Pilih minimal 1 kolom untuk diunduh.', 'Kolom Belum Dipilih', 'error');
+        return;
+      }
+
+      const modeEl = document.querySelector('input[name="expFileMode"]:checked');
+      const fileMode = modeEl ? modeEl.value : 'SINGLE';
+
+      const wb = XLSX.utils.book_new();
+      const usedNames = new Set();
+
+      if (fileMode === 'SPLIT_ALAMAT') {
+        const grouped = {};
+        filtered.forEach(o => {
+          const key = String(o.alamat || '').trim() || 'Tanpa Alamat';
+          if (!grouped[key]) grouped[key] = [];
+          grouped[key].push(o);
+        });
+        Object.keys(grouped).sort((a, b) => a.localeCompare(b)).forEach(addrKey => {
+          const rows = buildRowsForSheet(grouped[addrKey], activeCols);
+          const ws = XLSX.utils.json_to_sheet(rows);
+          autoFitSheetCols(ws, rows, activeCols);
+          XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(addrKey, usedNames));
+        });
+      } else {
+        const rows = buildRowsForSheet(filtered, activeCols);
+        const ws = XLSX.utils.json_to_sheet(rows);
+        autoFitSheetCols(ws, rows, activeCols);
+        XLSX.utils.book_append_sheet(wb, ws, 'Data Pesanan CBKH');
+      }
+
+      const evTag = evSel.value === 'ALL' ? 'Semua_Event' : evSel.value.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const fileName = `Laporan_CBKH_${evTag}_${dateStr}.xlsx`;
+
+      XLSX.writeFile(wb, fileName);
+      if (typeof tampilkanToast === 'function') {
+        tampilkanToast(`Berhasil mengunduh <b>${fileName}</b> (${filtered.length} baris).`, '');
+      }
+      tutupModal();
+    }
+
+    function bukaModal() {
+      if (!currentUser || currentUser.role !== 'ADMIN') return;
+      renderColumnChecks();
+      populateFilterOptions();
+      updatePreview();
+      if (overlay.style.display !== 'flex' && typeof dorongHistoryModal === 'function') {
+        dorongHistoryModal('EXPORT_EXCEL');
+      }
+      overlay.style.display = 'flex';
+    }
+
+    function tutupModal() {
+      overlay.style.display = 'none';
+      if (typeof tarikHistoryModalJikaAda === 'function') tarikHistoryModalJikaAda();
+    }
+
+    openBtn.addEventListener('click', bukaModal);
+    closeBtn.addEventListener('click', tutupModal);
+    cancelBtn.addEventListener('click', tutupModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) tutupModal(); });
+
+    evSel.addEventListener('change', updatePreview);
+    stSel.addEventListener('change', updatePreview);
+    prSel.addEventListener('change', updatePreview);
+    tglDariEl.addEventListener('change', updatePreview);
+    tglSampaiEl.addEventListener('change', updatePreview);
+    addrSearchEl.addEventListener('input', renderAddressChecklist);
+
+    document.getElementById('expAddrAllBtn').addEventListener('click', () => {
+      selectedAddresses = new Set(allUniqueAddresses);
+      renderAddressChecklist();
+      updatePreview();
+    });
+    document.getElementById('expAddrNoneBtn').addEventListener('click', () => {
+      selectedAddresses.clear();
+      renderAddressChecklist();
+      updatePreview();
+    });
+    document.getElementById('expPresetBosBtn').addEventListener('click', () => applyColumnPreset('BOS'));
+    document.getElementById('expPresetFullBtn').addEventListener('click', () => applyColumnPreset('FULL'));
+    document.getElementById('expResetFilterBtn').addEventListener('click', () => {
+      evSel.value = 'ALL';
+      stSel.value = 'ALL';
+      prSel.value = 'ALL';
+      tglDariEl.value = '';
+      tglSampaiEl.value = '';
+      addrSearchEl.value = '';
+      selectedAddresses = new Set(allUniqueAddresses);
+      renderAddressChecklist();
+      updatePreview();
+    });
+    downloadBtn.addEventListener('click', generateExcelDownload);
+  })();
+</script>
+</body>
 </html>
